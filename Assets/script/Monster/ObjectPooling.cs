@@ -29,14 +29,6 @@ public class ObjectPooling : MonoBehaviour
         StartCoroutine(LoadCSV());
     }
 
-    
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private PooledMonster CreatePooledMonster(GameObject prefab, IObjectPool<PooledMonster> pool)
     {
         PooledMonster pooledMonster = Instantiate(prefab).GetComponent<PooledMonster>();
@@ -100,5 +92,13 @@ public class ObjectPooling : MonoBehaviour
                     }
                 }
             }
+    }
+
+    private void Update()
+    {
+        if (Input.GetMouseButton(0))
+        {
+            _pools[0].Get();
+        }
     }
 }
