@@ -1,0 +1,5 @@
+key,ko,en,jp
+item_hoe_name,괭이,hoe,くわ
+item_hoe_desc,농경지를 짓습니다.,build farmland.,のうこうちを つくります
+prompt_interact_npc,대화하기,interact,はなす
+npc_shop_hello,어이 물건좀 둘러보고 가라고,"Hey, take a look around the stuff",おい、ものみてってよ。

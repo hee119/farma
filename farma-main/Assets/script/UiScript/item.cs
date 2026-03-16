@@ -10,7 +10,8 @@ public class item : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            hatbar.CheckEmpty(gameObject);
+            hatbar.CheckEmpty(itemUi);
+            gameObject.SetActive(false);
             Debug.Log(gameObject.name);
         }
     }
