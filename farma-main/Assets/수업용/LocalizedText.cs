@@ -1,30 +1,36 @@
-using TMPro;
 using UnityEngine;
+using TMPro;
+
 public class LocalizedText : MonoBehaviour
 {
     public string key;
     private TMP_Text textComponent;
 
-    private void Awake()
+    void Awake()
     {
         textComponent = GetComponent<TMP_Text>();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        if(LocalizationManager.Instance != null)
+        if (LocalizationManager.Instance != null)
         {
             LocalizationManager.Instance.OnLanguageChanged += UpdateText;
             UpdateText();
         }
     }
 
-    // Update is called once per frame
-    void UpdateText()
+    public void UpdateText()
     {
-        if(LocalizationManager.Instance != null)
+        if (textComponent != null && LocalizationManager.Instance != null)
         {
-            LocalizationManager.Instance.OnLanguageChanged -= UpdateText;
+            textComponent.text = LocalizationManager.Instance.GetTranslation(key);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (LocalizationManager.Instance != null)
+            LocalizationManager.Instance.OnLanguageChanged -= UpdateText;
     }
 }

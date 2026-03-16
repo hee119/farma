@@ -12,6 +12,8 @@ public class item : MonoBehaviour
         {
             hatbar.CheckEmpty(itemUi);
             gameObject.SetActive(false);
+            Image childImage = itemUi.GetComponentInChildren<Image>();
+            childImage.enabled = true;
             Debug.Log(gameObject.name);
         }
     }
