@@ -1,19 +1,26 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Collections.Generic;
 public class PlayerHatbar : MonoBehaviour
 {
-    List<GameObject> slot = new List<GameObject>();
+    Hatbar hatbar = null;
     List<slotManage> slotManages = new List<slotManage>();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake()
+    {
+        hatbar = GameObject.FindWithTag("hatbar").GetComponent<Hatbar>();
+    }
+
     void Start()
     {
-        for(int i = 0; i < 9; i++)
-        {
-            slotManages[i] = slot[i].GetComponent<slotManage>();
-        }
         
+        for(int i = 0; i < hatbar.SlotList.Count; i++)
+        {
+            slotManages.Add(hatbar.SlotList[i].GetComponent<slotManage>());
+        }
+        slotManages[0].slotOutLine.GetComponent<Image>().color = new Color(98f/255f,98f/255f,98f/255f,231f/255f);  
     }
 
     // Update is called once per frame
@@ -24,11 +31,17 @@ public class PlayerHatbar : MonoBehaviour
     
     void OnHatbar(InputValue value)
     {
-        int hatValue = value.Get<int>();
-        slotManages[hatValue].slotOutLine.GetComponent<Image>().color = new Color(0,0,0,100);
-        for (int i = 0; i < 9; i++)
+        if(!value.isPressed) return;
+        Debug.Log(value);
+        for (int i = 0; i < slotManages.Count; i++)
         {
-            if(slotManages[i].isSelected == )
+            slotManages[i].isSelected = false;
+            if(!slotManages[i].isSelected)
+                slotManages[i].slotOutLine.GetComponent<Image>().color = new Color(98f/255f,98f/255f,98f/255f,231f/255f);  
         }
+        
+        int hatValue = (int)value.Get<float>() - 1;
+        slotManages[hatValue].slotOutLine.GetComponent<Image>().color = new Color(0,0,0,1);
+        slotManages[hatValue].isSelected = true;
     }
 }

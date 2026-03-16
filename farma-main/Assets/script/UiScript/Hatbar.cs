@@ -5,7 +5,7 @@ public class Hatbar : MonoBehaviour
 {
     public List<GameObject> SlotList = new List<GameObject>();
     public List<slotManage> SlotManages = new List<slotManage>();
-
+    public InventoryUi inventory;
     public void Awake()
     {
         for (int i = 0; i < SlotList.Count; i++)
@@ -19,6 +19,8 @@ public class Hatbar : MonoBehaviour
         {
             if (SlotManages[i].isEmpty)
             {
+                if(i >= 10 && !inventory.inventory.activeSelf)
+                    inventory.itemUi.SetActive(false);
                 SlotManages[i].itemPrefab = item;
                 SlotManages[i].isEmpty = false;
                 item.transform.position = SlotList[i].transform.position;

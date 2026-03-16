@@ -14,6 +14,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "Hatbar",
+                    "type": "Value",
+                    "id": "0e27b804-bb24-47b8-92d9-cb4c8dcb8183",
+                    "expectedControlType": "Integer",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -71,27 +80,10 @@
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
-                }
-            ]
-        },
-        {
-            "name": "hatbar",
-            "id": "ce612053-c637-49e1-a629-bef9b57d53d5",
-            "actions": [
-                {
-                    "name": "Hatbar",
-                    "type": "Button",
-                    "id": "e7b2804a-6b27-4d7d-b816-d562f76597a9",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "Press",
-                    "initialStateCheck": false
-                }
-            ],
-            "bindings": [
+                },
                 {
                     "name": "",
-                    "id": "525295a3-cdd8-43cb-b949-a5609e82abc9",
+                    "id": "d7602d24-0e40-467c-a964-168e38ca3638",
                     "path": "<Keyboard>/1",
                     "interactions": "",
                     "processors": "Scale",
@@ -102,7 +94,7 @@
                 },
                 {
                     "name": "",
-                    "id": "13553536-4d0f-402f-98f1-cc5225684b21",
+                    "id": "eb824516-6e4b-49f5-bc42-b28f42ddde33",
                     "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "Scale(factor=2)",
@@ -113,7 +105,7 @@
                 },
                 {
                     "name": "",
-                    "id": "a1ef106f-2413-4475-8161-a1ff7eb7f910",
+                    "id": "5c1cfbc1-8bc2-4986-958b-913e8e6f035b",
                     "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "Scale(factor=3)",
@@ -124,7 +116,7 @@
                 },
                 {
                     "name": "",
-                    "id": "e8ae98c9-961e-46eb-9b30-bfc1d6ffc8d3",
+                    "id": "75bf6d64-53ea-4530-aaa5-48363d3281da",
                     "path": "<Keyboard>/4",
                     "interactions": "",
                     "processors": "Scale(factor=4)",
@@ -135,7 +127,7 @@
                 },
                 {
                     "name": "",
-                    "id": "fac4e9a9-363e-4083-a253-1a2cfef05aba",
+                    "id": "c9654cee-c143-4844-9d6f-2da5ee810e2e",
                     "path": "<Keyboard>/5",
                     "interactions": "",
                     "processors": "Scale(factor=5)",
@@ -146,7 +138,7 @@
                 },
                 {
                     "name": "",
-                    "id": "293c9ae8-d01a-47ac-b640-47a2ab6d51c0",
+                    "id": "6fd9877d-6f19-484f-a04d-3456b1756215",
                     "path": "<Keyboard>/6",
                     "interactions": "",
                     "processors": "Scale(factor=6)",
@@ -157,7 +149,7 @@
                 },
                 {
                     "name": "",
-                    "id": "c016e71c-f893-4034-9fd8-cc1b8a324814",
+                    "id": "af158734-85ad-49bf-8cc9-c891fcfddcfe",
                     "path": "<Keyboard>/7",
                     "interactions": "",
                     "processors": "Scale(factor=7)",
@@ -168,7 +160,7 @@
                 },
                 {
                     "name": "",
-                    "id": "7c655033-d416-44fc-8e03-1cc09043cadd",
+                    "id": "0df643df-5f6a-4bf1-b79e-2faa2dc8432e",
                     "path": "<Keyboard>/8",
                     "interactions": "",
                     "processors": "Scale(factor=8)",
@@ -179,7 +171,7 @@
                 },
                 {
                     "name": "",
-                    "id": "039c831b-5637-4fb4-91aa-bb3dd07dce84",
+                    "id": "35fa6afe-ed60-4a6f-82c3-5a098c1f9483",
                     "path": "<Keyboard>/9",
                     "interactions": "",
                     "processors": "Scale(factor=9)",
@@ -190,10 +182,10 @@
                 },
                 {
                     "name": "",
-                    "id": "fa5dd875-4c97-44c4-a21c-8b4439306811",
+                    "id": "046404a0-61d6-421e-ba06-1570a773443e",
                     "path": "<Keyboard>/0",
                     "interactions": "",
-                    "processors": "Scale(factor=0)",
+                    "processors": "Scale(factor=10)",
                     "groups": "",
                     "action": "Hatbar",
                     "isComposite": false,
