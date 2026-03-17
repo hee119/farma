@@ -95,12 +95,4 @@ public class ObjectPooling : MonoBehaviour
                 }
             }
     }
-
-    private void Update()
-    {
-        if (Input.GetMouseButton(0) && _pools.Count > 0)
-        {
-            _pools[id].Get();
-        }
-    }
 }

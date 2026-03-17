@@ -21,10 +21,9 @@ public class Hatbar : MonoBehaviour
             {
                 if(i >= 10 && !inventory.inventory.activeSelf)
                     inventory.itemUi.SetActive(false);
-                SlotManages[i].itemPrefab = item;
+                item.transform.SetParent(SlotManages[i].transform);
                 SlotManages[i].isEmpty = false;
                 item.transform.position = SlotList[i].transform.position;
-                Debug.Log(SlotManages[i].itemPrefab);
                 break;
             }
         }
