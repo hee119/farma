@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Wall
   - hatbar
+  - Monster
+  - Item
+  - ItemUi
   layers:
   - Default
   - TransparentFX

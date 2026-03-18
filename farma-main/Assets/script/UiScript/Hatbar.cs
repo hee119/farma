@@ -17,10 +17,8 @@ public class Hatbar : MonoBehaviour
     {
         for (int i = 0; i < SlotList.Count; i++)
         {
-            if (SlotManages[i].isEmpty)
+            if(SlotManages[i].EmptySet())
             {
-                if(i >= 10 && !inventory.inventory.activeSelf)
-                    inventory.itemUi.SetActive(false);
                 item.transform.SetParent(SlotManages[i].transform);
                 SlotManages[i].isEmpty = false;
                 item.transform.position = SlotList[i].transform.position;

@@ -14,4 +14,18 @@ public class slotManage : MonoBehaviour
         slotOutLine = gameObject.transform.GetChild(0).gameObject;
         isSelected = false;
     }
+
+    public bool EmptySet()
+    {
+        GameObject ItemUI = transform.GetChild(transform.childCount - 1).gameObject;
+        if (ItemUI.CompareTag("ItemUi") == false)
+        {
+            isEmpty = true;
+        }
+        else
+        {
+            isEmpty = false;
+        }
+        return isEmpty;
+    }
 }

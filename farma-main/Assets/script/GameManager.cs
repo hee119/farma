@@ -1,0 +1,120 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Networking;
+
+public class GameManager : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private static GameManager instance;
+    public string AllStatURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv";
+    public string csvText;
+    public event Action GetData; 
+    
+    public struct Stat
+    {
+        public string id { get; }
+        public string name { get; }
+        public int attack { get; }
+        public float speed { get; }
+        public float hp { get; }
+
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp)
+        {
+            id = _id;
+            name = _name;
+            attack = _attack;
+            speed = _speed;
+            hp = _hp;
+
+        }
+    }
+    public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
+    public static GameManager Instance
+    {
+        get
+        {
+            if(instance == null)
+            {
+                instance = FindFirstObjectByType<GameManager>();
+                if(instance == null)
+                {
+                    GameObject obj = new GameObject(typeof(GameManager).Name);
+                    instance = obj.AddComponent<GameManager>();
+                }
+            }
+            return instance;
+        }
+    }
+    protected void Awake()
+    {
+        if(instance == null)
+        {
+            instance = this as GameManager;
+
+            DontDestroyOnLoad(gameObject);
+        }   
+        else if(instance != this)
+        {
+            Destroy(gameObject);
+        }
+        StartCoroutine(LoadCSV());
+    }
+    
+    IEnumerator LoadCSV()
+    {
+        UnityWebRequest www = UnityWebRequest.Get(AllStatURL);
+        yield return www.SendWebRequest();
+
+        if (www.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError(www.error);
+        }
+        else
+        {
+            csvText = www.downloadHandler.text;
+        }
+        SetInfo(csvText);
+    }
+    
+    void SetInfo(string csvText)
+    {
+        string[] lines = csvText.Split('\n');
+
+        for (int i = 1; i < lines.Length; i++)
+        {
+            if (string.IsNullOrWhiteSpace(lines[i])) continue;
+
+            string[] line = lines[i].Split(',');
+
+            string idString = line[0].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
+            string name = line[1].Trim().Replace("\"", "");
+            int attack = int.Parse(line[2].Trim().Replace("\"", ""));
+            float speed = float.Parse(line[3].Trim().Replace("\"", ""));
+            float hp = float.Parse(line[4].Trim().Replace("\"", ""));
+            Stat stat = new Stat(idString, name, attack, speed, hp);
+            AllStats.Add(idString, stat);
+        }
+        StartCoroutine(StartGetData());
+
+        foreach (Stat stat in AllStats.Values)
+        {
+            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}");
+        }
+    }
+
+    IEnumerator StartGetData()
+    {
+        while (true)
+        {
+            if (GetData != null)
+            {
+                GetData();
+                break;
+            }
+
+            yield return null;
+        }
+    }
+}

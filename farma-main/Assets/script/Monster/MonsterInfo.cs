@@ -1,30 +1,26 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
 
 public class MonsterInfo : MonoBehaviour
 {
-    public int id;
+    public string _id;
     private string _name;
-    private int _atk;
-    private int _hp;
+    private int _attack;
+    private float _hp;
     [HideInInspector] public float _speed;
 
-    private void OnEnable()
+    private void Awake()
     {
-        if (MonsterCSV.Instance.isLoaded)
-            SetInfo();
-        else
-        MonsterCSV.Instance.OnDataLoaded += SetInfo;
+        GameManager.Instance.GetData +=SetInfo;
     }
 
     void SetInfo()
     {
-        name = MonsterCSV.Instance.data[id]._name;
-        _atk = MonsterCSV.Instance.data[id]._atk;
-        _hp = MonsterCSV.Instance.data[id]._hp;
-        _speed = MonsterCSV.Instance.data[id]._speed;
+        _name = GameManager.Instance.AllStats[_id].name;
+        _attack = GameManager.Instance.AllStats[_id].attack;
+        _hp = GameManager.Instance.AllStats[_id].hp;
+        _speed = GameManager.Instance.AllStats[_id].speed;
     }
 
 }
