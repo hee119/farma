@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2121824982476177142}
   - component: {fileID: 2373006122918321216}
   - component: {fileID: 8270167489741677603}
-  - component: {fileID: 1715903687822360182}
+  - component: {fileID: 6210901458405124740}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Item
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ec03573564a62d4c9d42b5f054d32ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PooledObject
---- !u!114 &1715903687822360182
+--- !u!114 &6210901458405124740
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -151,10 +151,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 8987369054264647958}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edc99651b3c6a4fd4a3eab23ec6fd823, type: 3}
+  m_Script: {fileID: 11500000, guid: 506febd220213a9458b4365d4f5ba45b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemInfo
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterInfo
   _id: DefaltHoe
+  _speed: 0
+  _type: 
 --- !u!1001 &61185923910906241
 PrefabInstance:
   m_ObjectHideFlags: 0

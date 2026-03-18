@@ -21,16 +21,8 @@ public class ObjectPooling : MonoBehaviour
         prefabs = Resources.LoadAll<GameObject>("Prefabs");
         for (int i = 0; i < prefabs.Length; i++)
         {
-            if (prefabs[i].CompareTag("Monster"))
-            {
-                var a = prefabs[i].GetComponent<MonsterInfo>();
+                var a = prefabs[i].GetComponent<PrefapInfo>();
                 id = a._id;
-            }
-            else if (prefabs[i].CompareTag("Item"))
-            {
-                var a = prefabs[i].GetComponent<ItemInfo>();
-                id = a._id;
-            }
             SetPool(i);
         }
     }

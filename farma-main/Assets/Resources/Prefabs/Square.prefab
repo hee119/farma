@@ -64,6 +64,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonsterInfo
   _id: Monster1
   _speed: 0
+  _type: 
 --- !u!114 &7985416905229746964
 MonoBehaviour:
   m_ObjectHideFlags: 0

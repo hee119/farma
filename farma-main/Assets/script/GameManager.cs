@@ -20,14 +20,15 @@ public class GameManager : MonoBehaviour
         public float speed { get; }
         public float hp { get; }
 
-        public Stat(string _id, string _name, int _attack, float _speed ,float _hp)
+        public string type { get; }
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type)
         {
             id = _id;
             name = _name;
             attack = _attack;
             speed = _speed;
             hp = _hp;
-
+            type = _type;
         }
     }
     public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
@@ -93,14 +94,15 @@ public class GameManager : MonoBehaviour
             int attack = int.Parse(line[2].Trim().Replace("\"", ""));
             float speed = float.Parse(line[3].Trim().Replace("\"", ""));
             float hp = float.Parse(line[4].Trim().Replace("\"", ""));
-            Stat stat = new Stat(idString, name, attack, speed, hp);
+            string type = line[5].Trim().Replace("\"", "");
+            Stat stat = new Stat(idString, name, attack, speed, hp, type);
             AllStats.Add(idString, stat);
         }
         StartCoroutine(StartGetData());
 
         foreach (Stat stat in AllStats.Values)
         {
-            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}");
+            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}");
         }
     }
 

@@ -9,10 +9,9 @@ public class PlayerMove : MonoBehaviour
     Vector2 moveDirection;
     public float _speed = 0;
     SpriteRenderer sr;
-    PlayerInfo playerInfo;
+    
     void Awake()
     {
-        playerInfo = GetComponent<PlayerInfo>();
         GameManager.Instance.GetData += setSpeed;
     }
     
