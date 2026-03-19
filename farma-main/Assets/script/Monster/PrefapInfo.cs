@@ -10,9 +10,13 @@ public class PrefapInfo : MonoBehaviour
     private float _hp;
     public float _speed;
     public string _type;
+    public int _price;
     private void Awake()
     {
-        GameManager.Instance.GetData +=SetInfo;
+        if (GameManager.Instance != null)
+        {
+            SetInfo();
+        }
     }
 
     void SetInfo()
@@ -22,6 +26,7 @@ public class PrefapInfo : MonoBehaviour
         _hp = GameManager.Instance.AllStats[_id].hp;
         _speed = GameManager.Instance.AllStats[_id].speed;
         _type = GameManager.Instance.AllStats[_id].type;
+        _price = GameManager.Instance.AllStats[_id].price;
     }
 
 }

@@ -7,7 +7,10 @@ public class HpBar : MonoBehaviour
 
     private void Awake()
     {
-        GameManager.Instance.GetData += HpSet;
+        if (GameManager.Instance != null)
+        {
+            HpSet();
+        }
     }
 
     private void HpSet()

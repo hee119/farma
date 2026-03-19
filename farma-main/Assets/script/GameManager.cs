@@ -10,8 +10,6 @@ public class GameManager : MonoBehaviour
     private static GameManager instance;
     public string AllStatURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv";
     public string csvText;
-    public event Action GetData; 
-    
     public struct Stat
     {
         public string id { get; }
@@ -19,9 +17,9 @@ public class GameManager : MonoBehaviour
         public int attack { get; }
         public float speed { get; }
         public float hp { get; }
-
         public string type { get; }
-        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type)
+        public int price { get; }
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price)
         {
             id = _id;
             name = _name;
@@ -29,6 +27,7 @@ public class GameManager : MonoBehaviour
             speed = _speed;
             hp = _hp;
             type = _type;
+            price = _price;
         }
     }
     public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
@@ -91,32 +90,21 @@ public class GameManager : MonoBehaviour
 
             string idString = line[0].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
             string name = line[1].Trim().Replace("\"", "");
-            int attack = int.Parse(line[2].Trim().Replace("\"", ""));
-            float speed = float.Parse(line[3].Trim().Replace("\"", ""));
-            float hp = float.Parse(line[4].Trim().Replace("\"", ""));
             string type = line[5].Trim().Replace("\"", "");
-            Stat stat = new Stat(idString, name, attack, speed, hp, type);
+
+            // 변환 실패하면 그냥 0으로 넘어감
+            int.TryParse(line[2].Trim().Replace("\"", ""), out int attack);
+            float.TryParse(line[3].Trim().Replace("\"", ""), out float speed);
+            float.TryParse(line[4].Trim().Replace("\"", ""), out float hp);
+            int.TryParse(line[6].Trim().Replace("\"", ""), out int price);
+
+            Stat stat = new Stat(idString, name, attack, speed, hp, type, price);
             AllStats.Add(idString, stat);
         }
-        StartCoroutine(StartGetData());
-
+        
         foreach (Stat stat in AllStats.Values)
         {
-            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}");
-        }
-    }
-
-    IEnumerator StartGetData()
-    {
-        while (true)
-        {
-            if (GetData != null)
-            {
-                GetData();
-                break;
-            }
-
-            yield return null;
+            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}, {stat.price}");
         }
     }
 }

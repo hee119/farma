@@ -12,7 +12,10 @@ public class PlayerMove : MonoBehaviour
     
     void Awake()
     {
-        GameManager.Instance.GetData += setSpeed;
+        if (GameManager.Instance != null)
+        {
+            SetSpeed();
+        }
     }
     
     void FixedUpdate()
@@ -32,7 +35,7 @@ public class PlayerMove : MonoBehaviour
         }
     }
 
-    void setSpeed()
+    void SetSpeed()
     {
         _speed = GameManager.Instance.AllStats["Player"].speed;
     }

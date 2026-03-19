@@ -6882,6 +6882,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fc11856a2ce245d8bbfce3437169cc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  AllStatURL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv
+  csvText: 
 --- !u!4 &2001968318
 Transform:
   m_ObjectHideFlags: 0

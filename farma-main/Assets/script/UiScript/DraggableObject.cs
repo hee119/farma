@@ -4,15 +4,18 @@ using UnityEngine.EventSystems;
 public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     private Transform canvas;
-    private Transform previousParent;
+    public Transform previousParent { private set; get; }
     private RectTransform rect;
     private CanvasGroup canvasGroup;
-
+    private ItemManager _itemManager;
+    private ItemManager _targetSlot = null;
     private void Awake()
     {
         canvas = FindObjectOfType<Canvas>().transform;
         rect = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
+        _itemManager = GetComponent<ItemManager>();
+        previousParent = transform.parent;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -39,6 +42,25 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             rect.position = previousParent.GetComponent<RectTransform>().position;
         }
 
+        foreach (Transform sibling in transform.parent)
+        {
+            if (sibling == transform) continue; // 자기 자신 제외
+            if (sibling.name == transform.name) // 이름이 같은 형제
+            {
+                _targetSlot = sibling.GetComponent<ItemManager>();
+                break;
+            }
+        }
+        
+        if (_targetSlot != null && _targetSlot.IsMaxAmount(_itemManager))
+        {
+            (_targetSlot.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetSlot.myMom);
+            var targetDraggableObject = _targetSlot.GetComponent<DraggableObject>();
+            transform.SetParent(_itemManager.myMom);
+            _targetSlot.transform.SetParent(_targetSlot.myMom);
+            (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
+        }
+        
         canvasGroup.alpha = 1.0f;
         canvasGroup.blocksRaycasts = true;
     }
