@@ -43,6 +43,9 @@ public class Hatbar : MonoBehaviour
 
     public void Update()
     {
-        
+        if(itemManager != null && itemManager.returnAmount() > 1 && textMeshProUGUI != null)
+        {
+            textMeshProUGUI.text = itemManager.returnAmount().ToString();
+        }
     }
 }
