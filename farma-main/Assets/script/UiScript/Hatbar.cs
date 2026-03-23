@@ -9,11 +9,8 @@ public class Hatbar : MonoBehaviour
     public List<GameObject> SlotList = new List<GameObject>();
     public List<slotManage> SlotManages = new List<slotManage>();
     public InventoryUi inventory;
-    private ItemManager itemManager;
-    private TextMeshProUGUI textMeshProUGUI;
     public void Awake()
     {
-        Debug.LogError("sldjfrnf");
         for (int i = 0; i < SlotList.Count; i++)
         {
             SlotManages.Add(SlotList[i].GetComponent<slotManage>());
@@ -25,27 +22,15 @@ public class Hatbar : MonoBehaviour
         {
             if(SlotManages[i].EmptySet())
             {
-                GameObject itemManagerPerfap = new GameObject("itemManagerPerfap", typeof(RectTransform));                item.transform.SetParent(itemManagerPerfap.transform);
-                itemManagerPerfap.transform.SetParent(SlotManages[i].transform);
-                itemManagerPerfap.tag = "ItemUi";
-                itemManagerPerfap.AddComponent<CanvasGroup>();
-                itemManager = itemManagerPerfap.AddComponent<ItemManager>();
-                itemManagerPerfap.AddComponent<DraggableObject>();
-                textMeshProUGUI = itemManagerPerfap.AddComponent<TextMeshProUGUI>();
-                
+                var itemManagerPerfap = SlotManages[i].transform.GetChild(2);
+                item.transform.SetParent(itemManagerPerfap);
+                ItemManager itemManager = SlotManages[i].transform.GetChild(SlotManages[i].SetItemManager()).GetComponent<ItemManager>();
+                itemManagerPerfap.GetComponent<DraggableObject>().SetMyAmount(itemManager);
+                itemManager.SetType();
                 SlotManages[i].isEmpty = false;
                 item.transform.localPosition = Vector3.zero;
-                itemManagerPerfap.transform.position = SlotList[i].transform.position;
                 break;
             }
-        }
-    }
-
-    public void Update()
-    {
-        if(itemManager != null && itemManager.returnAmount() > 1 && textMeshProUGUI != null)
-        {
-            textMeshProUGUI.text = itemManager.returnAmount().ToString();
         }
     }
 }

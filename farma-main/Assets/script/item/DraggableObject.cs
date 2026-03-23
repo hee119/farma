@@ -2,7 +2,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
-
+using TMPro;
 public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     private Transform canvas;
@@ -11,13 +11,19 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     private CanvasGroup canvasGroup;
     private ItemManager _itemManager;
     private ItemManager _targetSlot = null;
+    private TextMeshProUGUI myAmount;
     private void Awake()
     {
         canvas = FindObjectOfType<Canvas>().transform;
         rect = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
         _itemManager = GetComponent<ItemManager>();
+        myAmount = GetComponent<TextMeshProUGUI>();
         previousParent = transform.parent;
+        if(myAmount == null)
+        {
+            Debug.LogWarning("텍스트 매쉬 프로가 널입니다.");
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -39,6 +45,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        transform.SetAsLastSibling();
         if (transform.parent == canvas)
         {
             transform.SetParent(previousParent);
@@ -54,7 +61,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
                 break;
             }
         }
-        
+
         if (_targetSlot != null && _targetSlot.IsMaxAmount(_itemManager))
         {
             (_targetSlot.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetSlot.myMom);
@@ -62,19 +69,31 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             transform.SetParent(_itemManager.myMom);
             _targetSlot.transform.SetParent(_targetSlot.myMom);
             (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
+            _itemManager.myMom.GetComponent<slotManage>().SetItemManager();
+            
         }
-        else if(_targetSlot != null && !_targetSlot.IsMaxAmount(_itemManager))
+        else if (_targetSlot != null && !_targetSlot.IsMaxAmount(_itemManager))
         {
-            while (transform.childCount > 0)
+            while (_targetSlot.ReturnAmount() < (int)_targetSlot.type && _itemManager.ReturnAmount() > 0)
             {
                 var child = transform.GetChild(0);
                 child.SetParent(_targetSlot.transform);
                 child.transform.localPosition = Vector3.zero;
             }
-            transform.SetParent(_itemManager.myMom.transform);
             rect.anchoredPosition = Vector3.zero;
-        }     
+        }
+        SetMyAmount(_itemManager);
+        SetMyAmount(_targetSlot);
         canvasGroup.alpha = 1.0f;
         canvasGroup.blocksRaycasts = true;
+        
+    }
+
+    public void SetMyAmount(ItemManager itemManager)
+    {
+        if (itemManager != null && itemManager.ReturnAmount() > 1)
+        {
+            myAmount.text = itemManager.ReturnAmount().ToString();
+        }
     }
 }

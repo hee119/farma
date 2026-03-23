@@ -4,12 +4,13 @@ using UnityEngine;
 
 public class ItemManager : MonoBehaviour
 {
-    public string type;
+    public maxAmount type;
     public int amount = 1;
     public Dictionary<string, int> max_Amount = new Dictionary<string, int>();
     public Transform myMom;
     public enum maxAmount
     {
+        None = 1000,
         TOOL = 1,
         CROPS = 64
     }
@@ -20,27 +21,34 @@ public class ItemManager : MonoBehaviour
         {
             max_Amount.Add(i.ToString(), (int)i);
         }
-        type = transform.GetChild(0).GetComponent<PrefapInfo>()._type;
+        type = maxAmount.None;
         myMom = transform.parent;
     }
 
     public bool IsMaxAmount(ItemManager itemManager)
     {
-        amount = transform.childCount;
+        ReturnAmount();
         if (type != itemManager.type)
         {
             return true;
         }
 
-        if (amount + itemManager.amount > max_Amount[type])
+        if (amount + itemManager.amount > (int)itemManager.type)
         {
             return true;
         }
         return false;
     }
     
-    public int returnAmount()
+    public int ReturnAmount()
     {
+        amount = transform.childCount;
         return amount;
+    }
+
+    public void SetType()
+    {
+        if(transform.GetChild(0) != null)
+        type = (maxAmount)Enum.Parse(typeof(maxAmount), transform.GetChild(0).GetComponent<PrefapInfo>()._type);
     }
 }

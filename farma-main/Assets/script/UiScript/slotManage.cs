@@ -8,24 +8,35 @@ public class slotManage : MonoBehaviour
     public GameObject slotOutLine { get; set; }
     public bool isSelected { get; set; }
 
+    public GameObject ItemManagereObject;
+    public ItemManager ItemManager;
     private void Awake()
     {
         if(slotOutLine == null)
-        slotOutLine = gameObject.transform.GetChild(0).gameObject;
+        slotOutLine = transform.GetChild(0).gameObject;
         isSelected = false;
+        SetItemManager();
     }
 
     public bool EmptySet()
     {
-        GameObject ItemUI = transform.GetChild(transform.childCount - 1).gameObject;
-        if (ItemUI.CompareTag("ItemUi") == false)
-        {
-            isEmpty = true;
-        }
+        if (ItemManager.ReturnAmount() > (int)ItemManager.type)
+            return false;
         else
+            return true;
+    }
+
+    public int SetItemManager()
+    {
+        foreach (Transform child in transform)
         {
-            isEmpty = false;
+            if (child.CompareTag("ItemUi"))
+            {
+                ItemManagereObject = child.gameObject;
+                break;
+            }
         }
-        return isEmpty;
+        ItemManager = ItemManagereObject.GetComponent<ItemManager>();
+        return ItemManager.transform.GetSiblingIndex();
     }
 }
