@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -20,6 +21,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        _targetSlot = null;
         previousParent = transform.parent;
 
         transform.SetParent(canvas);
@@ -60,7 +62,17 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             _targetSlot.transform.SetParent(_targetSlot.myMom);
             (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
         }
-        
+        else if(_targetSlot != null && !_targetSlot.IsMaxAmount(_itemManager))
+        {
+            while (transform.childCount > 0)
+            {
+                var child = transform.GetChild(0);
+                child.SetParent(_targetSlot.transform);
+                child.transform.localPosition = Vector3.zero;
+            }
+            transform.SetParent(_itemManager.myMom.transform);
+            rect.anchoredPosition = Vector3.zero;
+        }     
         canvasGroup.alpha = 1.0f;
         canvasGroup.blocksRaycasts = true;
     }
