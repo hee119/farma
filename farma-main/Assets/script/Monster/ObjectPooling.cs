@@ -6,93 +6,67 @@ using UnityEngine.Networking;
 using UnityEngine.Pool;
 public class ObjectPooling : MonoBehaviour
 {
-    private Dictionary<int, IObjectPool<PooledMonster>> _pools = new();
-    private GameObject _MonsterPrefab;
+    private Dictionary<string, IObjectPool<PooledObject>> _pools = new();
     [SerializeField] private int maxSize = 50;
     
-    public string StageInfoURL = "https://docs.google.com/spreadsheets/d/1U2n-LbFsLrr09Svq937fddejpgyvyW24ZaRDjc5AnZU/gviz/tq?tqx=out:csv";
-
     private int stage = 1;
     
     GameObject[] prefabs;
-    MonsterInfo[] monsterInfos;
 
-    public int id = 0;
+    public string id = null;
 
 
     private void Awake()
     {
         prefabs = Resources.LoadAll<GameObject>("Prefabs");
-        monsterInfos = new MonsterInfo[prefabs.Length];
         for (int i = 0; i < prefabs.Length; i++)
         {
-            monsterInfos[i] = prefabs[i].GetComponent<MonsterInfo>();
+                var a = prefabs[i].GetComponent<PrefapInfo>();
+                id = a._id;
+            SetPool(i);
         }
-        StartCoroutine(LoadCSV());
     }
 
-    private PooledMonster CreatePooledMonster(GameObject prefab, IObjectPool<PooledMonster> pool)
+    private PooledObject CreatePool(GameObject prefab, IObjectPool<PooledObject> pool)
     {
-        PooledMonster pooledMonster = Instantiate(prefab).GetComponent<PooledMonster>();
-        pooledMonster.SetManagedPool(pool);
-        return pooledMonster;
+        PooledObject pooledObject = Instantiate(prefab).GetComponent<PooledObject>();
+        pooledObject.SetManagedPool(pool);
+        return pooledObject;
     }
 
-    private void OnGetMonster(PooledMonster pooledMonster)
+    private void OnGet(PooledObject pooledObject)
     {
-        pooledMonster.gameObject.SetActive(true);
+        pooledObject.gameObject.SetActive(true);
     }
     
-    private void OnReleaseMonster(PooledMonster pooledMonster)
+    private void OnRelease(PooledObject pooledObject)
     {
-        pooledMonster.gameObject.SetActive(false);
+        pooledObject.gameObject.SetActive(false);
     }
     
-    private void OnDestroyMonster(PooledMonster pooledMonster)
+    private void OnDestroyPool(PooledObject pooledObject)
     {
-        Destroy(pooledMonster.gameObject);
+        Destroy(pooledObject.gameObject);
     }
-    
-    IEnumerator LoadCSV()
-    {
-        UnityWebRequest www = UnityWebRequest.Get(StageInfoURL);
-        yield return www.SendWebRequest();
 
-        if (www.result != UnityWebRequest.Result.Success)
+    void SetPool(int i)
+    {
+        ObjectPool<PooledObject> pool = null;
+            pool = new ObjectPool<PooledObject>(
+            () => CreatePool(prefabs[i], pool), // 풀에서 새 객체 만들 때
+            OnGet,    // 가져올 때
+            OnRelease,// 반납할 때
+            OnDestroyPool, // 풀 삭제 시
+            maxSize: maxSize
+        );
+        _pools.Add(id, pool);
+    }
+
+    void Update()
+    {
+        if (Input.GetKey(KeyCode.Space))
         {
-            Debug.LogError(www.error);
+            _pools["DefaltCarrot"].Get();
         }
-        else
-        {
-            string csvText = www.downloadHandler.text;
-            SetInfo(csvText);
-        }
-    }
-    
-    void SetInfo(string csvText)
-    {
-        string[] lines = csvText.Split('\n');
-        
-            string[] line = lines[stage].Split(',');
-
-            for (int i = 0; i < line.Length; i++)
-            {
-                for (int j = 0; j < monsterInfos.Length; j++)
-                {
-                    if (line[i].Trim().Replace("\"", "") == monsterInfos[j].id.ToString()){
-                        int id = monsterInfos[j].id;
-                        GameObject prefab = prefabs[j];
-                        ObjectPool<PooledMonster> pool = null;
-                        
-                        pool = new ObjectPool<PooledMonster>(() => CreatePooledMonster(prefab, pool),
-                            OnGetMonster, OnReleaseMonster, OnDestroyMonster, maxSize: maxSize);
-                        
-                            _pools.Add(id , pool);
-                            PooledMonster m = _pools[id].Get();
-                            _pools[id].Release(m);
-                        break;
-                    }
-                }
-            }
     }
 }

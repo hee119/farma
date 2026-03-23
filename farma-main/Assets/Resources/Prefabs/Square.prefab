@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 8395848664881422819}
   m_Layer: 6
   m_Name: Square
-  m_TagString: Untagged
+  m_TagString: Monster
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -62,8 +62,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 506febd220213a9458b4365d4f5ba45b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterInfo
-  id: 0
+  _id: Monster1
   _speed: 0
+  _type: 
 --- !u!114 &7985416905229746964
 MonoBehaviour:
   m_ObjectHideFlags: 0

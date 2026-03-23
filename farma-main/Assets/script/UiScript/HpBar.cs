@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class HpBar : MonoBehaviour
@@ -6,14 +7,20 @@ public class HpBar : MonoBehaviour
 
     private void Awake()
     {
-        PlayerInfo.Instance.OnPlayerDataLoaded += HpSet;
+        if (GameManager.Instance != null)
+        {
+            HpSet();
+        }
     }
 
     private void HpSet()
     {
-        for(int i = 0; i < PlayerInfo.Instance.hp; i++)
+        for(int i = 0; i < GameManager.Instance.AllStats["Player"].hp; i++)
         {
+            Debug.Log(i);
             Instantiate(hpUi, transform);
         }
+        Debug.Log($"{GameManager.Instance.AllStats["Player"].hp}");
+
     }
 }

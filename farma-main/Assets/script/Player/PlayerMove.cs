@@ -2,27 +2,28 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PlayerMove : MonoBehaviour
 {
     Vector2 moveDirection;
-    public float speed = 0;
+    public float _speed = 0;
     SpriteRenderer sr;
+    
     void Awake()
     {
-        
+        if (GameManager.Instance != null)
+        {
+            SetSpeed();
+        }
     }
-
-    void Start()
-    {
-        
-    }
+    
     void FixedUpdate()
     {
         bool hasControl = moveDirection != Vector2.zero;
         if (hasControl)
         {
-            transform.Translate(moveDirection * speed * Time.deltaTime);
+            transform.Translate(moveDirection * _speed * Time.deltaTime);
         }
     }
     void OnMove(InputValue value)
@@ -32,5 +33,10 @@ public class PlayerMove : MonoBehaviour
         {
             moveDirection = new Vector2(input.x, input.y);
         }
+    }
+
+    void SetSpeed()
+    {
+        _speed = GameManager.Instance.AllStats["Player"].speed;
     }
 }

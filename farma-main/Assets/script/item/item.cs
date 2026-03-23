@@ -6,6 +6,11 @@ public class item : MonoBehaviour
 {
     public Hatbar hatbar;
     public GameObject itemUi;
+
+    void Awake()
+    {
+        hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))

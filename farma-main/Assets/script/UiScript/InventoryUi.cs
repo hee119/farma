@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 public class InventoryUi : MonoBehaviour
 {
     public GameObject inventory;
-    public GameObject itemUi;
     void Start()
     {
         inventory.SetActive(false);
@@ -13,7 +12,6 @@ public class InventoryUi : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.I))
         {
             inventory.SetActive(!inventory.activeSelf);
-            itemUi.SetActive(inventory.activeSelf);
         }
     }
 }
