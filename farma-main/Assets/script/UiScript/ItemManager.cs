@@ -5,7 +5,7 @@ using UnityEngine;
 public class ItemManager : MonoBehaviour
 {
     public maxAmount type;
-    public int amount = 1;
+    public int amount = 0;
     public Dictionary<string, int> max_Amount = new Dictionary<string, int>();
     public Transform myMom;
     public enum maxAmount
@@ -33,7 +33,7 @@ public class ItemManager : MonoBehaviour
             return true;
         }
 
-        if (amount + itemManager.amount > (int)itemManager.type)
+        if (amount + itemManager.amount >= (int)itemManager.type)
         {
             return true;
         }
@@ -49,6 +49,6 @@ public class ItemManager : MonoBehaviour
     public void SetType()
     {
         if(transform.GetChild(0) != null)
-        type = (maxAmount)Enum.Parse(typeof(maxAmount), transform.GetChild(0).GetComponent<PrefapInfo>()._type);
+            type = (maxAmount)Enum.Parse(typeof(maxAmount), transform.GetChild(0).GetComponent<PrefapInfo>()._type);
     }
 }

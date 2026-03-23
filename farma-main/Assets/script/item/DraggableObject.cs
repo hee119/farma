@@ -10,8 +10,9 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     private RectTransform rect;
     private CanvasGroup canvasGroup;
     private ItemManager _itemManager;
-    private ItemManager _targetSlot = null;
+    private ItemManager _targetItemManager = null;
     private TextMeshProUGUI myAmount;
+    private DraggableObject targetDraggableObject;
     private void Awake()
     {
         canvas = FindObjectOfType<Canvas>().transform;
@@ -28,7 +29,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        _targetSlot = null;
+        _targetItemManager = null;
         previousParent = transform.parent;
 
         transform.SetParent(canvas);
@@ -57,43 +58,55 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             if (sibling == transform) continue; // 자기 자신 제외
             if (sibling.name == transform.name) // 이름이 같은 형제
             {
-                _targetSlot = sibling.GetComponent<ItemManager>();
+                _targetItemManager = sibling.GetComponent<ItemManager>();
                 break;
             }
         }
 
-        if (_targetSlot != null && _targetSlot.IsMaxAmount(_itemManager))
+        if (_targetItemManager != null && _targetItemManager.IsMaxAmount(_targetItemManager))
         {
-            (_targetSlot.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetSlot.myMom);
-            var targetDraggableObject = _targetSlot.GetComponent<DraggableObject>();
+            (_targetItemManager.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetItemManager.myMom);
+            targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
             transform.SetParent(_itemManager.myMom);
-            _targetSlot.transform.SetParent(_targetSlot.myMom);
+            _targetItemManager.transform.SetParent(_targetItemManager.myMom);
             (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
             _itemManager.myMom.GetComponent<slotManage>().SetItemManager();
             
         }
-        else if (_targetSlot != null && !_targetSlot.IsMaxAmount(_itemManager))
+        else if (_targetItemManager != null && !_targetItemManager.IsMaxAmount(_targetItemManager))
         {
-            while (_targetSlot.ReturnAmount() < (int)_targetSlot.type && _itemManager.ReturnAmount() > 0)
+            targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
+            while (_targetItemManager.ReturnAmount() < (int)_targetItemManager.type && _itemManager.ReturnAmount() > 0)
             {
                 var child = transform.GetChild(0);
-                child.SetParent(_targetSlot.transform);
+                child.SetParent(_targetItemManager.transform);
                 child.transform.localPosition = Vector3.zero;
             }
+            _itemManager.transform.SetParent(_itemManager.myMom);
             rect.anchoredPosition = Vector3.zero;
         }
-        SetMyAmount(_itemManager);
-        SetMyAmount(_targetSlot);
+        
+        SetMyAmount(_itemManager, this);
+        SetMyAmount(_targetItemManager ,targetDraggableObject);
         canvasGroup.alpha = 1.0f;
         canvasGroup.blocksRaycasts = true;
         
     }
 
-    public void SetMyAmount(ItemManager itemManager)
+    public void SetMyAmount(ItemManager itemManager, DraggableObject draggableObject)
     {
-        if (itemManager != null && itemManager.ReturnAmount() > 1)
+        if (itemManager != null && draggableObject != null && itemManager.ReturnAmount() > 1 )
         {
-            myAmount.text = itemManager.ReturnAmount().ToString();
+            draggableObject.myAmount.text = itemManager.ReturnAmount().ToString();
+        }
+        else if(itemManager != null && draggableObject != null && itemManager.ReturnAmount() <= 1)
+        {
+            draggableObject.myAmount.text = "";
+        }
+
+        if (itemManager == null || draggableObject == null)
+        {
+            return;
         }
     }
 }

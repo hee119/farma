@@ -1,15 +1,15 @@
 using System;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 public class slotManage : MonoBehaviour
 {
-    public bool isEmpty {get;set;} = true;
     public GameObject slotOutLine { get; set; }
     public bool isSelected { get; set; }
-
-    public GameObject ItemManagereObject;
-    public ItemManager ItemManager;
+    
+    public GameObject itemManagereObject;
+    public ItemManager itemManager;
     private void Awake()
     {
         if(slotOutLine == null)
@@ -20,10 +20,12 @@ public class slotManage : MonoBehaviour
 
     public bool EmptySet()
     {
-        if (ItemManager.ReturnAmount() > (int)ItemManager.type)
-            return false;
-        else
+        if(itemManager.ReturnAmount() < (int)itemManager.type)
             return true;
+        else
+        {
+            return false;
+        }
     }
 
     public int SetItemManager()
@@ -32,11 +34,11 @@ public class slotManage : MonoBehaviour
         {
             if (child.CompareTag("ItemUi"))
             {
-                ItemManagereObject = child.gameObject;
+                itemManagereObject = child.gameObject;
                 break;
             }
         }
-        ItemManager = ItemManagereObject.GetComponent<ItemManager>();
-        return ItemManager.transform.GetSiblingIndex();
+        itemManager = itemManagereObject.GetComponent<ItemManager>();
+        return itemManager.transform.GetSiblingIndex();
     }
 }
