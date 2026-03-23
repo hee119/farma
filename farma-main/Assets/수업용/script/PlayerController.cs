@@ -5,9 +5,11 @@ public class PlayerController : MonoBehaviour
     private NewActions inputActions;
 
     private Vector2 moveInput;
-    private int jumpInput;
+    private Rigidbody player_rigidbody;
     void Awake()
     {
+        player_rigidbody = GetComponent<Rigidbody>();
+
         inputActions = new NewActions();
 
         inputActions.player.Move.performed += OnMove;
@@ -51,5 +53,14 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
         transform.Translate(moveDirection * 5f * Time.deltaTime);
+    }
+
+    public void ApplySaveData(SaveData data)
+    {
+        player_rigidbody.isKinematic = true;
+
+        transform.position = data.position;
+
+        player_rigidbody.isKinematic = false;
     }
 }

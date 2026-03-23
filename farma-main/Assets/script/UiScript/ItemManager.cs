@@ -39,5 +39,8 @@ public class ItemManager : MonoBehaviour
         return false;
     }
     
-    
+    public int returnAmount()
+    {
+        return amount;
+    }
 }
