@@ -42,13 +42,13 @@ public class ItemManager : MonoBehaviour
     
     public int ReturnAmount()
     {
-        amount = transform.childCount;
+        amount = transform.childCount - 1;// 자식으로 둔 텍스트 때문에 뺀거임
         return amount;
     }
 
     public void SetType()
     {
-        if(transform.GetChild(0) != null)
-            type = (maxAmount)Enum.Parse(typeof(maxAmount), transform.GetChild(0).GetComponent<PrefapInfo>()._type);
+        if(transform.GetChild(1) != null)
+            type = (maxAmount)Enum.Parse(typeof(maxAmount), transform.GetChild(1).GetComponent<PrefapInfo>()._type);
     }
 }

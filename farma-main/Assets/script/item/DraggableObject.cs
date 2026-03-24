@@ -19,7 +19,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         rect = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
         _itemManager = GetComponent<ItemManager>();
-        myAmount = GetComponent<TextMeshProUGUI>();
+        myAmount = GetComponentInChildren<TextMeshProUGUI>();
         previousParent = transform.parent;
         if(myAmount == null)
         {
