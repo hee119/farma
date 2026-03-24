@@ -6,6 +6,13 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 moveInput;
     private Rigidbody player_rigidbody;
+
+    public float jumpForce = 1.1f;
+
+    [Header("바닥 감지 레이케스트")]
+    public float rayLength = 1.1f;
+    public LayerMask groundLayer;
+    private bool isGrounded;
     void Awake()
     {
         player_rigidbody = GetComponent<Rigidbody>();
@@ -41,16 +48,28 @@ public class PlayerController : MonoBehaviour
 
     private void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (isGrounded)
         {
-            Vector3 jumpDirection = new Vector3(0f, 3f, 0f);
-            transform.Translate(jumpDirection);
+            player_rigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         }
 
     }
 
     private void Update()
     {
+        Vector3 origin = transform.position;
+        Vector3 direction = Vector3.down;
+
+        Debug.DrawRay(origin, direction * rayLength, Color.red);
+
+        if(Physics.Raycast(origin, direction, rayLength, groundLayer))
+        {
+            isGrounded = true;
+        }
+        else
+        {
+            isGrounded = false;
+        }
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
         transform.Translate(moveDirection * 5f * Time.deltaTime);
     }
