@@ -47,13 +47,10 @@ public class PlayerMove : MonoBehaviour
     bool CanIGo()
     {
         Vector3 playerPos = transform.position;
-        Vector3 dir = new Vector3(moveDirection.x, 0f, moveDirection.y);
-        Vector3 nextPos = (playerPos + dir);
+        Vector3 dir = new Vector3(moveDirection.x, 0f, moveDirection.x);  
+        Vector3 nextPos = (playerPos + dir.normalized);
         Vector3Int cellPos = tilemap.WorldToCell(nextPos);
         tile = tilemap.GetTile<CustomTile>(cellPos);
-        Debug.Log($"nextPos is {nextPos}");
-        Debug.Log($"cellPos is {cellPos}");
-        Debug.Log($"tile is {tile}");
         if (tile != null && tile.isWall == true)
         {
             return false;
