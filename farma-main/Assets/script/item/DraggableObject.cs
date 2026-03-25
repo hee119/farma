@@ -76,9 +76,15 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         else if (_targetItemManager != null && !_targetItemManager.IsMaxAmount(_targetItemManager))
         {
             targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
-            while (_targetItemManager.ReturnAmount() < (int)_targetItemManager.type && _itemManager.ReturnAmount() > 0)
+            int a = 0;// 혹시 아이템이 아니라면 a++해서 다음 아이로 넘어가
+            while (_targetItemManager.ReturnAmount() < (int)_targetItemManager.type && _itemManager.ReturnAmount() > 0 && transform.childCount > 1)
             {
-                var child = transform.GetChild(0);
+                var child = transform.GetChild(a);
+                if (child != null && !child.CompareTag("ItemUi"))
+                {
+                    a++;
+                    continue;
+                }
                 child.SetParent(_targetItemManager.transform);
                 child.transform.localPosition = Vector3.zero;
             }
