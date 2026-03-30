@@ -7,7 +7,8 @@ public class PlayerHatbar : MonoBehaviour
 {
     Hatbar hatbar = null;
     List<slotManage> slotManages = new List<slotManage>();
-
+    public GameObject curentItme { get; private set; }
+    public ItemManager curentItmeManager { get; private set; }
     private void Awake()
     {
         hatbar = GameObject.FindWithTag("hatbar").GetComponent<Hatbar>();
@@ -29,7 +30,7 @@ public class PlayerHatbar : MonoBehaviour
         
     }
     
-    void OnHatbar(InputValue value)
+    private void OnHatbar(InputValue value)
     {
         if(!value.isPressed) return;
         Debug.Log(value);
@@ -43,5 +44,13 @@ public class PlayerHatbar : MonoBehaviour
         int hatValue = (int)value.Get<float>() - 1;
         slotManages[hatValue].slotOutLine.GetComponent<Image>().color = new Color(0,0,0,1);
         slotManages[hatValue].isSelected = true;
+        for (int i = 0; i < slotManages[hatValue].transform.childCount; i++)
+        {
+            if (slotManages[hatValue].transform.GetChild(i).CompareTag("ItemUi"))
+            {
+                curentItme = slotManages[hatValue].transform.GetChild(i).gameObject;
+                curentItmeManager = curentItme.GetComponent<ItemManager>();
+            }
+        }
     }
 }

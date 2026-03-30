@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class ItemManager : MonoBehaviour
 {
-    public maxAmount type;
+    public Type type;
     public int amount = 0;
     public Dictionary<string, int> max_Amount = new Dictionary<string, int>();
     public Transform myMom;
-    public enum maxAmount
+    public enum Type
     {
         None = 1000,
         TOOL = 1,
@@ -17,11 +17,11 @@ public class ItemManager : MonoBehaviour
 
     private void Awake()
     {
-        foreach (var i in Enum.GetValues(typeof(maxAmount)))
+        foreach (var i in Enum.GetValues(typeof(Type)))
         {
             max_Amount.Add(i.ToString(), (int)i);
         }
-        type = maxAmount.None;
+        type = Type.None;
         myMom = transform.parent;
     }
 
@@ -42,13 +42,17 @@ public class ItemManager : MonoBehaviour
     
     public int ReturnAmount()
     {
-        amount = transform.childCount - 1;// ÀÚ½ÄÀ¸·Î µÐ ÅØ½ºÆ® ¶§¹®¿¡ »«°ÅÀÓ
+        amount = transform.childCount - 1;// ï¿½Ú½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ø½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         return amount;
     }
 
     public void SetType()
     {
-        if(transform.GetChild(1) != null)
-            type = (maxAmount)Enum.Parse(typeof(maxAmount), transform.GetChild(1).GetComponent<PrefapInfo>()._type);
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            if(transform.GetChild(i).CompareTag("ItemUi"))
+            type = (Type)Enum.Parse(typeof(Type), transform.GetChild(i).GetComponent<PrefapInfo>()._type);
+        }
+            
     }
 }

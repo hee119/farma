@@ -21,10 +21,17 @@ public class Hatbar : MonoBehaviour
         {
             if(SlotManages[i].EmptySet())
             {
-                var itemManagerPerfap = SlotManages[i].transform.GetChild(2);
-                item.transform.SetParent(itemManagerPerfap);
+                var itemManagerPrefap = transform;
+                for (int j = 0; j < SlotManages[i].transform.childCount; j++)
+                {
+                    if(SlotManages[i].transform.GetChild(j).CompareTag("ItemUi"))
+                    itemManagerPrefap = SlotManages[i].transform.GetChild(j);
+                }
+                item.transform.SetParent(itemManagerPrefap);
                 ItemManager itemManager = SlotManages[i].transform.GetChild(SlotManages[i].SetItemManager()).GetComponent<ItemManager>();
-                DraggableObject drag = itemManagerPerfap.GetComponent<DraggableObject>();
+                DraggableObject drag = itemManagerPrefap.GetComponent<DraggableObject>();
+                Debug.Log(drag);
+                Debug.Log(itemManager);
                 drag.SetMyAmount(itemManager, drag);   
                 itemManager.SetType();
                 item.transform.localPosition = Vector3.zero;

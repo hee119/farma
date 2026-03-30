@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 506febd220213a9458b4365d4f5ba45b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterInfo
-  _id: DefaltCarrot
+  _id: DefaltHoe
   _speed: 0
   _type: 
   _price: 0
@@ -257,13 +257,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6067974118656298545, guid: 0b73c14762a79402ea46a9a97aae5d22, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6417551652065280162}
-    - targetCorrespondingSourceObject: {fileID: 6067974118656298545, guid: 0b73c14762a79402ea46a9a97aae5d22, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8311695875739180290}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b73c14762a79402ea46a9a97aae5d22, type: 3}
 --- !u!224 &3605355571117570631 stripped
 RectTransform:
@@ -275,31 +269,3 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6067974118656298545, guid: 0b73c14762a79402ea46a9a97aae5d22, type: 3}
   m_PrefabInstance: {fileID: 61185923910906241}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6417551652065280162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6119448554281074608}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 506febd220213a9458b4365d4f5ba45b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PrefapInfo
-  _id: DefaltCarrot
-  _speed: 0
-  _type: 
-  _price: 0
---- !u!225 &8311695875739180290
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6119448554281074608}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0

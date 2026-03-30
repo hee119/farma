@@ -15,6 +15,8 @@ public class item : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            Debug.Log(itemUi);
+            Debug.Log(hatbar);
             hatbar.CheckEmpty(itemUi);
             gameObject.SetActive(false);
             Image childImage = itemUi.GetComponentInChildren<Image>();

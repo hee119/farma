@@ -51,7 +51,7 @@ public class PlayerMove : MonoBehaviour
         Vector3 nextPos = (playerPos + dir.normalized);
         Vector3Int cellPos = tilemap.WorldToCell(nextPos);
         tile = tilemap.GetTile<CustomTile>(cellPos);
-        if (tile != null && tile.isWall == true)
+        if (tile != null && tile.CurrentState == CustomTile.TileState.isWall)
         {
             return false;
         }
