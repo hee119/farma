@@ -12,8 +12,6 @@ public class TileManager : MonoBehaviour
     public GameObject outLintGameObject;
     private PlayerHatbar playerHatbar;
     private Camera camera;
-    private Dictionary<CustomTile.TileState, float>  growthTimes = new Dictionary<CustomTile.TileState, float>();// 식물 자라는 시간
-    public List<Tile> farmTilesList = new List<Tile>(); // 딕셔너리에 키와 값 넣기위해 사용
     private Dictionary<string, Tile>  farmTiles = new Dictionary<string, Tile>();// 농사 관련 타일
     
     private void Awake()
@@ -29,15 +27,6 @@ public class TileManager : MonoBehaviour
         }
         playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
         camera = Camera.main;
-
-        growthTimes[CustomTile.TileState.isPlanted] = 10f;
-        growthTimes[CustomTile.TileState.isStep1] = 10f;
-        growthTimes[CustomTile.TileState.isStep2] = 10f;
-
-        foreach (var value in farmTilesList)
-        {
-            farmTiles[value.name] = value;
-        }
         
         outLintGameObject.SetActive(false);
     }
