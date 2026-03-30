@@ -17,9 +17,10 @@ public class Hatbar : MonoBehaviour
     }
     public void CheckEmpty(GameObject item)
     {
+        PrefapInfo targetItemInfo = item.GetComponent<PrefapInfo>();
         for (int i = 0; i < SlotList.Count; i++)
         {
-            if(SlotManages[i].EmptySet())
+            if(SlotManages[i].EmptySet(targetItemInfo))
             {
                 var itemManagerPrefap = transform;
                 for (int j = 0; j < SlotManages[i].transform.childCount; j++)
