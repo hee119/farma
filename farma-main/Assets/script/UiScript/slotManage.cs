@@ -20,7 +20,7 @@ public class slotManage : MonoBehaviour
 
     public bool EmptySet(PrefapInfo targetItemInfo)
     {
-        if(itemManager.ReturnAmount() < (int)itemManager.type && itemManager.type.ToString() == targetItemInfo._type || itemManager.type == ItemManager.Type.NONE)
+        if(itemManager.ReturnAmount() < itemManager.itemMaxAmout[itemManager.type] && itemManager.type.ToString() == targetItemInfo._type || itemManager.type == ItemManager.Type.NONE)
             return true;
         else
         {
