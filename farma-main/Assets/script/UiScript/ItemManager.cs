@@ -6,22 +6,23 @@ public class ItemManager : MonoBehaviour
 {
     public Type type;
     public int amount = 0;
-    public Dictionary<string, int> max_Amount = new Dictionary<string, int>();
     public Transform myMom;
     public enum Type
     {
-        None = 1000,
+        NONE = 1000,
         TOOL = 1,
-        CROPS = 64
+        WEAPON = 2,
+        CROPS = 3
     }
-
+    public Dictionary<Type, int> itemMaxAmout = new();
     private void Awake()
     {
-        foreach (var i in Enum.GetValues(typeof(Type)))
-        {
-            max_Amount.Add(i.ToString(), (int)i);
-        }
-        type = Type.None;
+        itemMaxAmout[Type.NONE] = 1000;
+        itemMaxAmout[Type.TOOL] = 1;
+        itemMaxAmout[Type.WEAPON] = 1;
+        itemMaxAmout[Type.CROPS] = 64;
+
+        type = Type.NONE;
         myMom = transform.parent;
     }
 
@@ -33,7 +34,7 @@ public class ItemManager : MonoBehaviour
             return true;
         }
 
-        if (amount + itemManager.amount >= (int)itemManager.type)
+        if (amount + itemManager.amount >= (int)itemManager.itemMaxAmout[itemManager.type])
         {
             return true;
         }

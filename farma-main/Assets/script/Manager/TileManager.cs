@@ -8,7 +8,6 @@ public class TileManager : MonoBehaviour
     public Tilemap tilemap;
     private Vector3 worldPos;
     private Vector3Int cellPos;
-    private Vector3Int ListcellPos;
     private CustomRuleTile ruleTile;
     public GameObject outLintGameObject;
     private PlayerHatbar playerHatbar;
@@ -47,16 +46,13 @@ public class TileManager : MonoBehaviour
         // 마우스 위치가져와서 타일 좌표로 변환
         worldPos = camera.ScreenToWorldPoint(Input.mousePosition);
         cellPos = tilemap.WorldToCell(worldPos);
-        if (cellPos != ListcellPos)
-        {
-            TileHover();
-            ListcellPos = cellPos;
-        }
+        
+        TileHover();
+        
         if (Input.GetMouseButton(1))
             TileClick();
         
-        if(playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type != ItemManager.Type.TOOL && outLintGameObject.activeSelf)
-            outLintGameObject.SetActive(false);
+        
 
     }
 
@@ -65,9 +61,11 @@ public class TileManager : MonoBehaviour
         Debug.Log(playerHatbar.curentItmeManager);
         ruleTile = tilemap.GetTile<CustomRuleTile>(cellPos);
         
-        if(!outLintGameObject.activeSelf && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
+        if(!outLintGameObject.activeSelf && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type != ItemManager.Type.WEAPON && playerHatbar.curentItmeManager.type != ItemManager.Type.NONE)
             outLintGameObject.SetActive(true);
-            
+
+        else if (playerHatbar.curentItmeManager != null && (playerHatbar.curentItmeManager.type == ItemManager.Type.WEAPON || playerHatbar.curentItmeManager.type == ItemManager.Type.NONE) && outLintGameObject.activeSelf)
+            outLintGameObject.SetActive(false);
         outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, 0, cellPos.y - 0.5f);
     }
 
