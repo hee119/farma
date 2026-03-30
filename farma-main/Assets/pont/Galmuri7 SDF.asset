@@ -12,9 +12,9 @@ Texture2D:
     Hash: 00000000000000000000000000000000
   m_IsAlphaChannelOptional: 0
   serializedVersion: 4
-  m_Width: 4096
-  m_Height: 4096
-  m_CompleteImageSize: 16777216
+  m_Width: 1
+  m_Height: 1
+  m_CompleteImageSize: 1
   m_MipsStripped: 0
   m_TextureFormat: 1
   m_MipCount: 1
@@ -602,6 +602,8 @@ MonoBehaviour:
     m_Unicode: 53
     m_GlyphIndex: 24
     m_Scale: 1
+  m_GlyphTable: []
+  m_CharacterTable: []
   m_AtlasTextures:
   - {fileID: -8057753060542357586}
   m_AtlasTextureIndex: 0
@@ -745,6 +747,11 @@ MonoBehaviour:
   - m_X: 417
     m_Y: 0
     m_Width: 3678
+  m_UsedGlyphRects: []
+  m_FreeGlyphRects:
+  - m_X: 0
+    m_Y: 0
+    m_Width: 4095
     m_Height: 4095
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
