@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 public class CropState : MonoBehaviour
@@ -7,7 +8,13 @@ public class CropState : MonoBehaviour
     [SerializeField] List<Sprite> step = new();
     SpriteRenderer cropSr;
     int currentStep = 0;
-
+    public string name;
+    public float isStep1Time;
+    public float isStep2Time;
+    public float isStep3Time;
+    public float canHarvestTime;
+    public float[] harvestTime;
+    public float currentTime;
     public enum CropStep
     {
         isPlented,
@@ -16,13 +23,37 @@ public class CropState : MonoBehaviour
         isStep3,
         canHarvest
     }
+    
+    
+        
+    
     private void Awake()
     {
         cropSr = GetComponent<SpriteRenderer>();
+        name = TileManager.instance.farmTiles[_id].farmTileTileData.name;
+        isStep1Time = TileManager.instance.farmTiles[_id].farmTileTileData.isStep1Time;
+        isStep2Time = TileManager.instance.farmTiles[_id].farmTileTileData.isStep2Time;
+        isStep3Time = TileManager.instance.farmTiles[_id].farmTileTileData.isStep3Time;
+        canHarvestTime = TileManager.instance.farmTiles[_id].farmTileTileData.canHarvestTime;
+        harvestTime = new float[]{isStep1Time, isStep2Time, isStep3Time, canHarvestTime};
     }
-    public void NextStep()
+
+    void OnEnable()
     {
-        currentStep += 1;
-        cropSr.sprite = step[currentStep];
+        StartCoroutine(NextStep());
+    }
+    public IEnumerator NextStep()
+    {
+        while (currentStep < 4)
+        {
+            while (currentTime < harvestTime[currentStep])
+            {
+                currentTime += Time.deltaTime;
+                yield return null;
+            }
+            currentStep += 1;
+            cropSr.sprite = step[currentStep];
+            currentTime = 0;
+        }
     }
 }

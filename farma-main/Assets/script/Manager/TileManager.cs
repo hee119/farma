@@ -5,16 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Networking;
 
-public class FarmTileState
-{
-    public GameObject farmTileGameObject;
-    public CropState farmTileCropState;
-    public FarmTileState(GameObject tileObject, CropState cropState)
-    {
-        farmTileGameObject = tileObject;
-        farmTileCropState = cropState;
-    }
-}
+
 public class TileManager : MonoBehaviour
 {
     public string AllTileURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSL_ni1aOFRJwT-lRGCWimgHqyonVPM_3YwIo2_td1NXhho97Tyw72TRupnTOB44bYBVLn1uRVKhVAQ/pub?gid=0&single=true&output=csv";
@@ -28,16 +19,24 @@ public class TileManager : MonoBehaviour
     private PlayerHatbar playerHatbar;
     private Camera camera;
     public List<GameObject> farmTileList = new();
-    private Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
+    public Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
 
-    struct TileData
+    public struct TileInfo
     {
         public string id { get; }
         public string name { get; }
-        public TileData(string _id, string _name)
+        public float isStep1Time;
+        public float isStep2Time;
+        public float isStep3Time;
+        public float canHarvestTime;
+        public TileInfo(string _id, string _name, float _isStep1Time, float _isStep2Time, float _isStep3Time, float _canHarvestTime)
         {
             id = _id;
             name = _name;
+            isStep1Time = _isStep1Time;
+            isStep2Time = _isStep2Time;
+            isStep3Time = _isStep3Time;
+            canHarvestTime = _canHarvestTime;
         }
     }
     private void Awake()
@@ -51,10 +50,7 @@ public class TileManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        for (int i = 0; i < farmTileList.Count; i++)
-        {
-            farmTiles.Add(farmTileList[i].name, new FarmTileState(farmTileList[i], farmTileList[i].GetComponent<CropState>()));
-        }
+        
         playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
         camera = Camera.main;
         
@@ -90,8 +86,27 @@ public class TileManager : MonoBehaviour
 
     public void TileClick()
     {
-        if (ruleTile != null && ruleTile.isGrass == true && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
-            ObjectPooling.Instance.SetTilePos(farmTiles["farmland"].farmTileCropState._id, cellPos);
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit) && ruleTile != null && playerHatbar.curentItmeManager != null )
+        {
+            if (!hit.collider.CompareTag("farmland") && !hit.collider.CompareTag("crop"))
+            {
+                if (ruleTile.isGrass && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
+                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
+            }
+            else if (hit.collider.CompareTag("farmland"))
+            {
+                if (playerHatbar.curentItmeManager.type == ItemManager.Type.CROPS)
+                {
+                    PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
+                    targetObj.DestroyObj();
+                    ObjectPooling.Instance.SetTilePos(farmTiles["DefaltCarrotTile"].farmTileCropState._id, cellPos);
+                }
+            }
+        }
+        
+        
     }
 
     IEnumerator LoadCSV()
@@ -113,7 +128,6 @@ public class TileManager : MonoBehaviour
     public void SetTileInfo(string csvText)
     {
         string[] lines = csvText.Split('\n');
-
         for (int i = 1; i < lines.Length; i++)
         {
             if (string.IsNullOrWhiteSpace(lines[i])) continue;
@@ -122,7 +136,26 @@ public class TileManager : MonoBehaviour
 
             string idString = line[0].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
             string name = line[1].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
+            float isStep1Time = float.Parse(line[2].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", ""));
+            float isStep2Time = float.Parse(line[3].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", ""));
+            float isStep3Time = float.Parse(line[4].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", ""));
+            float canHarvestTime = float.Parse(line[5].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", ""));
             
+            TileInfo tileInfo = new TileInfo(idString, name, isStep1Time, isStep2Time, isStep3Time, canHarvestTime);
+            CropState cropState = farmTileList[i - 1].GetComponent<CropState>();
+            farmTiles.Add(cropState._id, new FarmTileState(farmTileList[i - 1], cropState, tileInfo));
         }
+    }
+}
+public class FarmTileState
+{
+    public GameObject farmTileGameObject;
+    public CropState farmTileCropState;
+    public TileManager.TileInfo farmTileTileData;
+    public FarmTileState(GameObject tileObject, CropState cropState, TileManager.TileInfo tileData)
+    {
+        farmTileGameObject = tileObject;
+        farmTileCropState = cropState;
+        farmTileTileData = tileData;
     }
 }

@@ -9,7 +9,7 @@ public class PooledObject : MonoBehaviour
         _ManagedPool = pool;
     }
 
-    public void DestroyMonster()
+    public void DestroyObj()
     {
         _ManagedPool.Release(this);
     }

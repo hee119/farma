@@ -9,6 +9,9 @@ TagManager:
   - Monster
   - Item
   - ItemUi
+  - farmland
+  - Grass
+  - crop
   layers:
   - Default
   - TransparentFX

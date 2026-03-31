@@ -92,6 +92,6 @@ public class ObjectPooling : MonoBehaviour
     public void SetTilePos(string _id, Vector3Int targetPos)
     {
         PooledObject obj = _pools[_id].Get();
-        obj.transform.position = new Vector3Int(targetPos.x, targetPos.z, targetPos.y);
+        obj.transform.position = new Vector3(targetPos.x + 0.5f, targetPos.z + 1, targetPos.y - 0.5f);
     }
 }
