@@ -1,9 +1,20 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.Networking;
+
+public class PlantData
+{
+    public CustomTile tile;
+    public TileData data;
+    public List<Tile> tiles;
+}
 public class TileManager : MonoBehaviour
 {
+    public string AllTileURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSL_ni1aOFRJwT-lRGCWimgHqyonVPM_3YwIo2_td1NXhho97Tyw72TRupnTOB44bYBVLn1uRVKhVAQ/pub?gid=0&single=true&output=csv";
+    public string csvText;
     public static TileManager instance;
     public Tilemap tilemap;
     private Vector3 worldPos;
@@ -13,7 +24,18 @@ public class TileManager : MonoBehaviour
     private PlayerHatbar playerHatbar;
     private Camera camera;
     private Dictionary<string, Tile>  farmTiles = new Dictionary<string, Tile>();// 농사 관련 타일
-    
+    private Dictionary<string, PlantData> tileData = new Dictionary<string, PlantData>();// 농작물 타일 데이터
+
+    struct TileData
+    {
+        public string id { get; }
+        public string name { get; }
+        public TileData(string _id, string _name)
+        {
+            id = _id;
+            name = _name;
+        }
+    }
     private void Awake()
     {
         if (instance == null)
@@ -62,5 +84,37 @@ public class TileManager : MonoBehaviour
     {
         if (ruleTile != null && ruleTile.isGrass == true && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
             tilemap.SetTile(cellPos, farmTiles["farmland"]);
+    }
+
+    IEnumerator LoadCSV()
+    {
+        UnityWebRequest www = UnityWebRequest.Get(AllTileURL);
+        yield return www.SendWebRequest();
+
+        if (www.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError(www.error);
+        }
+        else
+        {
+            csvText = www.downloadHandler.text;
+        }
+        SetTileInfo(csvText);
+    }
+
+    public void SetTileInfo(string csvText)
+    {
+        string[] lines = csvText.Split('\n');
+
+        for (int i = 1; i < lines.Length; i++)
+        {
+            if (string.IsNullOrWhiteSpace(lines[i])) continue;
+
+            string[] line = lines[i].Split(',');
+
+            string idString = line[0].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
+            string name = line[1].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
+            
+        }
     }
 }
