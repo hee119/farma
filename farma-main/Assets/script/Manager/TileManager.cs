@@ -5,11 +5,15 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Networking;
 
-public class PlantData
+public class FarmTileState
 {
-    public CustomTile tile;
-    public TileData data;
-    public List<Tile> tiles;
+    public GameObject farmTileGameObject;
+    public CropState farmTileCropState;
+    public FarmTileState(GameObject tileObject, CropState cropState)
+    {
+        farmTileGameObject = tileObject;
+        farmTileCropState = cropState;
+    }
 }
 public class TileManager : MonoBehaviour
 {
@@ -23,8 +27,8 @@ public class TileManager : MonoBehaviour
     public GameObject outLintGameObject;
     private PlayerHatbar playerHatbar;
     private Camera camera;
-    private Dictionary<string, Tile>  farmTiles = new Dictionary<string, Tile>();// 농사 관련 타일
-    private Dictionary<string, PlantData> tileData = new Dictionary<string, PlantData>();// 농작물 타일 데이터
+    public List<GameObject> farmTileList = new();
+    private Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
 
     struct TileData
     {
@@ -46,6 +50,10 @@ public class TileManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+        for (int i = 0; i < farmTileList.Count; i++)
+        {
+            farmTiles.Add(farmTileList[i].name, new FarmTileState(farmTileList[i], farmTileList[i].GetComponent<CropState>()));
         }
         playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
         camera = Camera.main;
@@ -83,7 +91,7 @@ public class TileManager : MonoBehaviour
     public void TileClick()
     {
         if (ruleTile != null && ruleTile.isGrass == true && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
-            tilemap.SetTile(cellPos, farmTiles["farmland"]);
+            ObjectPooling.Instance.SetTilePos(farmTiles["farmland"].farmTileCropState._id, cellPos);
     }
 
     IEnumerator LoadCSV()

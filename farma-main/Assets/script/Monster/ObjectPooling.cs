@@ -6,6 +6,8 @@ using UnityEngine.Networking;
 using UnityEngine.Pool;
 public class ObjectPooling : MonoBehaviour
 {
+    public static ObjectPooling Instance { get; private set; }
+
     private Dictionary<string, IObjectPool<PooledObject>> _pools = new();
     [SerializeField] private int maxSize = 50;
     
@@ -18,11 +20,27 @@ public class ObjectPooling : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         prefabs = Resources.LoadAll<GameObject>("Prefabs");
         for (int i = 0; i < prefabs.Length; i++)
         {
-                var a = prefabs[i].GetComponent<PrefapInfo>();
-                id = a._id;
+                var prefapInfo = prefabs[i].GetComponent<PrefapInfo>();
+                var cropState = prefabs[i].GetComponent<CropState>();
+
+            if (prefapInfo == null)
+                id = cropState._id;
+            else
+                id = prefapInfo._id;
             SetPool(i);
         }
     }
@@ -69,5 +87,11 @@ public class ObjectPooling : MonoBehaviour
             _pools["DefaltHoe"].Get();
             _pools["DefaltCarrot"].Get();
         }
+    }
+
+    public void SetTilePos(string _id, Vector3Int targetPos)
+    {
+        PooledObject obj = _pools[_id].Get();
+        obj.transform.position = targetPos;
     }
 }
