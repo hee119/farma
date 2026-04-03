@@ -55,6 +55,8 @@ public class TileManager : MonoBehaviour
         camera = Camera.main;
         
         outLintGameObject.SetActive(false);
+
+        StartCoroutine(LoadCSV());
     }
     private void Update()
     {
@@ -142,8 +144,21 @@ public class TileManager : MonoBehaviour
             float canHarvestTime = float.Parse(line[5].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", ""));
             
             TileInfo tileInfo = new TileInfo(idString, name, isStep1Time, isStep2Time, isStep3Time, canHarvestTime);
-            CropState cropState = farmTileList[i - 1].GetComponent<CropState>();
+            GameObject tileObj = farmTileList.Find(obj => obj.GetComponent<CropState>()._id == idString);
+            CropState cropState = tileObj.GetComponent<CropState>();
+            Debug.Log($"CSV id: {idString}, GameObject _id: {cropState._id}, farmTileList count: {farmTileList.Count}");
             farmTiles.Add(cropState._id, new FarmTileState(farmTileList[i - 1], cropState, tileInfo));
+        }
+        foreach(var kvp in farmTiles)
+        {
+            string key = kvp.Key;
+            var tileState = kvp.Value;
+            var tileInfo = tileState.farmTileTileData;
+
+            Debug.Log($"farmTiles key: {key}, TileInfo -> " +
+                      $"id: {tileInfo.id}, name: {tileInfo.name}, " +
+                      $"Step1: {tileInfo.isStep1Time}, Step2: {tileInfo.isStep2Time}, " +
+                      $"Step3: {tileInfo.isStep3Time}, Harvest: {tileInfo.canHarvestTime}");
         }
     }
 }

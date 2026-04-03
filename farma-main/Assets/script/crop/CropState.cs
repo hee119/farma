@@ -36,24 +36,30 @@ public class CropState : MonoBehaviour
         isStep3Time = TileManager.instance.farmTiles[_id].farmTileTileData.isStep3Time;
         canHarvestTime = TileManager.instance.farmTiles[_id].farmTileTileData.canHarvestTime;
         harvestTime = new float[]{isStep1Time, isStep2Time, isStep3Time, canHarvestTime};
+        
     }
 
     void OnEnable()
     {
-        StartCoroutine(NextStep());
+        if (id != "FarmLand")
+        {
+            StartCoroutine(NextStep());
+        }
     }
+    // 식물 성장 함수
     public IEnumerator NextStep()
     {
-        while (currentStep < 4)
+        while (currentStep < harvestTime.Length)
         {
+            Debug.Log(harvestTime.Length);
             while (currentTime < harvestTime[currentStep])
             {
                 currentTime += Time.deltaTime;
                 yield return null;
             }
             currentStep += 1;
-            cropSr.sprite = step[currentStep];
             currentTime = 0;
+            cropSr.sprite = step[currentStep];
         }
     }
 }
