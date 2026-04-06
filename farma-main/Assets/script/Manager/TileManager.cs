@@ -101,7 +101,7 @@ public class TileManager : MonoBehaviour
         // 농지(FarmTile)가 있는지 먼저 확인
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
         {
-            if (playerHatbar.curentItmeManager.type == ItemManager.Type.CROPS && lastCellPos != cellPos)
+            if (playerHatbar.curentItmeManager.type == ItemManager.Type.SEED && lastCellPos != cellPos)
             {
                 PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
                 targetObj.DestroyObj();
@@ -117,7 +117,8 @@ public class TileManager : MonoBehaviour
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, CropTileLayer))
         {
             // 이미 작물이 심어져 있고 성장한 상태라면 수확
-            Debug.Log(hit.collider.gameObject.name);
+            GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
+            crop.GetCropUi();
             return;
         }
 

@@ -85,7 +85,7 @@ public class ObjectPooling : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             _pools["DefaltHoe"].Get();
-            _pools["DefaltCarrot"].Get();
+            _pools["DefaltCarrotSeed"].Get();
         }
     }
 

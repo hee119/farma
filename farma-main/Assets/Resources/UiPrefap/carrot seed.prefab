@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 506febd220213a9458b4365d4f5ba45b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefapInfo
-  _id: DefaltCarrot
+  _id: DefaltCarrotSeed
   _speed: 0
   _type: 
   _price: 0

@@ -12,7 +12,8 @@ public class ItemManager : MonoBehaviour
         NONE = 1000,
         TOOL = 1,
         WEAPON = 2,
-        CROPS = 3
+        CROPS = 3,
+        SEED = 4
     }
     public Dictionary<Type, int> itemMaxAmout = new();
     private void Awake()
@@ -21,6 +22,7 @@ public class ItemManager : MonoBehaviour
         itemMaxAmout[Type.TOOL] = 1;
         itemMaxAmout[Type.WEAPON] = 1;
         itemMaxAmout[Type.CROPS] = 64;
+        itemMaxAmout[Type.SEED] = 64;
 
         type = Type.NONE;
         myMom = transform.parent;
