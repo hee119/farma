@@ -45,6 +45,9 @@ public class CropState : MonoBehaviour
         {
             StartCoroutine(NextStep());
         }
+        currentStep = 0;
+        currentTime = 0;
+        cropSr.sprite = step[0];
     }
     // 식물 성장 함수
     public IEnumerator NextStep()

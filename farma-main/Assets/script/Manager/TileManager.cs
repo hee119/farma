@@ -92,6 +92,7 @@ public class TileManager : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit) && ruleTile != null && playerHatbar.curentItmeManager != null )
         {
+            Debug.Log(hit.collider.gameObject.name);
             if (!hit.collider.CompareTag("farmland") && !hit.collider.CompareTag("crop"))
             {
                 if (ruleTile.isGrass && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
