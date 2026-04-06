@@ -8,7 +8,7 @@ public class slotManage : MonoBehaviour
     public GameObject slotOutLine { get; set; }
     public bool isSelected { get; set; }
     
-    public GameObject itemManagereObject;
+    public GameObject itemManagerObject;
     public ItemManager itemManager;
     private void Awake()
     {
@@ -22,10 +22,9 @@ public class slotManage : MonoBehaviour
     {
         if(itemManager.ReturnAmount() < itemManager.itemMaxAmout[itemManager.type] && itemManager.type.ToString() == targetItemInfo._type || itemManager.type == ItemManager.Type.NONE)
             return true;
-        else
-        {
+        
             return false;
-        }
+        
     }
 
     public int SetItemManager()
@@ -34,11 +33,11 @@ public class slotManage : MonoBehaviour
         {
             if (child.CompareTag("ItemUi"))
             {
-                itemManagereObject = child.gameObject;
+                itemManagerObject = child.gameObject;
                 break;
             }
         }
-        itemManager = itemManagereObject.GetComponent<ItemManager>();
+        itemManager = itemManagerObject.GetComponent<ItemManager>();
         return itemManager.transform.GetSiblingIndex();
     }
 }

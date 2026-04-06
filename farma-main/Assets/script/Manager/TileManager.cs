@@ -116,10 +116,15 @@ public class TileManager : MonoBehaviour
         // 작물(CropTile)이 있는지 확인
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, CropTileLayer))
         {
-            // 이미 작물이 심어져 있고 성장한 상태라면 수확
-            GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
-            crop.GetCropUi();
-            return;
+            if (lastCellPos != cellPos)
+            {
+                // 설치하자마자 수확하는것 방지
+                lastCellPos = cellPos;
+                // 이미 작물이 심어져 있고 성장한 상태라면 수확
+                GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
+                crop.GetCropUi();
+                return;
+            }
         }
 
         // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치

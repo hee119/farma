@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class ItemManager : MonoBehaviour
@@ -7,6 +8,7 @@ public class ItemManager : MonoBehaviour
     public Type type;
     public int amount = 0;
     public Transform myMom;
+    public string id;
     public enum Type
     {
         NONE = 1000,
@@ -45,17 +47,12 @@ public class ItemManager : MonoBehaviour
     
     public int ReturnAmount()
     {
-        amount = transform.childCount - 1;// �ڽ����� �� �ؽ�Ʈ ������ ������
         return amount;
     }
 
-    public void SetType()
+    public void SetType(string _id, string _type)
     {
-        for (int i = 0; i < transform.childCount; i++)
-        {
-            if(transform.GetChild(i).CompareTag("ItemUi"))
-            type = (Type)Enum.Parse(typeof(Type), transform.GetChild(i).GetComponent<PrefapInfo>()._type);
-        }
-            
+        id = _id;
+        type = (Type)Enum.Parse(typeof(Type), _type);
     }
 }

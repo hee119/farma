@@ -1040,7 +1040,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &364465043
 PrefabInstance:
@@ -1850,7 +1850,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!224 &594471946 stripped
 RectTransform:
@@ -1869,7 +1869,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!114 &618731642 stripped
 MonoBehaviour:
@@ -2141,7 +2141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &677202874 stripped
 GameObject:
@@ -2295,7 +2295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &749286186
 PrefabInstance:
@@ -2437,7 +2437,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!224 &772827601 stripped
 RectTransform:
@@ -2461,7 +2461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &780997695
 PrefabInstance:
@@ -2600,7 +2600,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &797786032
 GameObject:
@@ -2669,7 +2669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &819068735 stripped
 GameObject:
@@ -2688,7 +2688,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &831014587
 PrefabInstance:
@@ -2988,7 +2988,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &875421905
 PrefabInstance:
@@ -3130,7 +3130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &879569407 stripped
 GameObject:
@@ -3154,7 +3154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &898867956
 PrefabInstance:
@@ -3408,7 +3408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &941082639 stripped
 GameObject:
@@ -3552,7 +3552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &977194384
 PrefabInstance:
@@ -3940,7 +3940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1031776356 stripped
 GameObject:
@@ -4074,7 +4074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1074504034 stripped
 GameObject:
@@ -4093,7 +4093,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1088783535
 PrefabInstance:
@@ -4235,7 +4235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1089161432
 GameObject:
@@ -4410,7 +4410,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1139204825
 GameObject:
@@ -4836,7 +4836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1231825709 stripped
 GameObject:
@@ -5044,7 +5044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1278718282
 PrefabInstance:
@@ -5186,7 +5186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1283182251 stripped
 GameObject:
@@ -5338,7 +5338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1339696310
 PrefabInstance:
@@ -5480,7 +5480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1347099874
 PrefabInstance:
@@ -5622,7 +5622,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1350943590 stripped
 GameObject:
@@ -5641,7 +5641,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1359421677
 GameObject:
@@ -6021,7 +6021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1414825162
 GameObject:
@@ -6253,7 +6253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1495750393
 PrefabInstance:
@@ -6395,7 +6395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1503105226
 GameObject:
@@ -1242290,7 +1242290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1587746380 stripped
 GameObject:
@@ -1242528,7 +1242528,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1629093037 stripped
 GameObject:
@@ -1242686,7 +1242686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1687449888 stripped
 GameObject:
@@ -1242705,7 +1242705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1687728937 stripped
 GameObject:
@@ -1242852,7 +1242852,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1749833092
 PrefabInstance:
@@ -1242991,7 +1242991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &1810182648 stripped
 GameObject:
@@ -1243010,7 +1243010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1821818241
 PrefabInstance:
@@ -1243149,7 +1243149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &1940181012
 PrefabInstance:
@@ -1243419,7 +1243419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1001 &2093071327
 PrefabInstance:
@@ -1243561,7 +1243561,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01949d1aede3248a19e58f38bf2c840f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
-  itemManagereObject: {fileID: 0}
+  itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
 --- !u!1 &2122498764
 GameObject:
