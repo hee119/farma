@@ -1,23 +1,19 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class MouseInteractionManager : MonoBehaviour
 {
     private Camera mainCamera;
 
-    [Header("º≥¡§")]
+    [Header("ÏÑ§Ï†ï")]
     public float maxDistance = 100f;
     public LayerMask interactableLayer;
 
-    private void Awake()
+    void Awake()
     {
         mainCamera = Camera.main;
     }
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
     void Update()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -31,28 +27,33 @@ public class MouseInteractionManager : MonoBehaviour
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = mainCamera.ScreenPointToRay(mousePosition);
 
+        //Î†àÏù¥Ï†ÄÏóê ÎßûÏùÄ Ï†ïÎ≥¥Î•º Îã¥ÏùÑ Î≥ÄÏàò Ï§ÄÎπÑ
         RaycastHit hitInfo;
 
-        Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.yellow, 0.5f);
+        Debug.DrawRay(ray.origin, ray.direction * maxDistance,
+            Color.yellow, 0.5f);
 
-        if(Physics.Raycast(ray.origin, ray.direction, out hitInfo, maxDistance, interactableLayer))
+        if (Physics.Raycast(ray.origin, ray.direction,
+                out hitInfo, maxDistance, interactableLayer))
         {
             GameObject hitObject = hitInfo.collider.gameObject;
-            Debug.Log($"≈¨∏Ø«‘: {hitObject.name}, ∏¬¿∫ ¡ˆ¡°: {hitInfo.point}");
+            Debug.Log($"ÌÅ¥Î¶≠Ìï®: {hitObject.name}, ÎßûÏùÄ ÏßÄÏ†ê: {hitInfo.point}");
 
-            ChangeObjectColor(hitObject);
+            hitObject.GetComponent<Monster>().TakeDamage(20);
+
+            //ChangeObjectColor(hitObject);
         }
     }
 
     private void ChangeObjectColor(GameObject obj)
     {
         Renderer renderer = obj.GetComponent<Renderer>();
-        if(renderer != null)
+        if (renderer != null)
         {
-            Color randomColor = new Color(Random.value, Random.value, Random.value);
+            Color randomColor = new Color(Random.value, Random.value,
+                Random.value);
 
             renderer.material.SetColor("_BaseColor", randomColor);
         }
     }
 }
-

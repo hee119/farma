@@ -96,7 +96,7 @@ public class TileManager : MonoBehaviour
             if (!hit.collider.CompareTag("farmland") && !hit.collider.CompareTag("crop"))
             {
                 if (ruleTile.isGrass && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL)
-                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
+                        ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
             }
             else if (hit.collider.CompareTag("farmland"))
             {
@@ -108,8 +108,6 @@ public class TileManager : MonoBehaviour
                 }
             }
         }
-        
-        
     }
 
     IEnumerator LoadCSV()
