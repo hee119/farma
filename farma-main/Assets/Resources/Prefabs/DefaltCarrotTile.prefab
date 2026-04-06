@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4666487187020862957}
   - component: {fileID: 893266407544581065}
   - component: {fileID: 4104623948120581353}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: DefaltCarrotTile
   m_TagString: crop
   m_Icon: {fileID: 0}
@@ -113,6 +113,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a1cc96016b12e46f694dc0fc504d80f5, type: 3}
   - {fileID: 21300000, guid: dcb2e441e729640a5890c0a5419824b0, type: 3}
   - {fileID: 21300000, guid: 1693930cff2294dab80cd9392afbddf1, type: 3}
+  name: 
+  isStep1Time: 0
+  isStep2Time: 0
+  isStep3Time: 0
+  canHarvestTime: 0
+  harvestTime: []
+  currentTime: 0
 --- !u!114 &893266407544581065
 MonoBehaviour:
   m_ObjectHideFlags: 0

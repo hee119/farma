@@ -23,9 +23,9 @@ TagManager:
   - ground
   - interactableLayer
   - outLine
-  - 
-  - 
-  - 
+  - Grass
+  - FarmTile
+  - CropTile
   - 
   - 
   - 
