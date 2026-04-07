@@ -1177,6 +1177,7 @@ GameObject:
   m_Component:
   - component: {fileID: 558259880}
   - component: {fileID: 558259881}
+  - component: {fileID: 558259882}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: Untagged
@@ -1193,7 +1194,7 @@ Transform:
   m_GameObject: {fileID: 558259879}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.34621, y: 19.02455, z: -32.305}
+  m_LocalPosition: {x: -1.34621, y: 15.72, z: -32.305}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1222,6 +1223,18 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &558259882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558259879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a68c4022fa447c2865def7fe89e402, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
 --- !u!1 &586236989
 GameObject:
   m_ObjectHideFlags: 0

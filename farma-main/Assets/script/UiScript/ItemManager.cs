@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ItemManager : MonoBehaviour
 {
@@ -9,6 +11,8 @@ public class ItemManager : MonoBehaviour
     public int amount = 0;
     public Transform myMom;
     public string id;
+    private DraggableObject draggableObject;
+    private Image image;
     public enum Type
     {
         NONE = 1000,
@@ -28,6 +32,8 @@ public class ItemManager : MonoBehaviour
 
         type = Type.NONE;
         myMom = transform.parent;
+        draggableObject = GetComponent<DraggableObject>();
+        image = GetComponent<Image>();
     }
 
     public bool IsMaxAmount(ItemManager itemManager)
@@ -54,5 +60,19 @@ public class ItemManager : MonoBehaviour
     {
         id = _id;
         type = (Type)Enum.Parse(typeof(Type), _type);
+    }
+
+    public void UpdateAmount()
+    {
+        if (amount <= 0)
+        {
+            type = Type.NONE;
+            id = null;
+            image.enabled = false;
+            draggableObject.myAmount.text = "";
+            return;
+        }
+        draggableObject.myAmount.text = ReturnAmount().ToString();
+
     }
 }

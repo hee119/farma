@@ -11,7 +11,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     private CanvasGroup canvasGroup;
     private ItemManager _itemManager;
     private ItemManager _targetItemManager = null;
-    private TextMeshProUGUI myAmount;
+    public TextMeshProUGUI myAmount;
     private DraggableObject targetDraggableObject;
     private void Awake()
     {
@@ -63,7 +63,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             }
         }
 
-        if (_targetItemManager != null && _targetItemManager.IsMaxAmount(_targetItemManager))
+        if (_targetItemManager != null && (_targetItemManager.IsMaxAmount(_itemManager) || _targetItemManager.type == ItemManager.Type.NONE))
         {
             (_targetItemManager.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetItemManager.myMom);
             targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
@@ -71,25 +71,15 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             _targetItemManager.transform.SetParent(_targetItemManager.myMom);
             (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
             _itemManager.myMom.GetComponent<slotManage>().SetItemManager();
-            
+            _targetItemManager.myMom.GetComponent<slotManage>().SetItemManager();
         }
-        else if (_targetItemManager != null && !_targetItemManager.IsMaxAmount(_targetItemManager))
+        else if (_targetItemManager != null && !_targetItemManager.IsMaxAmount(_itemManager))
         {
             targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
-            int a = 0;// 혹시 아이템이 아니라면 a++해서 다음 아이로 넘어가
-            while (_targetItemManager.ReturnAmount() < (int)_targetItemManager.type && _itemManager.ReturnAmount() > 0 && transform.childCount > 1)
-            {
-                var child = transform.GetChild(a);
-                if (child != null && !child.CompareTag("ItemUi"))
-                {
-                    a++;
-                    continue;
-                }
-                child.SetParent(_targetItemManager.transform);
-                child.transform.localPosition = Vector3.zero;
-            }
+            
             _itemManager.transform.SetParent(_itemManager.myMom);
             rect.anchoredPosition = Vector3.zero;
+            Debug.LogError("a");
         }
         
         SetMyAmount(_itemManager, this);

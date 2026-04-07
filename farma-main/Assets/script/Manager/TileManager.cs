@@ -101,15 +101,17 @@ public class TileManager : MonoBehaviour
         // 농지(FarmTile)가 있는지 먼저 확인
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
         {
+            // 이미 농지를 맞췄으므로 작물을 심는다
             if (playerHatbar.curentItmeManager.type == ItemManager.Type.SEED && lastCellPos != cellPos)
             {
                 PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
                 targetObj.DestroyObj();
                 ObjectPooling.Instance.SetTilePos(farmTiles["DefaltCarrotTile"].farmTileCropState._id, cellPos);
                 lastCellPos = cellPos;
+                playerHatbar.curentItmeManager.amount -= 1;
+                playerHatbar.curentItmeManager.UpdateAmount();
             }
             Debug.Log(hit.collider.gameObject.name);
-            // 이미 농지를 맞췄으므로 작물을 심는다
             return; 
         }
     
@@ -122,8 +124,17 @@ public class TileManager : MonoBehaviour
                 lastCellPos = cellPos;
                 // 이미 작물이 심어져 있고 성장한 상태라면 수확
                 GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
-                crop.GetCropUi();
-                return;
+                CropState cropState = crop.GetComponent<CropState>();
+                if (cropState.currentStep == (int)CropState.CropStep.canHarvest)
+                {
+                    crop.GetCropUi();
+                    return;
+                }
+                else
+                {
+                    crop.GetSeedUi();
+                    return;
+                }
             }
         }
 
@@ -134,6 +145,8 @@ public class TileManager : MonoBehaviour
             {
                 ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
                 lastCellPos = cellPos;
+                playerHatbar.curentItmeManager.amount -= 1;
+                playerHatbar.curentItmeManager.UpdateAmount();
             }
             Debug.Log(hit.collider.gameObject.name);
         }

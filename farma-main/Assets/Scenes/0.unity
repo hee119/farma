@@ -2181,6 +2181,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 7815265303466662091, guid: be4525f5ea6864423af9f87dddc6b4f9, type: 2}
+    - target: {fileID: 3406087582895145954, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6412775005518024584, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

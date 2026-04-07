@@ -5,6 +5,7 @@ public class GetCrop : MonoBehaviour
 {
     public Hatbar hatbar;
     public GameObject itemUi;
+    public GameObject seedUi;
     private PooledObject pooledObject;
 
     void Awake()
@@ -21,5 +22,16 @@ public class GetCrop : MonoBehaviour
             childImage.enabled = true;
             Debug.Log(gameObject.name);
             pooledObject.DestroyObj();
+    }
+    
+    public void GetSeedUi()
+    {
+        Debug.Log(seedUi);
+        Debug.Log(hatbar);
+        hatbar.CheckEmpty(seedUi);
+        Image childImage = seedUi.GetComponentInChildren<Image>();
+        childImage.enabled = true;
+        Debug.Log(gameObject.name);
+        pooledObject.DestroyObj();
     }
 }

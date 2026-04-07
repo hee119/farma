@@ -115,6 +115,11 @@ public class Monster : MonoBehaviour
         currentHp -= damage;
         Debug.Log(data.monsterName + " 피격! 남은 체력: " + currentHp);
 
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.ShowTargetHUD(data.monsterName, currentHp, data.maxHp);
+        }
+
         if (!isHitPlaying)
         {
             originalLocalPos = transform.localPosition;
@@ -124,6 +129,11 @@ public class Monster : MonoBehaviour
         if (currentHp <= 0)
         {
             Die();
+
+            if (UIManager.Instance != null)
+            {
+                UIManager.Instance.HideTargetHUD();
+            }
         }
     }
 

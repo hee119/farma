@@ -7,7 +7,7 @@ public class CropState : MonoBehaviour
     public string _id => id;
     [SerializeField] List<Sprite> step = new();
     SpriteRenderer cropSr;
-    int currentStep = 0;
+    public int currentStep { get; private set; } = 0;
     public string name;
     public float isStep1Time;
     public float isStep2Time;
@@ -15,6 +15,7 @@ public class CropState : MonoBehaviour
     public float canHarvestTime;
     public float[] harvestTime;
     public float currentTime;
+    
     public enum CropStep
     {
         isPlented,
@@ -63,6 +64,9 @@ public class CropState : MonoBehaviour
             currentStep += 1;
             currentTime = 0;
             cropSr.sprite = step[currentStep];
+            Debug.Log(currentStep);
         }
+
+        currentStep = (int)CropStep.canHarvest;
     }
 }
