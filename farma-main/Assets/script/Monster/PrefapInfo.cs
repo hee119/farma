@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.Serialization;
 
 public class PrefapInfo : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class PrefapInfo : MonoBehaviour
     public float _speed;
     public string _type;
     public int _price;
+    public string _tileId;
     private void Awake()
     {
         if (GameManager.Instance != null)
@@ -27,6 +29,7 @@ public class PrefapInfo : MonoBehaviour
         _speed = GameManager.Instance.AllStats[_id].speed;
         _type = GameManager.Instance.AllStats[_id].type;
         _price = GameManager.Instance.AllStats[_id].price;
+        _tileId = GameManager.Instance.AllStats[_id].tileId;
     }
 
 }

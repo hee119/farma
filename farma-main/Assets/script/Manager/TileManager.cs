@@ -106,7 +106,7 @@ public class TileManager : MonoBehaviour
             {
                 PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
                 targetObj.DestroyObj();
-                ObjectPooling.Instance.SetTilePos(farmTiles["DefaltCarrotTile"].farmTileCropState._id, cellPos);
+                ObjectPooling.Instance.SetTilePos(farmTiles[playerHatbar.curentItmeManager.tileId].farmTileCropState._id, cellPos);
                 lastCellPos = cellPos;
                 playerHatbar.curentItmeManager.amount -= 1;
                 playerHatbar.curentItmeManager.UpdateAmount();

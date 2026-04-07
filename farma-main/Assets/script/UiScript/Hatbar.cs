@@ -50,7 +50,7 @@ public class Hatbar : MonoBehaviour
                     Debug.Log(itemManager);
                     itemManager.amount = 1;
                     drag.SetMyAmount(itemManager, drag);   
-                    itemManager.SetType(targetItemInfo._id, targetItemInfo._type);
+                    itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId);
                     item.transform.localPosition = Vector3.zero;
                     return;
                 }

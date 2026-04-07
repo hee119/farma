@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class ItemManager : MonoBehaviour
@@ -11,6 +12,7 @@ public class ItemManager : MonoBehaviour
     public int amount = 0;
     public Transform myMom;
     public string id;
+    [FormerlySerializedAs("seedId")] public string tileId;
     private DraggableObject draggableObject;
     private Image image;
     public enum Type
@@ -56,10 +58,11 @@ public class ItemManager : MonoBehaviour
         return amount;
     }
 
-    public void SetType(string _id, string _type)
+    public void SetType(string _id, string _type, string _seedId)
     {
         id = _id;
         type = (Type)Enum.Parse(typeof(Type), _type);
+        tileId = _seedId;
     }
 
     public void UpdateAmount()

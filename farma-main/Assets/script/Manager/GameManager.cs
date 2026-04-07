@@ -19,7 +19,8 @@ public class GameManager : MonoBehaviour
         public float hp { get; }
         public string type { get; }
         public int price { get; }
-        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price)
+        public string tileId { get; }
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId)
         {
             id = _id;
             name = _name;
@@ -28,6 +29,7 @@ public class GameManager : MonoBehaviour
             hp = _hp;
             type = _type;
             price = _price;
+            tileId = _tileId;
         }
     }
     public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
@@ -97,8 +99,10 @@ public class GameManager : MonoBehaviour
             float.TryParse(line[3].Trim().Replace("\"", ""), out float speed);
             float.TryParse(line[4].Trim().Replace("\"", ""), out float hp);
             int.TryParse(line[6].Trim().Replace("\"", ""), out int price);
+            // 타일 전용
+            string tileId = line[7].Trim().Replace("\"", "");
 
-            Stat stat = new Stat(idString, name, attack, speed, hp, type, price);
+            Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId);
             AllStats.Add(idString, stat);
         }
         

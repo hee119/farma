@@ -10,6 +10,8 @@ public class item : MonoBehaviour
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
+        if(itemUi == null)
+            Debug.LogError("itemUi is null");
     }
     private void OnTriggerEnter(Collider other)
     {
