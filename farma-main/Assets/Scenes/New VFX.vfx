@@ -103,10 +103,10 @@ MonoBehaviour:
   - title: Minimal
     position:
       serializedVersion: 2
-      x: 2457
+      x: 2444
       y: -432
-      width: 474
-      height: 834
+      width: 487
+      height: 804
     contents:
     - model: {fileID: 8926484042661614607}
       id: 0
@@ -3470,7 +3470,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: 2482, y: 227}
+  m_UIPosition: {x: 2469, y: 197}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -4615,7 +4615,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.7
+      m_SerializableObject: 0.1
     m_Space: -1
   m_Property:
     name: _Alpha
