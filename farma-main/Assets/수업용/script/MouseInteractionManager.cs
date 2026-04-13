@@ -39,9 +39,14 @@ public class MouseInteractionManager : MonoBehaviour
             GameObject hitObject = hitInfo.collider.gameObject;
             Debug.Log($"클릭함: {hitObject.name}, 맞은 지점: {hitInfo.point}");
 
-            hitObject.GetComponent<Monster>().TakeDamage(20);
-
-            //ChangeObjectColor(hitObject);
+            if (hitObject.GetComponent<Monster>() != null)
+            {
+                hitObject.GetComponent<Monster>().TakeDamage(20);
+            }
+            else
+            {
+                ChangeObjectColor(hitObject);
+            }
         }
     }
 

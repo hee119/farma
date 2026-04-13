@@ -9,6 +9,10 @@ public class MonsterData : ScriptableObject
     public float moveSpeed;
     public int dropExp;
 
+    [Header("드롭 아이템 데이터")]
+    public GameObject dropItemPrefab;
+    public ItemData dropItemData;
+
     [Header("시각 효과")] 
     public Color monsterColor;
 }

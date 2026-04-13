@@ -163,8 +163,20 @@ public class Monster : MonoBehaviour
     private void Die()
     {
         Debug.Log(data.monsterName + " 처치 완료!");
+
+        if(data.dropItemPrefab != null && data.dropItemData != null)
+        {
+            GameObject dropped = Instantiate(data.dropItemPrefab, transform.position, Quaternion.identity);
+
+            DroppedItem itemscript = dropped.GetComponent<DroppedItem>();
+            if(itemscript != null)
+            {
+                itemscript.itemInfo = data.dropItemData;
+            }
+        }
         currentState = MonsterState.Dead;
         gameObject.SetActive(false);
+
     }
 
     void OnDrawGizmos()
