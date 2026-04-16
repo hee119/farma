@@ -7,7 +7,8 @@ public class PlayerHatbar : MonoBehaviour
 {
     Hatbar hatbar = null;
     List<slotManage> slotManages = new List<slotManage>();
-    public GameObject curentItme { get; private set; }
+    [SerializeField]
+    public GameObject curentItme;
     public ItemManager curentItmeManager { get; private set; }
     private void Awake()
     {

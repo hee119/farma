@@ -1243605,6 +1243605,7 @@ MonoBehaviour:
   - {fileID: 8795319347814915147, guid: 2dbe7fdf5e83c8d41a6b03c4ef153d07, type: 3}
   - {fileID: 7429146348895870067, guid: 7b6b8b56b47b3074189d3f81bc43f8f5, type: 3}
   - {fileID: 7429146348895870067, guid: 28bb9ae8c1f03423896870e43d779e99, type: 3}
+  - {fileID: 7429146348895870067, guid: 22f73f29f5d3345dbba68a54239a8955, type: 3}
 --- !u!4 &2122498766
 Transform:
   m_ObjectHideFlags: 0

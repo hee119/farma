@@ -87,6 +87,7 @@ public class ObjectPooling : MonoBehaviour
             _pools["DefaltHoe"].Get();
             _pools["DefaltCarrotSeed"].Get();
             _pools["DefaltPotatoSeed"].Get();
+            _pools["DefaltWatermelonSeed"].Get();
         }
     }
 
