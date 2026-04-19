@@ -13,12 +13,13 @@ public class ObjectPooling : MonoBehaviour
     
     private int stage = 1;
     
-    GameObject[] prefabs;
+    public GameObject[] prefabs {get; private set;}
 
     public string id = null;
 
+    public Action setting;
 
-    private void Awake()
+    public void Awake()
     {
         if (Instance == null)
         {
@@ -30,19 +31,27 @@ public class ObjectPooling : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
 
-        prefabs = Resources.LoadAll<GameObject>("Prefabs");
+    private void Start()
+    {
+        prefabs = Resources.LoadAll<GameObject>("");
         for (int i = 0; i < prefabs.Length; i++)
         {
                 var prefapInfo = prefabs[i].GetComponent<PrefapInfo>();
                 var cropState = prefabs[i].GetComponent<CropState>();
-
+            
+                if(!prefapInfo && !cropState)
+                    continue;
+                
             if (prefapInfo == null)
                 id = cropState._id;
             else
                 id = prefapInfo._id;
             SetPool(i);
         }
+
+        setting.Invoke();
     }
 
     private PooledObject CreatePool(GameObject prefab, IObjectPool<PooledObject> pool)
@@ -69,6 +78,9 @@ public class ObjectPooling : MonoBehaviour
 
     void SetPool(int i)
     {
+        if (_pools.ContainsKey(id))
+            return;
+        
         ObjectPool<PooledObject> pool = null;
             pool = new ObjectPool<PooledObject>(
             () => CreatePool(prefabs[i], pool), // 풀에서 새 객체 만들 때
@@ -85,9 +97,9 @@ public class ObjectPooling : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             _pools["DefaltHoe"].Get();
-            _pools["DefaltCarrotSeed"].Get();
-            _pools["DefaltPotatoSeed"].Get();
-            _pools["DefaltWatermelonSeed"].Get();
+            _pools["DefaltHoe"].Get();
+            _pools["DefaltWheatSeed"].Get();
+            _pools["DefaltCabbageSeed"].Get();
         }
     }
 
@@ -95,5 +107,12 @@ public class ObjectPooling : MonoBehaviour
     {
         PooledObject obj = _pools[_id].Get();
         obj.transform.position = new Vector3(targetPos.x + 0.5f, targetPos.z + 1, targetPos.y - 0.5f);
+    }
+    
+    public void SetItemPos(string _id, Transform targetPos)
+    {
+        PooledObject obj = _pools[_id].Get();
+        obj.transform.SetParent(targetPos);
+        obj.transform.position = new Vector3(targetPos.position.x, targetPos.position.y, targetPos.position.z);
     }
 }
