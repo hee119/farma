@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51a3612f8a93b4842b98c9bd7219a828, type: 3}
   m_Name: Jerly
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: b
+  itemName: Jerly
   itemValue: 0
-  itemColor: {r: 1, g: 0.9524694, b: 0.033018887, a: 0}
+  itemColor: {r: 0, g: 1, b: 0.057409048, a: 1}
