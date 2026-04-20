@@ -16,6 +16,6 @@ MonoBehaviour:
   maxHp: 300
   moveSpeed: 4.07
   dropExp: 60
-  dropItemPrefab: {fileID: 1404088831491786824, guid: 763bc35c8ffad5543b376bf586aca57e, type: 3}
+  dropItemPrefab: {fileID: 1404088831491786824, guid: 1f2ec26e30ef0be4e96ee56d6a1c4d42, type: 3}
   dropItemData: {fileID: 11400000, guid: 4207ebf5de72aa440ab1951c3ec7a33c, type: 2}
-  monsterColor: {r: 0, g: 1, b: 0.9823983, a: 0}
+  monsterColor: {r: 0, g: 1, b: 0.9823983, a: 1}

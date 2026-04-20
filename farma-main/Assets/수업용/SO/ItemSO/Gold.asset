@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51a3612f8a93b4842b98c9bd7219a828, type: 3}
   m_Name: Gold
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: a
+  itemName: Gold
   itemValue: 0
-  itemColor: {r: 0.11792451, g: 1, b: 0.27245823, a: 0}
+  itemColor: {r: 0.9147414, g: 1, b: 0, a: 1}
