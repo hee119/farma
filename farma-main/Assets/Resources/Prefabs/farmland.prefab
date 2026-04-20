@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1496642537511500385}
   - component: {fileID: 7125647678956270342}
   m_Layer: 11
-  m_Name: farmland
+  m_Name: Farmland
   m_TagString: farmland
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

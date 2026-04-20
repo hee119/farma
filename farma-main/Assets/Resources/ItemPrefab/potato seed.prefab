@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -4827113373501798068}
   - component: {fileID: 2458208700968806632}
   m_Layer: 5
-  m_Name: potato seed
+  m_Name: Potato seed
   m_TagString: ItemUi
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

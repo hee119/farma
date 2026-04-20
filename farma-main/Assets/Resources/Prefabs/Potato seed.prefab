@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8270167489741677603}
   - component: {fileID: 6210901458405124740}
   m_Layer: 0
-  m_Name: Cube 5
+  m_Name: Potato seed
   m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -154,11 +154,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 506febd220213a9458b4365d4f5ba45b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterInfo
-  _id: DefaltWheatSeed
+  _id: DefaltPotatoSeed
   _speed: 0
   _type: 
   _price: 0
-  _tileId: 
 --- !u!1001 &3375598384734211642
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -167,14 +166,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1225615516652138075}
     m_Modifications:
-    - target: {fileID: -4827113373501798068, guid: a6021093cd6164ac19f0f2f725d1fde5, type: 3}
-      propertyPath: _id
-      value: DefaltWheatSeed
-      objectReference: {fileID: 0}
-    - target: {fileID: -4827113373501798068, guid: a6021093cd6164ac19f0f2f725d1fde5, type: 3}
-      propertyPath: _tileId
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 3661896590660373446, guid: a6021093cd6164ac19f0f2f725d1fde5, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
