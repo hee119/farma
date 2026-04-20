@@ -1,85 +1,121 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using System.Collections;
+
+[RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
-    private NewActions inputActions;
+    [Header("이동 설정")]
+    public float walkSpeed = 3f;
+    public float runSpeed = 6f;
 
-    private Vector2 moveInput;
-    private Rigidbody player_rigidbody;
+    [Header("점프 및 바닥 감지")]
+    public float jumpForce = 5f;
+    public float rayLength = 0.2f;
+    public LayerMask groundMask;
 
-    public float jumpForce = 1.1f;
-
-    [Header("바닥 감지 레이케스트")]
-    public float rayLength = 1.1f;
-    public LayerMask groundLayer;
+    private Animator animator;
+    private Rigidbody rb;
     private bool isGrounded;
-    void Awake()
+    private bool isAttacking = false;
+
+    private Vector3 moveInput;
+    private float currentSpeed;
+
+    void Start()
     {
-        player_rigidbody = GetComponent<Rigidbody>();
-
-        inputActions = new NewActions();
-
-        inputActions.player.Move.performed += OnMove;
-
-        inputActions.player.Move.canceled += OnMoveCanceled;
-
-        inputActions.player.Jump.performed += OnJump;
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody>();
     }
 
-    private void OnEnable()
+    void Update()
     {
-        inputActions.Enable();
-    }
+        if (isAttacking) return;
 
-    private void OnDisable()
-    {
-        inputActions.Disable();
-    }
-
-    private void OnMove(InputAction.CallbackContext context)
-    {
-        moveInput = context.ReadValue<Vector2>();
-    }
-
-    private void OnMoveCanceled(InputAction.CallbackContext context)
-    {
-        moveInput = Vector2.zero;
-    }
-
-    private void OnJump(InputAction.CallbackContext context)
-    {
-        if (isGrounded)
+        if (Input.GetButtonDown("Fire1"))
         {
-            player_rigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            StartCoroutine(AttackRoutine());
+            return;
         }
 
+        Vector3 rayStartPoint = transform.position + Vector3.up * 0.1f;
+        isGrounded = Physics.Raycast(rayStartPoint, Vector3.down, rayLength, groundMask);
+
+        float rawX = Input.GetAxisRaw("Horizontal");
+        float rawY = Input.GetAxisRaw("Vertical");
+        moveInput = new Vector3(rawX, 0, rawY).normalized;
+
+        bool isRunning = Input.GetKey(KeyCode.LeftShift);
+        currentSpeed = moveInput.magnitude > 0 ? (isRunning ? runSpeed : walkSpeed) : 0f;
+
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        }
+
+        if (animator != null)
+        {
+            animator.SetFloat("MoveX", moveInput.x, 0.1f, Time.deltaTime);
+            animator.SetFloat("MoveY", moveInput.z, 0.1f, Time.deltaTime);
+
+            float animationSpeedPercent = isRunning ? 1.0f : 0.5f;
+            if (moveInput.magnitude == 0) animationSpeedPercent = 0f;
+
+            animator.SetFloat("Speed", animationSpeedPercent, 0.1f, Time.deltaTime);
+        }
     }
 
-    private void Update()
+    void FixedUpdate()
     {
-        Vector3 origin = transform.position;
-        Vector3 direction = Vector3.down;
+        // 공격 중일 때는 여기서 강제로 멈추지 않고 OnAnimatorMove에 물리 이동을 맡깁니다.
+        if (isAttacking) return;
 
-        Debug.DrawRay(origin, direction * rayLength, Color.red);
+        Vector3 targetVelocity = moveInput * currentSpeed;
+        targetVelocity.y = rb.linearVelocity.y;
+        rb.linearVelocity = targetVelocity;
+    }
 
-        if(Physics.Raycast(origin, direction, rayLength, groundLayer))
+    // 루트 모션을 물리 엔진에 안전하게 적용하는 전용 함수
+    void OnAnimatorMove()
+    {
+        // 공격 중일 때만 애니메이션이 요구하는 이동량(deltaPosition)을 리지드바디에 밀어 넣습니다.
+        if (isAttacking && isGrounded)
         {
-            isGrounded = true;
+            Vector3 newPosition = rb.position + animator.deltaPosition;
+            rb.MovePosition(newPosition);
         }
-        else
+    }
+
+    private IEnumerator AttackRoutine()
+    {
+        isAttacking = true;
+
+        animator.SetTrigger("Attack");
+
+        animator.SetFloat("Speed", 0f);
+        animator.SetFloat("MoveX", 0f);
+        animator.SetFloat("MoveY", 0f);
+
+        yield return null;
+
+        AnimatorStateInfo stateInfo = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
+
+        float waitTime = 1.0f;
+
+        if (stateInfo.IsName("Attack"))
         {
-            isGrounded = false;
+            waitTime = stateInfo.length;
         }
-        Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
-        transform.Translate(moveDirection * 5f * Time.deltaTime);
+
+        yield return new WaitForSeconds(waitTime);
+
+        isAttacking = false;
     }
 
     public void ApplySaveData(SaveData data)
     {
-        player_rigidbody.isKinematic = true;
-
-        transform.position = data.position;
-
-        player_rigidbody.isKinematic = false;
+        if (data != null)
+        {
+            transform.position = data.position;
+        }
     }
 }
