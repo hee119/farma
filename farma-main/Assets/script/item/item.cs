@@ -5,13 +5,12 @@ using UnityEngine.UI;
 public class item : MonoBehaviour
 {
     public Hatbar hatbar;
-    public GameObject itemUi;
+    private SpriteRenderer itemUi;
 
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
-        if(itemUi == null)
-            Debug.LogError("itemUi is null");
+        itemUi = GetComponent<SpriteRenderer>();
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -19,10 +18,8 @@ public class item : MonoBehaviour
         {
             Debug.Log(itemUi);
             Debug.Log(hatbar);
-            hatbar.CheckEmpty(itemUi);
+            hatbar.CheckEmpty(gameObject);
             gameObject.SetActive(false);
-            Image childImage = itemUi.GetComponentInChildren<Image>();
-            childImage.enabled = true;
             Debug.Log(gameObject.name);
         }
     }

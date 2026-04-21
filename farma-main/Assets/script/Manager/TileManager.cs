@@ -76,7 +76,6 @@ public class TileManager : MonoBehaviour
 
     public void TileHover()
     {
-        Debug.Log(playerHatbar.curentItmeManager);
         ruleTile = tilemap.GetTile<CustomRuleTile>(cellPos);
         
         if(!outLintGameObject.activeSelf && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type != ItemManager.Type.WEAPON && playerHatbar.curentItmeManager.type != ItemManager.Type.NONE)

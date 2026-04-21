@@ -10,9 +10,7 @@ public class ObjectPooling : MonoBehaviour
 
     private Dictionary<string, IObjectPool<PooledObject>> _pools = new();
     [SerializeField] private int maxSize = 50;
-    
-    private int stage = 1;
-    
+        
     public GameObject[] prefabs {get; private set;}
 
     public string id = null;
@@ -32,7 +30,12 @@ public class ObjectPooling : MonoBehaviour
             return;
         }
         
-        prefabs = Resources.LoadAll<GameObject>("");
+        prefabs = Resources.LoadAll<GameObject>("Prefabs");
+        foreach (var item in prefabs)
+        {
+            Debug.Log(item.name);
+        } 
+
         for (int i = 0; i < prefabs.Length; i++)
         {
             var prefapInfo = prefabs[i].GetComponent<PrefapInfo>();
@@ -93,8 +96,6 @@ public class ObjectPooling : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            _pools["DefaltHoe"].Get();
-            _pools["DefaltHoe"].Get();
             _pools["DefaltWheatSeed"].Get();
             _pools["DefaltCabbageSeed"].Get();
         }

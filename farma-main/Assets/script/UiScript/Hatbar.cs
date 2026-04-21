@@ -44,7 +44,7 @@ public class Hatbar : MonoBehaviour
                 {
                     itemImage = itemManagerPrefab.GetComponent<Image>();
                     drag = itemManagerPrefab.GetComponent<DraggableObject>();
-                    itemImage.sprite = item.GetComponent<Image>().sprite;
+                    itemImage.sprite = item.GetComponent<SpriteRenderer>().sprite;
                     itemImage.enabled = true;
                     Debug.Log(drag);
                     Debug.Log(itemManager);

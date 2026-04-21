@@ -14,7 +14,7 @@ public class ItemManager : MonoBehaviour
     public string id;
     [FormerlySerializedAs("seedId")] public string tileId;
     private DraggableObject draggableObject;
-    private Image image;
+    public Image image;
     public enum Type
     {
         NONE = 1000,
@@ -41,7 +41,7 @@ public class ItemManager : MonoBehaviour
     public bool IsMaxAmount(ItemManager itemManager)
     {
         ReturnAmount();
-        if (type != itemManager.type)
+        if (type != itemManager.type || id != itemManager.id)
         {
             return true;
         }

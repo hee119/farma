@@ -15,7 +15,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     private DraggableObject targetDraggableObject;
     private void Awake()
     {
-        canvas = FindObjectOfType<Canvas>().transform;
+        canvas = FindAnyObjectByType<Canvas>().transform;
         rect = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
         _itemManager = GetComponent<ItemManager>();
@@ -63,7 +63,9 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             }
         }
 
-        if (_targetItemManager != null && (_targetItemManager.IsMaxAmount(_itemManager) || _targetItemManager.type == ItemManager.Type.NONE))
+        
+
+       if (_targetItemManager != null && (_targetItemManager.IsMaxAmount(_itemManager) || _targetItemManager.type == ItemManager.Type.NONE))
         {
             (_targetItemManager.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetItemManager.myMom);
             targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
@@ -72,14 +74,39 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
             _itemManager.myMom.GetComponent<slotManage>().SetItemManager();
             _targetItemManager.myMom.GetComponent<slotManage>().SetItemManager();
+            Debug.Log("slot is change");
         }
-        else if (_targetItemManager != null && !_targetItemManager.IsMaxAmount(_itemManager))
+
+        else if (_targetItemManager != null && (!_targetItemManager.IsMaxAmount(_itemManager)))
+        {
+            targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
+
+            int canReceive = _targetItemManager.itemMaxAmout[_targetItemManager.type] - _targetItemManager.amount;
+            int moveAmount = Mathf.Min(_itemManager.amount, canReceive);
+
+            _targetItemManager.amount += moveAmount;
+            _itemManager.amount -= moveAmount;
+
+            if (_itemManager.amount <= 0)
+            {
+                _itemManager.amount = 0;
+                _itemManager.type = ItemManager.Type.NONE;
+                _itemManager.id = "";
+                _itemManager.image.enabled = false;
+            }
+            // 드롭당한 슬롯이 부모를 강제로 자기자신으로 바꾸므로 대비해줘야함
+            _itemManager.transform.SetParent(previousParent);
+            rect.anchoredPosition = Vector3.zero;
+            Debug.Log("slot is Added");
+        }
+
+        else if (_targetItemManager != null && _targetItemManager.IsMaxAmount(_itemManager))
         {
             targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
             
             _itemManager.transform.SetParent(_itemManager.myMom);
             rect.anchoredPosition = Vector3.zero;
-            Debug.LogError("a");
+            Debug.Log("slot is max");
         }
         
         SetMyAmount(_itemManager, this);

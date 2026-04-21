@@ -17,7 +17,6 @@ public class HpBar : MonoBehaviour
     {
         for(int i = 0; i < GameManager.Instance.AllStats["Player"].hp; i++)
         {
-            Debug.Log(i);
             Instantiate(hpUi, transform);
         }
         Debug.Log($"{GameManager.Instance.AllStats["Player"].hp}");
