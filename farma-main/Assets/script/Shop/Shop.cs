@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class Shop : MonoBehaviour
@@ -14,6 +15,11 @@ public class Shop : MonoBehaviour
         _items = Resources.LoadAll<PrefapInfo>("ItemPrefab");
     }
 
+    private IEnumerator Start()
+    {
+        yield return new WaitWhile(() => !ObjectPooling.Instance.prefabIsLoaded);
+        BuyUiUpdate();
+    }
     private void BuyUiUpdate()
     {
         Shuffle();

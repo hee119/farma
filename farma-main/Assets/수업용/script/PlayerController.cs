@@ -23,6 +23,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("공격 및 이벤트 설정")]
     public GameObject prickEffectObject;
+    public GameObject SlashEffectObject1;
+    public GameObject SlashEffectObject2;
 
     void Start()
     {
@@ -30,6 +32,8 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         if (prickEffectObject != null) prickEffectObject.SetActive(false);
+        if (SlashEffectObject1 != null) SlashEffectObject1.SetActive(false);
+        if (SlashEffectObject2 != null) SlashEffectObject2.SetActive(false);
     }
 
     void Update()
@@ -42,6 +46,11 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (Input.GetButtonDown("Fire2"))
+        {
+            StartCoroutine(AttackRoutine2());
+            return;
+        }
         Vector3 rayStartPoint = transform.position + Vector3.up * 0.1f;
         isGrounded = Physics.Raycast(rayStartPoint, Vector3.down, rayLength, groundMask);
 
@@ -116,6 +125,32 @@ public class PlayerController : MonoBehaviour
         isAttacking = false;
     }
 
+    private IEnumerator AttackRoutine2()
+    {
+        isAttacking = true;
+
+        animator.SetTrigger("Attack2");
+
+        animator.SetFloat("Speed", 0f);
+        animator.SetFloat("MoveX", 0f);
+        animator.SetFloat("MoveY", 0f);
+
+        yield return null;
+
+        AnimatorStateInfo stateInfo = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
+
+        float waitTime = 1.0f;
+
+        if (stateInfo.IsName("Attack2"))
+        {
+            waitTime = stateInfo.length;
+        }
+
+        yield return new WaitForSeconds(waitTime);
+
+        isAttacking = false;
+    }
+
     public void ApplySaveData(SaveData data)
     {
         if (data != null)
@@ -131,6 +166,26 @@ public class PlayerController : MonoBehaviour
             prickEffectObject.SetActive(false);
             prickEffectObject.SetActive(true);
             StartCoroutine(DisableEffectRoutine(prickEffectObject, 1.5f));
+        }
+    }
+
+    public void OnSlash3()
+    {
+        if (SlashEffectObject1 != null)
+        {
+            SlashEffectObject1.SetActive(false);
+            SlashEffectObject1.SetActive(true);
+            StartCoroutine(DisableEffectRoutine(SlashEffectObject1, 0.5f));
+        }
+    }
+
+    public void OnSlash4()
+    {
+        if (SlashEffectObject2 != null)
+        {
+            SlashEffectObject2.SetActive(false);
+            SlashEffectObject2.SetActive(true);
+            StartCoroutine(DisableEffectRoutine(SlashEffectObject2, 1.5f));
         }
     }
 

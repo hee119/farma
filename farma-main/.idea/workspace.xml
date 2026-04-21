@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="575b6c9b-429e-415e-93c8-1e8b6f2bea03" name="Changes" comment="" />
+    <list default="true" id="575b6c9b-429e-415e-93c8-1e8b6f2bea03" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Assets/Hovl Studio/HSFiles/Materials/Stone1HSlit.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Hovl Studio/HSFiles/Materials/Stone1HSlit.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/수업용/New Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/수업용/New Scene.unity" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
