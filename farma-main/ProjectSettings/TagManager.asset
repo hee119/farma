@@ -49,6 +49,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Inventory
+    uniqueID: 1616670157
+    locked: 0
+  - name: Shop
+    uniqueID: 635611109
+    locked: 0
+  - name: Gold
+    uniqueID: 4210009949
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1

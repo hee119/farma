@@ -17,7 +17,7 @@ public class ObjectPooling : MonoBehaviour
 
     public string id = null;
 
-    public Action setting;
+    public bool prefabIsLoaded = false;
 
     public void Awake()
     {
@@ -31,18 +31,15 @@ public class ObjectPooling : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-    }
-
-    private void Start()
-    {
+        
         prefabs = Resources.LoadAll<GameObject>("");
         for (int i = 0; i < prefabs.Length; i++)
         {
-                var prefapInfo = prefabs[i].GetComponent<PrefapInfo>();
-                var cropState = prefabs[i].GetComponent<CropState>();
+            var prefapInfo = prefabs[i].GetComponent<PrefapInfo>();
+            var cropState = prefabs[i].GetComponent<CropState>();
             
-                if(!prefapInfo && !cropState)
-                    continue;
+            if(!prefapInfo && !cropState)
+                continue;
                 
             if (prefapInfo == null)
                 id = cropState._id;
@@ -50,9 +47,9 @@ public class ObjectPooling : MonoBehaviour
                 id = prefapInfo._id;
             SetPool(i);
         }
-
-        setting.Invoke();
+        prefabIsLoaded = true;
     }
+    
 
     private PooledObject CreatePool(GameObject prefab, IObjectPool<PooledObject> pool)
     {

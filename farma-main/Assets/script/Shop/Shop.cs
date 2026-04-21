@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,12 +8,18 @@ public class Shop : MonoBehaviour
     public GameObject buyUI;
     public GameObject sellUI;
     private PrefapInfo[] _items;
+    [SerializeField]
     private int maxItemCount = 3;
 
     private void Awake()
     {
         _items = Resources.LoadAll<PrefapInfo>("ItemPrefab");
-        ObjectPooling.Instance.setting += BuyUiUpdate;
+    }
+
+    private IEnumerator Start()
+    {
+        yield return new WaitWhile(() =>  !ObjectPooling.Instance.prefabIsLoaded);
+        BuyUiUpdate();
     }
 
     private void BuyUiUpdate()
