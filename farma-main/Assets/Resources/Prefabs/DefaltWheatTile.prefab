@@ -232,8 +232,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59c9ecbfabe384880b4eee4e41c8b6fe, type: 3}
---- !u!4 &1264244501081890448 stripped
-Transform:
+--- !u!224 &1264244501081890448 stripped
+RectTransform:
   m_CorrespondingSourceObject: {fileID: 1225615516652138075, guid: 59c9ecbfabe384880b4eee4e41c8b6fe, type: 3}
   m_PrefabInstance: {fileID: 38629680793514187}
   m_PrefabAsset: {fileID: 0}
@@ -333,6 +333,10 @@ PrefabInstance:
     - target: {fileID: 6067974118656298545, guid: ea587178e1d79124aa20ac2679900a70, type: 3}
       propertyPath: m_Name
       value: Wheat
+      objectReference: {fileID: 0}
+    - target: {fileID: 6067974118656298545, guid: ea587178e1d79124aa20ac2679900a70, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

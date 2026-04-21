@@ -6,11 +6,17 @@ public class item : MonoBehaviour
 {
     public Hatbar hatbar;
     private SpriteRenderer itemUi;
-
+    private RectTransform rect;
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
         itemUi = GetComponent<SpriteRenderer>();
+        rect = GetComponent<RectTransform>();
+    }
+
+    private void Start()
+    {
+        Shop.Instance.shopOpen += ItemRotation;
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -22,5 +28,10 @@ public class item : MonoBehaviour
             gameObject.SetActive(false);
             Debug.Log(gameObject.name);
         }
+    }
+
+    private void ItemRotation()
+    {
+        rect.localEulerAngles = new Vector3(90, 0, 0);
     }
 }
