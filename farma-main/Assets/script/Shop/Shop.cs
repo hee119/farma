@@ -12,7 +12,7 @@ public class Shop : MonoBehaviour
 
     private void Awake()
     {
-        _items = Resources.LoadAll<PrefapInfo>("ItemPrefab");
+        _items = Resources.LoadAll<PrefapInfo>("Prefabs");
     }
 
     private IEnumerator Start()
