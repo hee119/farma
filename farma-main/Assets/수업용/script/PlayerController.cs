@@ -21,10 +21,15 @@ public class PlayerController : MonoBehaviour
     private Vector3 moveInput;
     private float currentSpeed;
 
+    [Header("공격 및 이벤트 설정")]
+    public GameObject prickEffectObject;
+
     void Start()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
+
+        if (prickEffectObject != null) prickEffectObject.SetActive(false);
     }
 
     void Update()
@@ -116,6 +121,25 @@ public class PlayerController : MonoBehaviour
         if (data != null)
         {
             transform.position = data.position;
+        }
+    }
+
+    public void OnSlash2()
+    {
+        if (prickEffectObject != null)
+        {
+            prickEffectObject.SetActive(false);
+            prickEffectObject.SetActive(true);
+            StartCoroutine(DisableEffectRoutine(prickEffectObject, 1.5f));
+        }
+    }
+
+    public IEnumerator DisableEffectRoutine(GameObject effectObj, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (effectObj != null)
+        {
+            effectObj.SetActive(false);
         }
     }
 }
