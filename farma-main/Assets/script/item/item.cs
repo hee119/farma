@@ -16,8 +16,10 @@ public class item : MonoBehaviour
 
     private void Start()
     {
-        Shop.Instance.shopOpen += ItemRotation;
+        if (Shop.Instance != null)
+            Shop.Instance.onShopToggled += ItemRotation;
     }
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -30,8 +32,8 @@ public class item : MonoBehaviour
         }
     }
 
-    private void ItemRotation()
+    private void ItemRotation(bool isOpen)
     {
-        rect.localEulerAngles = new Vector3(90, 0, 0);
+        rect.localEulerAngles = isOpen ? new Vector3(0, 0, 0) : new Vector3(90, 0, 0);
     }
 }

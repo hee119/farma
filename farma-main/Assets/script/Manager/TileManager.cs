@@ -88,7 +88,7 @@ public class TileManager : MonoBehaviour
 
     public void TileClick()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
         RaycastHit hit;
     
         if (ruleTile == null || playerHatbar.curentItmeManager == null) return;

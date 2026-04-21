@@ -5,56 +5,58 @@ using UnityEngine;
 
 public class Shop : MonoBehaviour
 {
-    // --- ½Ì±ÛÅæ ÀÎ½ºÅÏ½º ---
+    // --- ï¿½Ì±ï¿½ï¿½ï¿½ ï¿½Î½ï¿½ï¿½Ï½ï¿½ ---
     public static Shop Instance { get; private set; }
 
     public GameObject buyUI;
     public GameObject sellUI;
-    private PrefapInfo[] _items;
+    [SerializeField]
     private int maxItemCount = 3;
-
-    public Action shopOpen;
-
+    private TextAsset shopItemList;
+    public Action<bool> onShopToggled;
+    private string[] _items;
     private void Awake()
     {
-        // ½Ì±ÛÅæ Áßº¹ Ã¼Å© ¹× ÃÊ±âÈ­
+        // ï¿½Ì±ï¿½ï¿½ï¿½ ï¿½ßºï¿½ Ã¼Å© ï¿½ï¿½ ï¿½Ê±ï¿½È­
         if (Instance == null)
         {
             Instance = this;
-            // ÇÊ¿äÇÏ´Ù¸é ¾ÀÀÌ ¹Ù²î¾îµµ ÆÄ±«µÇÁö ¾Ê°Ô ¼³Á¤
+            // ï¿½Ê¿ï¿½ï¿½Ï´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½îµµ ï¿½Ä±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½ï¿½ï¿½ï¿½
             // DontDestroyOnLoad(gameObject); 
         }
         else
         {
-            Debug.LogWarning("Shop ÀÎ½ºÅÏ½º°¡ ÀÌ¹Ì Á¸ÀçÇÕ´Ï´Ù. ÇöÀç ¿ÀºêÁ§Æ®¸¦ ÆÄ±«ÇÕ´Ï´Ù.");
+            Debug.LogWarning("Shop ï¿½Î½ï¿½ï¿½Ï½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ä±ï¿½ï¿½Õ´Ï´ï¿½.");
             Destroy(gameObject);
             return;
         }
 
-        _items = Resources.LoadAll<PrefapInfo>("Prefabs");
+        shopItemList = Resources.Load<TextAsset>("ShopItemList");
+        _items = shopItemList.text.Split('\n');
     }
 
     private IEnumerator Start()
     {
-        // ½Ì±ÛÅæÀ» »ç¿ëÇÒ ¶§´Â Instance°¡ Á¤»óÀûÀ¸·Î ÇÒ´çµÈ ÈÄ ·ÎÁ÷ÀÌ µµ´Â °ÍÀÌ ¾ÈÀüÇÕ´Ï´Ù.
+        // ï¿½Ì±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Instanceï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ò´ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
         yield return new WaitWhile(() => ObjectPooling.Instance == null || !ObjectPooling.Instance.prefabIsLoaded);
         BuyUiUpdate();
     }
 
+    private void OnEnable()
+    {
+        onShopToggled?.Invoke(true);
+    }
+    
+    private void OnDisable()
+    {
+        onShopToggled?.Invoke(false);
+    }
     public void BuyUiUpdate()
     {
         Shuffle();
-
-        // ±âÁ¸ UI ¾ÆÀÌÅÛ Ã»¼Ò ·ÎÁ÷ÀÌ ÇÊ¿äÇÒ ¼ö ÀÖ½À´Ï´Ù (Áßº¹ »ý¼º ¹æÁö)
-        foreach (Transform child in buyUI.transform)
-        {
-            // ObjectPooling ½Ã½ºÅÛ¿¡ µû¶ó ¹Ý³³ÇÏ°Å³ª ÆÄ±«
-            // ¿¹: ObjectPooling.Instance.ReturnToPool(child.gameObject);
-        }
-
         for (int i = 0; i < Mathf.Min(maxItemCount, _items.Length); i++)
         {
-            ObjectPooling.Instance.SetItemPos(_items[i]._id, buyUI.transform);
+            ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform);
         }
     }
 
@@ -65,12 +67,5 @@ public class Shop : MonoBehaviour
             int rand = UnityEngine.Random.Range(i, _items.Length);
             (_items[i], _items[rand]) = (_items[rand], _items[i]);
         }
-    }
-
-    // ¿ÜºÎ¿¡¼­ »óÁ¡À» ¿­ ¶§ È£ÃâÇÒ ÇÔ¼ö ¿¹½Ã
-    public void OpenShopUI()
-    {
-        buyUI.SetActive(true);
-        shopOpen?.Invoke();
     }
 }
