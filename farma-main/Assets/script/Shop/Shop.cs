@@ -11,7 +11,6 @@ public class Shop : MonoBehaviour
 
     private void Awake()
     {
-        ObjectPooling.Instance.setting += BuyUiUpdate;
         _items = Resources.LoadAll<PrefapInfo>("ItemPrefab");
     }
 

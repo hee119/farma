@@ -1,16 +1,31 @@
 using UnityEngine;
-
+using TMPro;
 public class Gold : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]
+    int goldAmount = 0;
+    TextMeshProUGUI text;
+
+    void Awake()
     {
-        
+        text = GetComponentInChildren<TextMeshProUGUI>();
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        text.text = goldAmount.ToString();
     }
+    public void DeductGold(int deductGold)
+    {
+        goldAmount -= deductGold;
+        text.text = goldAmount.ToString();
+    }
+    
+    public void AddGold(int addGold)
+    {
+        goldAmount += addGold;
+        text.text = goldAmount.ToString();
+    }
+    
+    
 }

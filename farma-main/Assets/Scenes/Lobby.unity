@@ -16678,7 +16678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94fcaa5ab2567134a877d6ef113048f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationManager
-  currentLanguage: en
+  currentLanguage: ko
 --- !u!4 &1382912024
 Transform:
   m_ObjectHideFlags: 0
