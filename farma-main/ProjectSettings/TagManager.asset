@@ -12,6 +12,8 @@ TagManager:
   - farmland
   - Grass
   - crop
+  - Inventory
+  - Available Stock Text
   layers:
   - Default
   - TransparentFX

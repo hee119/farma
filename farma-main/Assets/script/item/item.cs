@@ -18,6 +18,8 @@ public class item : MonoBehaviour
     {
         if (Shop.Instance != null)
             Shop.Instance.onShopToggled += ItemRotation;
+        else
+            ItemRotation(false);
     }
     
     private void OnTriggerEnter(Collider other)

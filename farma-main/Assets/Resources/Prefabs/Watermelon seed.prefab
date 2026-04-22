@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 2603947035510409350}
   - component: {fileID: -3366939677863489456}
   - component: {fileID: -899512575221968756}
+  - component: {fileID: 8984311639278551028}
   m_Layer: 0
   m_Name: Watermelon seed
   m_TagString: Item
@@ -228,3 +229,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8c091182e43e42808be5691c041ee59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemClick
+--- !u!114 &8984311639278551028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8987369054264647958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96c02b9974eb84a02bfb8a260a7c924a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AvailableStock

@@ -78,10 +78,10 @@ public class TileManager : MonoBehaviour
     {
         ruleTile = tilemap.GetTile<CustomRuleTile>(cellPos);
         
-        if(!outLintGameObject.activeSelf && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type != ItemManager.Type.WEAPON && playerHatbar.curentItmeManager.type != ItemManager.Type.NONE)
+        if(!outLintGameObject.activeSelf && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type != GameManager.Type.WEAPON && playerHatbar.curentItmeManager.type != GameManager.Type.NONE)
             outLintGameObject.SetActive(true);
 
-        else if (playerHatbar.curentItmeManager != null && (playerHatbar.curentItmeManager.type == ItemManager.Type.WEAPON || playerHatbar.curentItmeManager.type == ItemManager.Type.NONE) && outLintGameObject.activeSelf)
+        else if (playerHatbar.curentItmeManager != null && (playerHatbar.curentItmeManager.type == GameManager.Type.WEAPON || playerHatbar.curentItmeManager.type == GameManager.Type.NONE) && outLintGameObject.activeSelf)
             outLintGameObject.SetActive(false);
         outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, 0, cellPos.y - 0.5f);
     }
@@ -101,7 +101,7 @@ public class TileManager : MonoBehaviour
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
         {
             // 이미 농지를 맞췄으므로 작물을 심는다
-            if (playerHatbar.curentItmeManager.type == ItemManager.Type.SEED && lastCellPos != cellPos)
+            if (playerHatbar.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
             {
                 PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
                 targetObj.DestroyObj();
@@ -140,7 +140,7 @@ public class TileManager : MonoBehaviour
         // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, GrassLayer))
         {
-            if (ruleTile.isGrass && playerHatbar.curentItmeManager.type == ItemManager.Type.TOOL  && lastCellPos != cellPos)
+            if (ruleTile.isGrass && playerHatbar.curentItmeManager.type == GameManager.Type.TOOL  && lastCellPos != cellPos)
             {
                 ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
                 lastCellPos = cellPos;

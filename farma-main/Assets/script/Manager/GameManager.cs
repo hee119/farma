@@ -10,6 +10,15 @@ public class GameManager : MonoBehaviour
     private static GameManager instance;
     public string AllStatURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv";
     public string csvText;
+    public Dictionary<Type, int> itemMaxAmout = new();
+    public enum Type
+    {
+        NONE = 1000,
+        TOOL = 1,
+        WEAPON = 2,
+        CROPS = 3,
+        SEED = 4
+    }
     public struct Stat
     {
         public string id { get; }
@@ -61,6 +70,13 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
+        itemMaxAmout[Type.NONE] = 1000;
+        itemMaxAmout[Type.TOOL] = 1;
+        itemMaxAmout[Type.WEAPON] = 1;
+        itemMaxAmout[Type.CROPS] = 64;
+        itemMaxAmout[Type.SEED] = 64;
+        
         StartCoroutine(LoadCSV());
     }
     

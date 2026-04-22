@@ -4,11 +4,12 @@ using TMPro;
 public class LocalizedText : MonoBehaviour
 {
     public string key;
-    private TMP_Text textComponent;
+    private TextMeshProUGUI textComponent;
+    public string text;
 
     void Awake()
     {
-        textComponent = GetComponent<TMP_Text>();
+        textComponent = GetComponent<TextMeshProUGUI>();
     }
 
     void Start()
@@ -24,7 +25,8 @@ public class LocalizedText : MonoBehaviour
     {
         if (textComponent != null && LocalizationManager.Instance != null)
         {
-            textComponent.text = LocalizationManager.Instance.GetTranslation(key);
+            text = LocalizationManager.Instance.GetTranslation(key);
+            textComponent.text = text;
         }
     }
 

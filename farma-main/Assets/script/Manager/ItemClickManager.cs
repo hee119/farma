@@ -1,11 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
-
+using TMPro;
 public class ItemClickManager : MonoBehaviour
 {
     MaterialInstancer _lastSelectedObject = null;
     public static ItemClickManager Instance = null;
+    [SerializeField]
+    private TextMeshProUGUI availableStockText;
+    private LocalizedText localizedText;
     void Awake()
     {
             if(Instance == null)
@@ -18,6 +21,7 @@ public class ItemClickManager : MonoBehaviour
             {
                 Destroy(gameObject);
             }
+            localizedText = GetComponent<LocalizedText>();
     }
     
     public void LastSelectedObjectUpdate(MaterialInstancer newSelectedObject)
@@ -28,5 +32,10 @@ public class ItemClickManager : MonoBehaviour
         }
         _lastSelectedObject = newSelectedObject;
         _lastSelectedObject.ItemClicked();
+    }
+
+    public void AvailableStockTextUpdate(int availableStockAmount)
+    {
+        availableStockText.text = $"{localizedText.text} {availableStockAmount}";
     }
 }
