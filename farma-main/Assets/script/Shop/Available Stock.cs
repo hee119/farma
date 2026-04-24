@@ -4,12 +4,12 @@ using Random = UnityEngine.Random;
 
 public class AvailableStock : MonoBehaviour
 {
-    private PrefapInfo itemManager;
+    private PrefapInfo prefapInfo;
     public int randomAmount;
-    void Start()
+    void Awake()
     {
-        itemManager = GetComponent<PrefapInfo>();
-        randomAmount = Random.Range(1, GameManager.Instance.itemMaxAmout[(GameManager.Type)Enum.Parse(typeof(GameManager.Type), itemManager._type)]);
+        prefapInfo = GetComponent<PrefapInfo>();
+        randomAmount = Random.Range(1, GameManager.Instance.itemMaxAmout[(GameManager.Type)Enum.Parse(typeof(GameManager.Type), prefapInfo._type)]);
     }
     
     

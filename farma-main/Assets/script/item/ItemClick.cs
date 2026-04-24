@@ -1,25 +1,36 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
 public class ItemClick : MonoBehaviour, IPointerClickHandler
 {
     MaterialInstancer materialInstancer = null;
     AvailableStock availableStock = null;
     int availableStockAmount = 0;
+    Image image = null;
+    public PrefapInfo prefapInfo {get; private set;}
     void Start()
     {
         materialInstancer = GetComponent<MaterialInstancer>();
         availableStock = GetComponent<AvailableStock>();
+        image = GetComponent<Image>();
+        prefapInfo = GetComponent<PrefapInfo>();
         availableStockAmount = availableStock.randomAmount;
         materialInstancer.ItemUnClicked();
     }
     
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log(gameObject.name + " 클릭됨");
         
-        ItemClickManager.Instance.LastSelectedObjectUpdate(materialInstancer);
+        Debug.Log(gameObject.name + " 클릭됨 " + availableStockAmount);
+        ItemClickManager.Instance.LastSelectedObjectUpdate(materialInstancer, this);
         ItemClickManager.Instance.AvailableStockTextUpdate(availableStockAmount);
-        
+        ItemClickManager.Instance.SelectedObjectImageUpdate(image);
+    }
+
+    public void AvailableStockAmountUpdate(int amount)
+    {
+        availableStockAmount = amount;
     }
 }

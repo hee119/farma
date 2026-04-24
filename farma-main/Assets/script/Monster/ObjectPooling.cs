@@ -113,4 +113,10 @@ public class ObjectPooling : MonoBehaviour
         obj.transform.SetParent(targetPos);
         obj.transform.position = new Vector3(targetPos.position.x, targetPos.position.y, targetPos.position.z);
     }
+
+    public GameObject a(string id)
+    {
+        PooledObject obj =_pools[id].Get();
+        return obj.gameObject;
+    }
 }

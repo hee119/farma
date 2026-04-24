@@ -3,15 +3,33 @@ using UnityEngine;
 using TMPro;
 public class UpDown : MonoBehaviour
 {
+    public static UpDown Instance;
     public TextMeshProUGUI purchaseQuantityText;
     public LocalizedText localizedText;
-    int purchaseQuantity;
+    public int purchaseQuantity;
+    
+    void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this as UpDown;
+
+            DontDestroyOnLoad(gameObject);
+        }   
+        else if(Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        PurchaseQuantityTextUpdate();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Up()
     {
+        if (purchaseQuantity >= ItemClickManager.Instance.availableStockAmount)
+            return;
         purchaseQuantity++;
-        purchaseQuantityText.text = $"{localizedText.text} : {purchaseQuantity}";
+        PurchaseQuantityTextUpdate();
     }
 
     // Update is called once per frame
@@ -20,6 +38,11 @@ public class UpDown : MonoBehaviour
         if (purchaseQuantity <= 0)
             return;
         purchaseQuantity--;
+        PurchaseQuantityTextUpdate();
+    }
+
+    public void PurchaseQuantityTextUpdate()
+    {
         purchaseQuantityText.text = $"{localizedText.text} : {purchaseQuantity}";
     }
 }
