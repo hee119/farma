@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+
 public class Weapon : MonoBehaviour
 {
     PrefapInfo weaponInfo;
@@ -9,6 +11,7 @@ public class Weapon : MonoBehaviour
     public float attackTime;
     public bool isAttack = false;
     private PrefapInfo playerInfo;
+    private HashSet<Collider> hitTargets = new HashSet<Collider>();
     public void Awake()
     {
         weaponInfo = GetComponent<PrefapInfo>();
@@ -28,11 +31,14 @@ public class Weapon : MonoBehaviour
     }
     public void OnTriggerEnter(Collider other)
     {
+        if (hitTargets.Contains(other)) return;
+        
         MonsterLogic monsterScript = other.GetComponent<MonsterLogic>();
         
             if (monsterScript != null)
             {
-                monsterScript.TakeDamage(weaponInfo._attack * playerInfo._attack / 2);
+                hitTargets.Add(other);
+                monsterScript.TakeDamage(weaponInfo._attack + (playerInfo._attack / 10));
             }
         Debug.Log("Attack");
     }
@@ -42,6 +48,7 @@ public class Weapon : MonoBehaviour
         if (isAttack)
             yield break;
         Debug.Log("isAttack");
+        hitTargets.Clear();
         isAttack = true;
         myCollider.enabled = true;
         float t = 0;

@@ -1,0 +1,15 @@
+ID,NAME,ATTACK,SPEED,HP,TYPE,PRICE,TILEID
+Player,Farmer,20,5,10,,,
+Monster1,EYE,10,5,50,Melee,,
+DefaltHoe,Hoe,1,10,0,TOOL,100,
+DefaltCarrot,Carrot,,,,CROPS,10,
+DefaltCarrotSeed,CarrotSeed,,,,SEED,5,DefaltCarrotTile
+DefaltPotato,Potato,,,,CROPS,30,
+DefaltPotatoSeed,PotatoSeed,,,,SEED,20,DefaltPotatoTile
+DefaltWatermelon,Watermelon,,,,CROPS,40,
+DefaltWatermelonSeed,WatermelonSeed,,,,SEED,50,DefaltWatermelonTile
+DefaltCabbage,Cabbage,,,,CROPS,60,
+DefaltCabbageSeed,CabbageSeed,,,,SEED,70,DefaltCabbageTile
+DefaltWheat,Wheat,,,,CROPS,80,
+DefaltWheatSeed,WheatSeed,,,,SEED,90,DefaltWheatTile
+DefaltStick,WoodStick,10,10,,WEAPON,100,

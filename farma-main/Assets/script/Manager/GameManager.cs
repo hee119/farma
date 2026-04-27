@@ -76,23 +76,21 @@ public class GameManager : MonoBehaviour
         itemMaxAmout[Type.WEAPON] = 1;
         itemMaxAmout[Type.CROPS] = 64;
         itemMaxAmout[Type.SEED] = 64;
-        
-        StartCoroutine(LoadCSV());
+
+        LoadLocalCSV();
     }
     
-    IEnumerator LoadCSV()
+    void LoadLocalCSV()
     {
-        UnityWebRequest www = UnityWebRequest.Get(AllStatURL);
-        yield return www.SendWebRequest();
+        TextAsset csv = Resources.Load<TextAsset>("data");
 
-        if (www.result != UnityWebRequest.Result.Success)
+        if (csv == null)
         {
-            Debug.LogError(www.error);
+            Debug.LogError("CSV 파일 없음");
+            return;
         }
-        else
-        {
-            csvText = www.downloadHandler.text;
-        }
+
+        csvText = csv.text;
         SetInfo(csvText);
     }
     

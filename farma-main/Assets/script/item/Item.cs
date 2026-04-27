@@ -10,6 +10,7 @@ public class Item : MonoBehaviour
     public GameObject item;
     private PrefapInfo prefapInfo;
     private GameObject target;
+    private bool isPicked = false;
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
@@ -25,13 +26,13 @@ public class Item : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && !isPicked)
         {
+            isPicked = true;
             Debug.Log(itemUi);
             Debug.Log(hatbar);
             hatbar.CheckEmpty(gameObject);
             gameObject.SetActive(false);
-            Debug.Log(gameObject.name);
         }
     }
 
@@ -46,5 +47,10 @@ public class Item : MonoBehaviour
         item.transform.localPosition = new Vector3(-0.385f, 0.305f, -0.175f);
         item.transform.localRotation = Quaternion.identity;
         item.SetActive(false);
+    }
+
+    public void OnEnable()
+    {
+        isPicked = false;
     }
 }

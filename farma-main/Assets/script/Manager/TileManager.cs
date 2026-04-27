@@ -83,7 +83,7 @@ public class TileManager : MonoBehaviour
 
         else if (playerHatbar.curentItmeManager != null && (playerHatbar.curentItmeManager.type == GameManager.Type.WEAPON || playerHatbar.curentItmeManager.type == GameManager.Type.NONE) && outLintGameObject.activeSelf)
             outLintGameObject.SetActive(false);
-        outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, 0, cellPos.y - 0.5f);
+        outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, -0.31f, cellPos.y - 0.5f);
     }
 
     public void TileClick()

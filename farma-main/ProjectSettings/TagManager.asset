@@ -52,6 +52,21 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: seed
+    uniqueID: 2846991721
+    locked: 0
+  - name: outline
+    uniqueID: 581275051
+    locked: 0
+  - name: player
+    uniqueID: 3540556287
+    locked: 0
+  - name: crop
+    uniqueID: 3318470445
+    locked: 0
+  - name: monster
+    uniqueID: 569111589
+    locked: 0
   - name: Inventory
     uniqueID: 1616670157
     locked: 0

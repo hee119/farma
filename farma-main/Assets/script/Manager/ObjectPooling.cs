@@ -10,8 +10,8 @@ public class ObjectPooling : MonoBehaviour
 
     private Dictionary<string, IObjectPool<PooledObject>> _pools = new();
     [SerializeField] private int maxSize = 50;
-        
-    public GameObject[] prefabs {get; private set;}
+
+    public GameObject[] prefabs;
 
     public string id = null;
 
@@ -117,7 +117,7 @@ public class ObjectPooling : MonoBehaviour
     public void SetTilePos(string _id, Vector3Int targetPos)
     {
         PooledObject obj = _pools[_id].Get();
-        obj.transform.position = new Vector3(targetPos.x + 0.5f, targetPos.z + 1, targetPos.y - 0.5f);
+        obj.transform.position = new Vector3(targetPos.x + 0.5f, targetPos.z + 0.1f, targetPos.y - 0.5f);
     }
     
     public PooledObject SetItemPos(string _id, Transform targetPos)

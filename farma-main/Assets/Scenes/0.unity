@@ -7440,6 +7440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooling
   maxSize: 50
+  prefabs: []
   id: 0
   prefabIsLoaded: 0
 --- !u!4 &1175317850
@@ -10012,7 +10013,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1449766087
 Transform:
   m_ObjectHideFlags: 0
@@ -1246483,9 +1246484,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingLayerID: 581275051
+  m_SortingLayer: 4
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 484709d12366c41b7bd27eb61dee10bc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1247566,6 +1247567,14 @@ PrefabInstance:
     - target: {fileID: 495160998520478165, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
       propertyPath: EditChk
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 608448142479425505, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 608448142479425505, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -754411009
       objectReference: {fileID: 0}
     - target: {fileID: 1071384246221020117, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
       propertyPath: m_IsActive

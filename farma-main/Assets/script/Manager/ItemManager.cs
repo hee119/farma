@@ -63,6 +63,7 @@ public class ItemManager : MonoBehaviour
             id = null;
             image.enabled = false;
             draggableObject.myAmount.text = "";
+            item.SetActive(false);
             item = null;
             return;
         }
