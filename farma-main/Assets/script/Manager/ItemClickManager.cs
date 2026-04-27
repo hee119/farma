@@ -23,8 +23,8 @@ public class ItemClickManager : MonoBehaviour
     public int availableStockAmount { get; private set; }
     Hatbar hatbar;
     
-    [SerializeField]
-    private UpDown upDown;
+    [FormerlySerializedAs("upDown")] [SerializeField]
+    private BuyUpDown buyUpDown;
     private int _selectedObjectAmount;
     void Awake()
     {
@@ -39,7 +39,7 @@ public class ItemClickManager : MonoBehaviour
                 Destroy(gameObject);
             }
             hatbar = GameObject.FindWithTag("hatbar").GetComponent<Hatbar>();
-            _selectedObjectAmount = upDown.purchaseQuantity;    
+            _selectedObjectAmount = buyUpDown.purchaseQuantity;    
     }
     
     public void LastSelectedObjectUpdate(MaterialInstancer newSelectedObject, ItemClick lastSelectedItemClick)
@@ -47,12 +47,15 @@ public class ItemClickManager : MonoBehaviour
         _lastSelectedItemClick = lastSelectedItemClick;
         if (_lastSelectedMaterialInstancer != null || _lastSelectedMaterialInstancer == newSelectedObject)
         {
-            UpDown.Instance.purchaseQuantity = 0;
-            UpDown.Instance.PurchaseQuantityTextUpdate();
+            BuyUpDown.Instance.purchaseQuantity = 0;
+            BuyUpDown.Instance.PurchaseQuantityTextUpdate();
             _lastSelectedMaterialInstancer.ItemUnClicked();
         }
-        _lastSelectedMaterialInstancer = newSelectedObject;
-        _lastSelectedMaterialInstancer.ItemClicked();
+        else
+        {
+            _lastSelectedMaterialInstancer = newSelectedObject;
+            _lastSelectedMaterialInstancer.ItemClicked();
+        }
     }
 
     public void AvailableStockTextUpdate(int _availableStockAmount)
@@ -72,22 +75,23 @@ public class ItemClickManager : MonoBehaviour
 
     public void BuyButtonClicked()
     {
-        _selectedObjectAmount = upDown.purchaseQuantity;
+        _selectedObjectAmount = buyUpDown.purchaseQuantity;
         availableStockAmount -= _selectedObjectAmount;
         selectedItemPrice = _lastSelectedItemClick.prefapInfo._price * _selectedObjectAmount;
         
         if (selectedItemPrice > Gold.Instance.goldAmount)
             return;
         
-        Gold.Instance.DeductGold(selectedItemPrice);
+        Gold.Instance.goldAmount -= selectedItemPrice;
+        Gold.Instance.UpdateGold();
         
         for (int i = 0; i < _selectedObjectAmount; i++)
         {
             hatbar.CheckEmpty(ObjectPooling.Instance.a(_lastSelectedItemClick.prefapInfo._id));
         }
         _selectedObjectAmount = 0;
-        upDown.purchaseQuantity = _selectedObjectAmount;
-        upDown.PurchaseQuantityTextUpdate();
+        buyUpDown.purchaseQuantity = _selectedObjectAmount;
+        buyUpDown.PurchaseQuantityTextUpdate();
         
         if (_lastSelectedItemClick != null)
         {

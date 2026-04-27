@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
-public class slotManage : MonoBehaviour
+public class SlotManage : MonoBehaviour
 {
     public GameObject slotOutLine { get; set; }
     public bool isSelected { get; set; }

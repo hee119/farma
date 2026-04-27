@@ -1,16 +1,22 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Buy : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public List<Item> items = new List<Item>();
+    private void OnEnable()
     {
-        
+        foreach (Item item in items)
+        {
+            item.ItemRotation(true);
+        }
     }
-
-    // Update is called once per frame
-    void Update()
+    
+    private void OnDisable()
     {
-        
+        foreach (Item item in items)
+        {
+            item.ItemRotation(false);
+        }
     }
 }

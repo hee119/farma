@@ -7,8 +7,8 @@ public class PrefapInfo : MonoBehaviour
 {
     public string _id;
     private string _name;
-    private int _attack;
-    private float _hp;
+    public int _attack;
+    public float _hp;
     public float _speed;
     public string _type;
     public int _price;
@@ -21,8 +21,18 @@ public class PrefapInfo : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        if (GameManager.Instance != null)
+        {
+            SetInfo();
+        }
+    }
+
     void SetInfo()
     {
+        if (!GameManager.Instance.AllStats.ContainsKey(_id))
+            return;
         _name = GameManager.Instance.AllStats[_id].name;
         _attack = GameManager.Instance.AllStats[_id].attack;
         _hp = GameManager.Instance.AllStats[_id].hp;

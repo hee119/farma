@@ -6,13 +6,13 @@ public class DropTarget : MonoBehaviour, IPointerEnterHandler, IDropHandler, IPo
 {
     private Image image;
     private RectTransform rect;
-    private slotManage slotManage;
+    private SlotManage slotManage;
     
     void Awake()
     {
         image = GetComponent<Image>();
         rect = GetComponent<RectTransform>();
-        slotManage = GetComponent<slotManage>();
+        slotManage = GetComponent<SlotManage>();
     }
 
     public void OnPointerEnter(PointerEventData eventData)

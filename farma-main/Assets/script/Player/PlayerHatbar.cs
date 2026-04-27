@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public class PlayerHatbar : MonoBehaviour
 {
     Hatbar hatbar = null;
-    List<slotManage> slotManages = new List<slotManage>();
+    List<SlotManage> slotManages = new List<SlotManage>();
     [SerializeField]
     public GameObject curentItme;
     public ItemManager curentItmeManager { get; private set; }
@@ -20,7 +20,7 @@ public class PlayerHatbar : MonoBehaviour
         
         for(int i = 0; i < hatbar.SlotList.Count; i++)
         {
-            slotManages.Add(hatbar.SlotList[i].GetComponent<slotManage>());
+            slotManages.Add(hatbar.SlotList[i].GetComponent<SlotManage>());
         }
         slotManages[0].slotOutLine.GetComponent<Image>().color = new Color(98f/255f,98f/255f,98f/255f,231f/255f);  
     }

@@ -6,10 +6,17 @@ public class AvailableStock : MonoBehaviour
 {
     private PrefapInfo prefapInfo;
     public int randomAmount;
+    private ItemClick itemClick;
+
     void Awake()
+    {
+        itemClick = GetComponent<ItemClick>();
+    }
+    void Start()
     {
         prefapInfo = GetComponent<PrefapInfo>();
         randomAmount = Random.Range(1, GameManager.Instance.itemMaxAmout[(GameManager.Type)Enum.Parse(typeof(GameManager.Type), prefapInfo._type)]);
+        itemClick.AvailableStockAmountUpdate(randomAmount);
     }
     
     

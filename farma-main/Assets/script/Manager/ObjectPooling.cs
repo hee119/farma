@@ -107,11 +107,20 @@ public class ObjectPooling : MonoBehaviour
         obj.transform.position = new Vector3(targetPos.x + 0.5f, targetPos.z + 1, targetPos.y - 0.5f);
     }
     
-    public void SetItemPos(string _id, Transform targetPos)
+    public PooledObject SetItemPos(string _id, Transform targetPos)
     {
         PooledObject obj = _pools[_id].Get();
         obj.transform.SetParent(targetPos);
         obj.transform.position = new Vector3(targetPos.position.x, targetPos.position.y, targetPos.position.z);
+        obj.transform.localScale = Vector3.one;
+        return obj;
+    }
+
+    public PooledObject SetItemDetailPos(string _id, GameObject targetDetail)
+    {
+        PooledObject obj = _pools[_id].Get();
+        obj.transform.SetParent(targetDetail.transform);
+        return obj;
     }
 
     public GameObject a(string id)
@@ -119,4 +128,6 @@ public class ObjectPooling : MonoBehaviour
         PooledObject obj =_pools[id].Get();
         return obj.gameObject;
     }
+    
+    
 }

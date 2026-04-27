@@ -25,15 +25,9 @@ public class Gold : MonoBehaviour
     {
         text.text = goldAmount.ToString();
     }
-    public void DeductGold(int deductGold)
-    {
-        goldAmount -= deductGold;
-        text.text = goldAmount.ToString();
-    }
     
-    public void AddGold(int addGold)
+    public void UpdateGold()
     {
-        goldAmount += addGold;
         text.text = goldAmount.ToString();
     }
     

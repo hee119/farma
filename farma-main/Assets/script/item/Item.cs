@@ -13,14 +13,6 @@ public class Item : MonoBehaviour
         itemUi = GetComponent<SpriteRenderer>();
         rect = GetComponent<RectTransform>();
     }
-
-    private void Start()
-    {
-        if (Shop.Instance != null)
-            Shop.Instance.onShopToggled += ItemRotation;
-        else
-            ItemRotation(false);
-    }
     
     private void OnTriggerEnter(Collider other)
     {
@@ -34,7 +26,7 @@ public class Item : MonoBehaviour
         }
     }
 
-    private void ItemRotation(bool isOpen)
+    public void ItemRotation(bool isOpen)
     {
         rect.localEulerAngles = isOpen ? new Vector3(0, 0, 0) : new Vector3(90, 0, 0);
     }

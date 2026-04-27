@@ -3,12 +3,13 @@ using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using TMPro;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Hatbar : MonoBehaviour
 {
     public List<GameObject> SlotList = new List<GameObject>();
-    public List<slotManage> SlotManages = new List<slotManage>();
+    public List<SlotManage> slotManages = new List<SlotManage>();
     private ItemManager itemManager;
     private Image itemImage;
     private DraggableObject drag;
@@ -16,7 +17,7 @@ public class Hatbar : MonoBehaviour
     {
         for (int i = 0; i < SlotList.Count; i++)
         {
-            SlotManages.Add(SlotList[i].GetComponent<slotManage>());
+            slotManages.Add(SlotList[i].GetComponent<SlotManage>());
         }
     }
     public void CheckEmpty(GameObject item)
@@ -24,15 +25,15 @@ public class Hatbar : MonoBehaviour
         PrefapInfo targetItemInfo = item.GetComponent<PrefapInfo>();
         for (int i = 0; i < SlotList.Count; i++)
         {
-            if(SlotManages[i].EmptySet(targetItemInfo))
+            if(slotManages[i].EmptySet(targetItemInfo))
             {
                 var itemManagerPrefab = transform;
-                for (int j = 0; j < SlotManages[i].transform.childCount; j++)
+                for (int j = 0; j < slotManages[i].transform.childCount; j++)
                 {
-                    if(SlotManages[i].transform.GetChild(j).CompareTag("ItemUi"))
-                    itemManagerPrefab = SlotManages[i].transform.GetChild(j);
+                    if(slotManages[i].transform.GetChild(j).CompareTag("ItemUi"))
+                    itemManagerPrefab = slotManages[i].transform.GetChild(j);
                 }
-                itemManager = SlotManages[i].transform.GetChild(SlotManages[i].SetItemManager()).GetComponent<ItemManager>();
+                itemManager = slotManages[i].transform.GetChild(slotManages[i].SetItemManager()).GetComponent<ItemManager>();
                 if (itemManager.id == targetItemInfo._id)
                 {
                     drag = itemManagerPrefab.GetComponent<DraggableObject>();

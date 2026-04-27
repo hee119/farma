@@ -72,8 +72,8 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             transform.SetParent(_itemManager.myMom);
             _targetItemManager.transform.SetParent(_targetItemManager.myMom);
             (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
-            _itemManager.myMom.GetComponent<slotManage>().SetItemManager();
-            _targetItemManager.myMom.GetComponent<slotManage>().SetItemManager();
+            _itemManager.myMom.GetComponent<SlotManage>().SetItemManager();
+            _targetItemManager.myMom.GetComponent<SlotManage>().SetItemManager();
             Debug.Log("slot is change");
         }
 

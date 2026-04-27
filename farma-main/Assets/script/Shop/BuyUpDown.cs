@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 using TMPro;
-public class UpDown : MonoBehaviour
+public class BuyUpDown : MonoBehaviour
 {
-    public static UpDown Instance;
+    public static BuyUpDown Instance;
     public TextMeshProUGUI purchaseQuantityText;
     public LocalizedText localizedText;
     public int purchaseQuantity;
@@ -12,7 +12,7 @@ public class UpDown : MonoBehaviour
     {
         if(Instance == null)
         {
-            Instance = this as UpDown;
+            Instance = this as BuyUpDown;
 
             DontDestroyOnLoad(gameObject);
         }   

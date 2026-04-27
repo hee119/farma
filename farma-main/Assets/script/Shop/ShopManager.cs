@@ -13,7 +13,7 @@ public class Shop : MonoBehaviour
     [SerializeField]
     private int maxItemCount = 3;
     private TextAsset shopItemList;
-    public Action<bool> onShopToggled;
+    public Buy shop;
     private string[] _items;
     private void Awake()
     {
@@ -31,32 +31,25 @@ public class Shop : MonoBehaviour
             return;
         }
 
+        StartCoroutine(ObjectPoolingWait());
         shopItemList = Resources.Load<TextAsset>("ShopItemList");
         _items = shopItemList.text.Split('\n');
     }
 
-    private IEnumerator Start()
+    private IEnumerator ObjectPoolingWait()
     {
         // �̱����� ����� ���� Instance�� ���������� �Ҵ�� �� ������ ���� ���� �����մϴ�.
         yield return new WaitWhile(() => ObjectPooling.Instance == null || !ObjectPooling.Instance.prefabIsLoaded);
         BuyUiUpdate();
     }
-
-    private void OnEnable()
-    {
-        onShopToggled?.Invoke(true);
-    }
     
-    private void OnDisable()
-    {
-        onShopToggled?.Invoke(false);
-    }
     public void BuyUiUpdate()
     {
         Shuffle();
+        shop.items.Clear();
         for (int i = 0; i < Mathf.Min(maxItemCount, _items.Length); i++)
         {
-            ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform);
+          shop.items.Add(ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform).GetComponent<Item>());
         }
     }
 
