@@ -15,6 +15,7 @@ public class ItemManager : MonoBehaviour
     [FormerlySerializedAs("seedId")] public string tileId;
     private DraggableObject draggableObject;
     public Image image;
+    public GameObject item;
     
     private void Awake()
     {
@@ -62,6 +63,7 @@ public class ItemManager : MonoBehaviour
             id = null;
             image.enabled = false;
             draggableObject.myAmount.text = "";
+            item = null;
             return;
         }
         draggableObject.myAmount.text = ReturnAmount().ToString();

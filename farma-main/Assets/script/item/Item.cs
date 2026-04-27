@@ -7,13 +7,22 @@ public class Item : MonoBehaviour
     public Hatbar hatbar;
     private SpriteRenderer itemUi;
     private RectTransform rect;
+    public GameObject item;
+    private PrefapInfo prefapInfo;
+    private GameObject target;
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
         itemUi = GetComponent<SpriteRenderer>();
         rect = GetComponent<RectTransform>();
+        target = GameObject.FindGameObjectWithTag("Player");
     }
-    
+
+    private void Start()
+    {
+        prefapInfo = GetComponent<PrefapInfo>();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -29,5 +38,13 @@ public class Item : MonoBehaviour
     public void ItemRotation(bool isOpen)
     {
         rect.localEulerAngles = isOpen ? new Vector3(0, 0, 0) : new Vector3(90, 0, 0);
+    }
+
+    public void ItemInit()
+    {
+        item.transform.SetParent(target.transform);
+        item.transform.localPosition = new Vector3(-0.385f, 0.305f, -0.175f);
+        item.transform.localRotation = Quaternion.identity;
+        item.SetActive(false);
     }
 }

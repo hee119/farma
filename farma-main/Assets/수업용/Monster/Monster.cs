@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-
+using TMPro;
 public class Monster : MonoBehaviour
 {
     [Header("데이터 및 컴포넌트")]
@@ -19,6 +19,10 @@ public class Monster : MonoBehaviour
     [Header("전투 및 피격 (Hit)")]
     public float hitDuration = 0.1f;  // 진동 지속 시간
     public float hitMagnitude = 0.2f; // 진동 세기
+
+    [Header("UI 연출")]
+    public GameObject damageTextPrefab;
+    public Transform textSpawnPoint;
 
     private int currentHp;
     private bool isHitPlaying = false;
@@ -111,9 +115,10 @@ public class Monster : MonoBehaviour
     public void TakeDamage(int damage)
     {
         if (currentState == MonsterState.Dead) return;
-
         currentHp -= damage;
+
         Debug.Log(data.monsterName + " 피격! 남은 체력: " + currentHp);
+        ShowDamageText(damage);
 
         if (UIManager.Instance != null)
         {
@@ -134,6 +139,19 @@ public class Monster : MonoBehaviour
             {
                 UIManager.Instance.HideTargetHUD();
             }
+        }
+    }
+
+    private void ShowDamageText(int damage)
+    {
+        if (damageTextPrefab == null || textSpawnPoint == null) return;
+
+        GameObject textObj = Instantiate(damageTextPrefab, textSpawnPoint.position, Quaternion.identity);
+        TextMeshPro tmp = textObj.GetComponent<TextMeshPro>();
+
+        if(tmp != null)
+        {
+            tmp.text = damage.ToString();
         }
     }
 

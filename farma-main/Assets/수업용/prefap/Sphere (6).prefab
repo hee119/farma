@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 630591814116717957}
   - component: {fileID: 4785891020555470020}
   - component: {fileID: -8255003719540939272}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 8185695499368256809}
   - component: {fileID: 4379154351761575340}
   - component: {fileID: 6560683898320146411}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -33,21 +33,31 @@ public class PlayerMove : MonoBehaviour
             playerRb.linearVelocity = Vector3.zero;
         }
     }
-    void OnMove(InputValue value)
+    public void OnMove(InputAction.CallbackContext context)
     {
-        Vector2 input = value.Get<Vector2>();
+        
+        Vector2 input = context.ReadValue<Vector2>();
+
         moveDirection = new Vector2(input.x, input.y);
+        if (input.x != 0)
+        {
+            float dir = Mathf.Sign(input.x); 
+            transform.localScale = new Vector3(-dir, 1, 1);
+        }
     }
 
     void SetSpeed()
     {
-        _speed = GameManager.Instance.AllStats["Player"].speed;
+        if (GameManager.Instance != null && GameManager.Instance.AllStats.ContainsKey("Player"))
+        {
+            _speed = GameManager.Instance.AllStats["Player"].speed;
+        }
     }
 
     bool CanIGo()
     {
         Vector3 playerPos = transform.position;
-        Vector3 dir = new Vector3(moveDirection.x, 0f, moveDirection.x);  
+        Vector3 dir = new Vector3(moveDirection.x, 0f, moveDirection.y);  
         Vector3 nextPos = (playerPos + dir.normalized);
         Vector3Int cellPos = tilemap.WorldToCell(nextPos);
         tile = tilemap.GetTile<CustomTile>(cellPos);

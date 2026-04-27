@@ -1,0 +1,56 @@
+using UnityEngine;
+using System.Collections;
+public class Weapon : MonoBehaviour
+{
+    PrefapInfo weaponInfo;
+    public LayerMask monsterMask;
+    public Collider myCollider;
+    private PlayerAttack playerAttack;
+    public float attackTime;
+    public bool isAttack = false;
+    private PrefapInfo playerInfo;
+    public void Awake()
+    {
+        weaponInfo = GetComponent<PrefapInfo>();
+        playerAttack = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerAttack>();
+        myCollider = GetComponent<BoxCollider>();
+        playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
+    }
+
+    public void Start()
+    {
+        myCollider.enabled = false;
+    }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public void OnEnable()
+    {
+        playerAttack.weapon = this;
+    }
+    public void OnTriggerEnter(Collider other)
+    {
+        MonsterLogic monsterScript = other.GetComponent<MonsterLogic>();
+        
+            if (monsterScript != null)
+            {
+                monsterScript.TakeDamage(weaponInfo._attack * playerInfo._attack / 2);
+            }
+        Debug.Log("Attack");
+    }
+
+    public IEnumerator AttackTimeCount()
+    {
+        if (isAttack)
+            yield break;
+        Debug.Log("isAttack");
+        isAttack = true;
+        myCollider.enabled = true;
+        float t = 0;
+        while (t < attackTime)
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
+        isAttack = false;
+        myCollider.enabled = false;
+    }
+}

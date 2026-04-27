@@ -20,9 +20,9 @@ public class Hatbar : MonoBehaviour
             slotManages.Add(SlotList[i].GetComponent<SlotManage>());
         }
     }
-    public void CheckEmpty(GameObject item)
+    public void CheckEmpty(GameObject targetItem)
     {
-        PrefapInfo targetItemInfo = item.GetComponent<PrefapInfo>();
+        PrefapInfo targetItemInfo = targetItem.GetComponent<PrefapInfo>();
         for (int i = 0; i < SlotList.Count; i++)
         {
             if(slotManages[i].EmptySet(targetItemInfo))
@@ -31,7 +31,7 @@ public class Hatbar : MonoBehaviour
                 for (int j = 0; j < slotManages[i].transform.childCount; j++)
                 {
                     if(slotManages[i].transform.GetChild(j).CompareTag("ItemUi"))
-                    itemManagerPrefab = slotManages[i].transform.GetChild(j);
+                        itemManagerPrefab = slotManages[i].transform.GetChild(j);
                 }
                 itemManager = slotManages[i].transform.GetChild(slotManages[i].SetItemManager()).GetComponent<ItemManager>();
                 if (itemManager.id == targetItemInfo._id)
@@ -45,14 +45,17 @@ public class Hatbar : MonoBehaviour
                 {
                     itemImage = itemManagerPrefab.GetComponent<Image>();
                     drag = itemManagerPrefab.GetComponent<DraggableObject>();
-                    itemImage.sprite = item.GetComponent<SpriteRenderer>().sprite;
+                    itemImage.sprite = targetItem.GetComponent<SpriteRenderer>().sprite;
                     itemImage.enabled = true;
                     Debug.Log(drag);
                     Debug.Log(itemManager);
                     drag.SetMyAmount(itemManager, drag);   
                     itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId);
                     itemManager.amount = 1;
-                    item.transform.localPosition = Vector3.zero;
+                    Item item = targetItem.GetComponent<Item>();
+                    itemManager.item = item.item;
+                    item.ItemInit();
+                    targetItem.transform.localPosition = Vector3.zero;
                     return;
                 }
             }

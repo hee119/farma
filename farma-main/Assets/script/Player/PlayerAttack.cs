@@ -1,20 +1,21 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 public class PlayerAttack : MonoBehaviour
 {
-    public GameObject slash;
+    public Weapon weapon;
     
-    void OnLeftButton(InputValue value)
+    public void OnLeftButton(InputAction.CallbackContext context)
     {
-        if (value.isPressed)
+        if (context.performed && weapon != null)
         {
-            slash.SetActive(true);
+            StartCoroutine(weapon.AttackTimeCount());
         }
     }
 
-    void OnRightButton(InputValue value)
+    public void OnRightButton(InputAction.CallbackContext context)
     {
-        if (value.isPressed)
+        if (context.performed)
         {
             
         }

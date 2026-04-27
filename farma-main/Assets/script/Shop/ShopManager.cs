@@ -33,7 +33,7 @@ public class Shop : MonoBehaviour
 
         StartCoroutine(ObjectPoolingWait());
         shopItemList = Resources.Load<TextAsset>("ShopItemList");
-        _items = shopItemList.text.Split('\n');
+        _items = Array.ConvertAll(shopItemList.text.Split('\n'), item => item.Trim());
     }
 
     private IEnumerator ObjectPoolingWait()
