@@ -43,6 +43,7 @@ public class SellItemManager : MonoBehaviour
     {
         itemList.Clear();
         sellUpDownsItemList.Clear();
+        newMonoBehaviourScript1List.Clear();
         for (int i = 0; i < hatbar.slotManages.Count; i++)
         {
             if (hatbar.slotManages[i].itemManager.type != GameManager.Type.NONE)

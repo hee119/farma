@@ -17,6 +17,8 @@ public class ObjectPooling : MonoBehaviour
 
     public bool prefabIsLoaded = false;
 
+    private GameObject player;
+
     public void Awake()
     {
         if (Instance == null)
@@ -51,6 +53,7 @@ public class ObjectPooling : MonoBehaviour
             SetPool(i);
         }
         prefabIsLoaded = true;
+        player = GameObject.FindGameObjectWithTag("Player");
     }
     
 
@@ -96,8 +99,18 @@ public class ObjectPooling : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            _pools["DefaltStick"].Get();
+            _pools["DefaltHoe"].Get();
+            _pools["DefaltCarrot"].Get();
+            _pools["DefaltCarrotSeed"].Get();
+            _pools["DefaltPotato"].Get();
+            _pools["DefaltPotatoSeed"].Get();
+            _pools["DefaltWatermelon"].Get();
+            _pools["DefaltWatermelonSeed"].Get();
+            _pools["DefaltCabbage"].Get();
             _pools["DefaltCabbageSeed"].Get();
+            _pools["DefaltWheat"].Get();
+            _pools["DefaltWheatSeed"].Get();
+            _pools["DefaltStick"].Get();
         }
     }
 
@@ -128,6 +141,11 @@ public class ObjectPooling : MonoBehaviour
         PooledObject obj =_pools[id].Get();
         return obj.gameObject;
     }
-    
-    
+
+    public GameObject b(string id)
+    {
+        PooledObject obj = _pools[id].Get();
+        obj.transform.position = player.transform.position;
+        return obj.gameObject;
+    }
 }

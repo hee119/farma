@@ -75,13 +75,15 @@ public class SellUpDown : MonoBehaviour
     {
         Gold.Instance.goldAmount += lastSelectedAvailableStockAmount * GameManager.Instance.AllStats[itemManager.id].price;
         lastSelectedAvailableStockAmount = 0;
-        bb.gameObject.SetActive(false);
+        if(bb != null)
+            bb.gameObject.SetActive(false);
     }
 
     public void UndoSell()
     {
         availableStockAmount += lastSelectedAvailableStockAmount;
         lastSelectedAvailableStockAmount = 0;
-        bb.gameObject.SetActive(false);
+        if (bb != null)
+            bb.gameObject.SetActive(false);
     }
 }

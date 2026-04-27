@@ -129,6 +129,7 @@ GameObject:
   - component: {fileID: 3978433190130579975}
   - component: {fileID: 8165894444669193205}
   - component: {fileID: -7002891200974384714}
+  - component: {fileID: 9205808338667931306}
   m_Layer: 5
   m_Name: Cabbage
   m_TagString: ItemUi
@@ -335,3 +336,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AvailableStock
   randomAmount: 0
+--- !u!65 &9205808338667931306
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067974118656298545}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1.0000002, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}

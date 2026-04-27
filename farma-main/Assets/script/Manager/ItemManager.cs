@@ -66,7 +66,9 @@ public class ItemManager : MonoBehaviour
             item = null;
             return;
         }
-        draggableObject.myAmount.text = ReturnAmount().ToString();
-
+        if (amount > 1)
+            draggableObject.myAmount.text = ReturnAmount().ToString();
+        else
+            draggableObject.myAmount.text = "";
     }
 }

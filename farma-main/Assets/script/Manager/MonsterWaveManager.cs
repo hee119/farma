@@ -7,7 +7,7 @@ public class MonsterWaveManager : MonoBehaviour
     public static MonsterWaveManager Instance { get; private set; }
 
     public int maxMonsters;
-    private int monsterCount;
+    public int monsterCount;
 
     [Header("Day / Night")]
     public bool isNight = false;

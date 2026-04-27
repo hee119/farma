@@ -87,7 +87,7 @@ public class ItemClickManager : MonoBehaviour
         
         for (int i = 0; i < _selectedObjectAmount; i++)
         {
-            hatbar.CheckEmpty(ObjectPooling.Instance.a(_lastSelectedItemClick.prefapInfo._id));
+            hatbar.CheckEmpty(ObjectPooling.Instance.b(_lastSelectedItemClick.prefapInfo._id));
         }
         _selectedObjectAmount = 0;
         buyUpDown.purchaseQuantity = _selectedObjectAmount;
