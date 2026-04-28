@@ -10,6 +10,7 @@ public class Buy : MonoBehaviour
         {
             item.ItemRotation(true);
         }
+        Time.timeScale = 0;
     }
     
     private void OnDisable()
@@ -18,5 +19,6 @@ public class Buy : MonoBehaviour
         {
             item.ItemRotation(false);
         }
+        Time.timeScale = 1;
     }
 }
