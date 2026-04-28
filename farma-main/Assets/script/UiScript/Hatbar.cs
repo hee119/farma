@@ -13,12 +13,15 @@ public class Hatbar : MonoBehaviour
     private ItemManager itemManager;
     private Image itemImage;
     private DraggableObject drag;
+    private bool first = false;
+    PlayerHatbar playerHatbar;
     public void Awake()
     {
         for (int i = 0; i < SlotList.Count; i++)
         {
             slotManages.Add(SlotList[i].GetComponent<SlotManage>());
         }
+        playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
     }
     public void CheckEmpty(GameObject targetItem)
     {
@@ -56,9 +59,14 @@ public class Hatbar : MonoBehaviour
                     itemManager.item = item.item;
                     item.ItemInit();
                     targetItem.transform.localPosition = Vector3.zero;
+                    if (!first)
+                    {
+                        playerHatbar.CurrentItemFind(playerHatbar.hatValue);
+                    }
                     return;
                 }
             }
         }
+        
     }
 }

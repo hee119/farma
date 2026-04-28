@@ -13,6 +13,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     private ItemManager _targetItemManager = null;
     public TextMeshProUGUI myAmount;
     private DraggableObject targetDraggableObject;
+    private PlayerHatbar playerHatbar;
     private void Awake()
     {
         canvas = GameObject.FindGameObjectWithTag("Inventory").transform;
@@ -20,6 +21,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         canvasGroup = GetComponent<CanvasGroup>();
         _itemManager = GetComponent<ItemManager>();
         myAmount = GetComponentInChildren<TextMeshProUGUI>();
+        playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
         previousParent = transform.parent;
         if(myAmount == null)
         {
@@ -107,7 +109,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         SetMyAmount(_targetItemManager ,targetDraggableObject);
         canvasGroup.alpha = 1.0f;
         canvasGroup.blocksRaycasts = true;
-        
+        playerHatbar.CurrentItemFind(playerHatbar.hatValue);
     }
 
     public void SetMyAmount(ItemManager itemManager, DraggableObject draggableObject)
