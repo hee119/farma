@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6763794739005708005}
-  - component: {fileID: -1856147878241839188}
   - component: {fileID: 3467065617957455228}
   - component: {fileID: 7985416905229746964}
   - component: {fileID: -8552031408889934937}
@@ -39,18 +38,6 @@ Transform:
   - {fileID: 8048538032790587828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &-1856147878241839188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 950520194636526990}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a99947ad279bc4dbd5272da88f26bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MonsterRogic
 --- !u!114 &3467065617957455228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,7 +158,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 569111589
-  m_SortingLayer: 8
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ea5c4fc418c71491eb063b759868a2a1, type: 3}
@@ -196,6 +183,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56a99947ad279bc4dbd5272da88f26bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterRogic
+  attackTime: 0.6
+  canAttack: 0
 --- !u!1 &5532618163814473279
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,15 +10,17 @@ public class SellUpDown : MonoBehaviour
     public LocalizedText availableStockLocalizedText;
     public NewMonoBehaviourScript1 a;
     public ItemManager itemManager;
+    public TextMeshProUGUI priceText;
     private bb bb;
     public int purchaseQuantity;
     public int availableStockAmount;
     public int lastSelectedAvailableStockAmount;
+    
     public IEnumerator AmountSetting()
     {
         availableStockAmount = a.재고;
-        itemManager = a.itemManager;
         yield return purchaseQuantityTextlocalizedText.text != null && availableStockLocalizedText.text != null;
+        priceText.text = "개당 : " + GameManager.Instance.AllStats[itemManager.id].price;
         AvailableStockTextUpdate();
         PurchaseQuantityTextUpdate();
     }
@@ -77,6 +79,11 @@ public class SellUpDown : MonoBehaviour
         lastSelectedAvailableStockAmount = 0;
         if(bb != null)
             bb.gameObject.SetActive(false);
+        
+        if (availableStockAmount <= 0)
+        {
+           a.gameObject.SetActive(false);
+        }
     }
 
     public void UndoSell()

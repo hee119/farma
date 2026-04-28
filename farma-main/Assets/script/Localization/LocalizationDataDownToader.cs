@@ -1,63 +1,66 @@
 using UnityEngine;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using System.IO;
 using System.Net.Http;
 
 [CreateAssetMenu(fileName = "LocalizationDownloader", menuName = "Class/Localization Downloader")]
 public class LocalizationDataDownToader : ScriptableObject
 {
-    [Header("±¸±Û ½ÃÆ® CSV °Ô½Ã URL")]
+    [Header("êµ¬ê¸€ ì‹œíŠ¸ CSV ê³µìœ  URL")]
     [TextArea(3, 5)]
     public string sheetURL;
 
-    [Header("ÀúÀåÇÒ ÆÄÀÏ ÀÌ¸§ (¿¹: Localization_item.csv")]
+    [Header("ì €ì¥ë  íŒŒì¼ ì´ë¦„ (ì˜ˆ: Localization.csv)")]
     public string outputFileName = "Localization.csv";
 
     [ContextMenu("Download Localization Data")]
-
     public async void DownloadData()
     {
         if (string.IsNullOrEmpty(sheetURL))
         {
-            Debug.LogError("±¸±Û ½ÃÆ® URLÀÌ ºñ¾îÀÖ½À´Ï´Ù.");
+            Debug.LogError("êµ¬ê¸€ ì‹œíŠ¸ URLì´ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.");
             return;
         }
 
-        Debug.Log("±¸±Û ½ÃÆ® µ¥ÀÌÅÍ ´Ù¿î·Îµå ½ÃÀÛ...");
+        Debug.Log("ë¡œì»¬ë¼ì´ì§• ë°ì´í„° ë‹¤ìš´ë¡œë“œ ì‹œì‘...");
 
         try
         {
-            // 1. HttpClient·Î CSV µ¥ÀÌÅÍ ´Ù¿î·Îµå
+            // 1. HttpClientë¡œ CSV ë°ì´í„° ë‹¤ìš´ë¡œë“œ
             using (HttpClient client = new HttpClient())
             {
                 string csvData = await client.GetStringAsync(sheetURL);
 
                 if (string.IsNullOrEmpty(csvData))
                 {
-                    Debug.LogError("µ¥ÀÌÅÍ¸¦ ´Ù¿î·ÎµåÇÏÁö ¸øÇß°Å³ª ½ÃÆ®°¡ ºñ¾îÀÖ½À´Ï´Ù.");
+                    Debug.LogError("ë°ì´í„°ë¥¼ ë‹¤ìš´ë¡œë“œí•˜ì§€ ëª»í–ˆê±°ë‚˜ ë‚´ìš©ì´ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.");
                     return;
                 }
 
-                // 2. Resources Æú´õ °æ·Î È®ÀÎ
+                // 2. Resources í´ë” ê²½ë¡œ í™•ì¸
                 string resourcesPath = Path.Combine(Application.dataPath, "Resources");
                 if (!Directory.Exists(resourcesPath))
                 {
                     Directory.CreateDirectory(resourcesPath);
                 }
 
-                // 3. ´Ù¿î·ÎµåÇÑ µ¥ÀÌÅÍ¸¦ "Localization.csv" ÆÄÀÏ·Î ÀúÀå
+                // 3. ë‹¤ìš´ë¡œë“œí•œ ë°ì´í„°ë¥¼ íŒŒì¼ë¡œ ì €ì¥
                 string filePath = Path.Combine(resourcesPath, outputFileName);
                 File.WriteAllText(filePath, csvData);
 
-                // 4. Unity ¿¡µğÅÍ°¡ ÆÄÀÏÀ» ÀÎ½ÄÇÏµµ·Ï »õ·Î°íÄ§
+                // 4. ì—ë””í„°ì—ì„œë§Œ AssetDatabase ìƒˆë¡œê³ ì¹¨
+#if UNITY_EDITOR
                 AssetDatabase.Refresh();
+#endif
 
-                Debug.Log($"<color=green>´Ù¿î·Îµå ¿Ï·á! 'Assets/Resources/Localization.csv' ¿¡ ÀúÀåµÇ¾ú½À´Ï´Ù.</color>");
+                Debug.Log($"<color=green>ë‹¤ìš´ë¡œë“œ ì™„ë£Œ! 'Assets/Resources/{outputFileName}' ì— ì €ì¥ë˜ì—ˆìŠµë‹ˆë‹¤.</color>");
             }
         }
         catch (System.Exception e)
         {
-            Debug.LogError($"µ¥ÀÌÅÍ ´Ù¿î·Îµå ½ÇÆĞ: {e.Message}");
+            Debug.LogError($"ë¡œì»¬ë¼ì´ì§• ë°ì´í„° ë‹¤ìš´ë¡œë“œ ì‹¤íŒ¨: {e.Message}");
         }
     }
 }

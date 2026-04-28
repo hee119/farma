@@ -1,5 +1,5 @@
 ID,NAME,ATTACK,SPEED,HP,TYPE,PRICE,TILEID
-Player,Farmer,20,5,10,,,
+Player,Farmer,20,5,300,,,
 Monster1,EYE,10,5,50,Melee,,
 DefaltHoe,Hoe,1,10,0,TOOL,100,
 DefaltCarrot,Carrot,,,,CROPS,10,

@@ -19,14 +19,16 @@ public class MonsterWaveManager : MonoBehaviour
     public float nightTime = 30f;
     public float dayTime = 10f;
     public float currentTime;
-
+    
+    [Header("monsterSpawnPoint")]
+    public GameObject monsterSpawnPoint;
     private void Awake()
     {
-        // ½Ì±ÛÅæ Áßº¹ ¹æÁö
+        // ï¿½Ì±ï¿½ï¿½ï¿½ ï¿½ßºï¿½ ï¿½ï¿½ï¿½ï¿½
         if (Instance == null)
         {
             Instance = this;
-            // ¾À ³Ñ¾î°¡µµ À¯ÁöÇÏ·Á¸é »ç¿ë
+            // ï¿½ï¿½ ï¿½Ñ¾î°¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
             // DontDestroyOnLoad(gameObject);
         }
         else
@@ -45,14 +47,14 @@ public class MonsterWaveManager : MonoBehaviour
     {
         while (isNight)
         {
-            // ÃÖ´ë ¼ö µµ´Þ ½Ã ¹ã µ¿¾È ´ë±â
+            // ï¿½Ö´ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
             if (monsterCount >= maxMonsters)
             {
                 yield return null;
                 continue;
             }
 
-            ObjectPooling.Instance.a("Monster1");
+            ObjectPooling.Instance.a("Monster1", monsterSpawnPoint.transform);
             monsterCount++;
 
             yield return new WaitForSeconds(spawnDelay);
@@ -63,7 +65,7 @@ public class MonsterWaveManager : MonoBehaviour
     {
         while (true)
         {
-            // ³·
+            // ï¿½ï¿½
             while (true)
             {
                 currentTime += Time.deltaTime;
@@ -73,7 +75,7 @@ public class MonsterWaveManager : MonoBehaviour
                     isNight = true;
                     currentTime = 0;
 
-                    // ¹ã ½ÃÀÛ ¡æ ¸ó½ºÅÍ ¿þÀÌºê ½ÃÀÛ
+                    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ìºï¿½ ï¿½ï¿½ï¿½ï¿½
                     StartCoroutine(MonsterWave());
 
                     break;
@@ -82,7 +84,7 @@ public class MonsterWaveManager : MonoBehaviour
                 yield return null;
             }
 
-            // ¹ã
+            // ï¿½ï¿½
             while (true)
             {
                 currentTime += Time.deltaTime;
@@ -100,7 +102,7 @@ public class MonsterWaveManager : MonoBehaviour
         }
     }
 
-    // ¸ó½ºÅÍ Á×À» ¶§ È£Ãâ
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È£ï¿½ï¿½
     public void MonsterCountUpdate()
     {
         monsterCount--;
@@ -109,7 +111,7 @@ public class MonsterWaveManager : MonoBehaviour
             monsterCount = 0;
     }
 
-    // ÇÊ¿ä ½Ã ¿ÜºÎ Á¢±Ù¿ë
+    // ï¿½Ê¿ï¿½ ï¿½ï¿½ ï¿½Üºï¿½ ï¿½ï¿½ï¿½Ù¿ï¿½
     public int GetMonsterCount()
     {
         return monsterCount;

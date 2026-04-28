@@ -10,4 +10,10 @@ public class ScenLoader : MonoBehaviour
     {
         SceneManager.LoadScene(nextSceneIndex);
     }
+
+    
+        public void QuitGame()
+        {
+            Application.Quit();
+        }
 }

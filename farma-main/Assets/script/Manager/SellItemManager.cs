@@ -49,13 +49,19 @@ public class SellItemManager : MonoBehaviour
             if (hatbar.slotManages[i].itemManager.type != GameManager.Type.NONE)
             {
                 itemList.Add(ObjectPooling.Instance.SetItemDetailPos("ItemDetail", itemDetailMom));
-                NewMonoBehaviourScript1 a = itemList[i].gameObject.GetComponent<NewMonoBehaviourScript1>();
-                SellUpDown b = itemList[i].gameObject.GetComponentInChildren<SellUpDown>();
-                sellUpDownsItemList.Add(b);
-                a.itemManager = hatbar.slotManages[i].itemManager;
-                newMonoBehaviourScript1List.Add(a);
-                a.Set();
             }
+        }
+
+        for (int i = 0; i < itemList.Count; i++)
+        {
+            NewMonoBehaviourScript1 a = itemList[i].gameObject.GetComponent<NewMonoBehaviourScript1>();
+            a.itemManager = hatbar.slotManages[i].itemManager;
+            newMonoBehaviourScript1List.Add(a);
+            a.Set();
+            SellUpDown b = itemList[i].gameObject.GetComponentInChildren<SellUpDown>();
+            b.itemManager = a.itemManager;
+            sellUpDownsItemList.Add(b);
+            Debug.Log(sellUpDownsItemList[i].itemManager.id);
         }
     }
 
@@ -74,6 +80,12 @@ public class SellItemManager : MonoBehaviour
             sellUpDownsItemList[i].Sell();
             sellUpDownsItemList[i].itemManager.amount = sellUpDownsItemList[i].availableStockAmount;
             sellUpDownsItemList[i].itemManager.UpdateAmount();
+            if (sellUpDownsItemList[i].availableStockAmount <= 0)
+            {
+                itemList.RemoveAt(i);
+                sellUpDownsItemList.RemoveAt(i);
+                newMonoBehaviourScript1List.RemoveAt(i);
+            }
         }
         Gold.Instance.UpdateGold();
     }

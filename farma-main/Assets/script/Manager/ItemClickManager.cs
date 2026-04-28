@@ -17,7 +17,9 @@ public class ItemClickManager : MonoBehaviour
     private LocalizedText localizedText;
    [SerializeField]
     private Image selectedItemImage;
-
+    [SerializeField]
+    private TextMeshProUGUI selectedItemPriceText;
+    
     private int selectedItemPrice;
 
     public int availableStockAmount { get; private set; }
@@ -73,6 +75,10 @@ public class ItemClickManager : MonoBehaviour
         selectedItemImage.sprite = image.sprite;
     }
 
+    public void SelectedObjectPrice(int price)
+    {
+        selectedItemPriceText.text = "개당 : " + price;
+    }
     public void BuyButtonClicked()
     {
         _selectedObjectAmount = buyUpDown.purchaseQuantity;

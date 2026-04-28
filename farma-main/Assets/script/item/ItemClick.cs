@@ -27,6 +27,7 @@ public class ItemClick : MonoBehaviour, IPointerClickHandler
         ItemClickManager.Instance.LastSelectedObjectUpdate(materialInstancer, this);
         ItemClickManager.Instance.AvailableStockTextUpdate(availableStockAmount);
         ItemClickManager.Instance.SelectedObjectImageUpdate(image);
+        ItemClickManager.Instance.SelectedObjectPrice(prefapInfo._price);
     }
 
     public void AvailableStockAmountUpdate(int amount)
