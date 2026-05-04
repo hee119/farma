@@ -66,7 +66,6 @@
                     curentItme = slotManages[hatValue].transform.GetChild(i).gameObject;
                     curentItmeManager = curentItme.GetComponent<ItemManager>();
                     lastItemManager = curentItmeManager;
-                    Debug.Log("¿€µø¡ﬂ");
                 }
             }
 

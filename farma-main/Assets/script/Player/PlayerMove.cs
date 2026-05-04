@@ -13,8 +13,10 @@ public class PlayerMove : MonoBehaviour
     Rigidbody playerRb;
     public Tilemap tilemap;
     private CustomTile tile;
+    private PrefapInfo playerInfo;
     void Awake()
     {
+        playerInfo = GetComponent<PrefapInfo>();
         playerRb = GetComponent<Rigidbody>();
         if (GameManager.Instance != null)
         {
@@ -46,12 +48,9 @@ public class PlayerMove : MonoBehaviour
         }
     }
 
-    void SetSpeed()
+    public void SetSpeed()
     {
-        if (GameManager.Instance != null && GameManager.Instance.AllStats.ContainsKey("Player"))
-        {
-            _speed = GameManager.Instance.AllStats["Player"].speed;
-        }
+            _speed = playerInfo._speed;
     }
 
     bool CanIGo()

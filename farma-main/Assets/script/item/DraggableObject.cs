@@ -1,4 +1,5 @@
 
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,6 +15,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public TextMeshProUGUI myAmount;
     private DraggableObject targetDraggableObject;
     private PlayerHatbar playerHatbar;
+    public GearSlot gearSlot;
     private void Awake()
     {
         canvas = GameObject.FindGameObjectWithTag("Inventory").transform;
@@ -54,62 +56,111 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             transform.SetParent(previousParent);
             rect.position = previousParent.GetComponent<RectTransform>().position;
         }
-
-        foreach (Transform sibling in transform.parent)
+        
+        foreach (Transform child in transform.parent)
         {
-            if (sibling == transform) continue; // 자기 자신 제외
-            if (sibling.name == transform.name) // 이름이 같은 형제
+            ItemManager im = child.GetComponent<ItemManager>();
+
+            if (im != null && im != _itemManager)
             {
-                _targetItemManager = sibling.GetComponent<ItemManager>();
+                _targetItemManager = im;
                 break;
             }
         }
-
         
-
-       if (_targetItemManager != null && (_targetItemManager.IsMaxAmount(_itemManager) || _targetItemManager.type == GameManager.Type.NONE))
+        gearSlot = transform.parent.GetComponent<GearSlot>();    
+        
+        if (gearSlot != null && _targetItemManager != null)
         {
-            (_targetItemManager.myMom, _itemManager.myMom) = (_itemManager.myMom, _targetItemManager.myMom);
-            targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
-            transform.SetParent(_itemManager.myMom);
-            _targetItemManager.transform.SetParent(_targetItemManager.myMom);
-            (rect.anchoredPosition, targetDraggableObject.rect.anchoredPosition) = (Vector3.zero, Vector3.zero);
-            _itemManager.myMom.GetComponent<SlotManage>().SetItemManager();
-            _targetItemManager.myMom.GetComponent<SlotManage>().SetItemManager();
-            Debug.Log("slot is change");
+            gearSlot.draggable = this;
+            targetDraggableObject = _targetItemManager?.GetComponent<DraggableObject>();
+            gearSlot.IsGear(_itemManager, _targetItemManager);
         }
-
-        else if (_targetItemManager != null && (!_targetItemManager.IsMaxAmount(_itemManager)))
+        else
         {
-            targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
-
-            int canReceive = GameManager.Instance.itemMaxAmout[_targetItemManager.type] - _targetItemManager.amount;
-            int moveAmount = Mathf.Min(_itemManager.amount, canReceive);
-
-            _targetItemManager.amount += moveAmount;
-            _itemManager.amount -= moveAmount;
-            _itemManager.UpdateAmount();
-            
-            // 드롭당한 슬롯이 부모를 강제로 자기자신으로 바꾸므로 대비해줘야함
-            _itemManager.transform.SetParent(previousParent);
-            rect.anchoredPosition = Vector3.zero;
-            Debug.Log("slot is Added");
-        }
-
-        else if (_targetItemManager != null && _targetItemManager.IsMaxAmount(_itemManager))
-        {
-            targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
-            
-            _itemManager.transform.SetParent(_itemManager.myMom);
-            rect.anchoredPosition = Vector3.zero;
-            Debug.Log("slot is max");
-        }
+            HandleSlotInteraction();
+        }    
         
         SetMyAmount(_itemManager, this);
         SetMyAmount(_targetItemManager ,targetDraggableObject);
         canvasGroup.alpha = 1.0f;
         canvasGroup.blocksRaycasts = true;
         playerHatbar.CurrentItemFind(playerHatbar.hatValue);
+    }
+    
+    private void HandleSlotInteraction()
+    {
+        if (_targetItemManager == null)
+            return;
+
+        targetDraggableObject = _targetItemManager.GetComponent<DraggableObject>();
+
+        // 슬롯 위치 교체
+        if (_targetItemManager.IsMaxAmount(_itemManager) || _targetItemManager.type == GameManager.Type.NONE)
+        {
+            SwapSlot();
+        }
+
+        // 아이템 수량 합치기
+        else if (!_targetItemManager.IsMaxAmount(_itemManager))
+        {
+            AddSlot();
+        }
+
+        // 최대치라 원래 자리로 복귀
+        else if( _targetItemManager.IsMaxAmount(_itemManager))
+        {
+            ReturnSlot();
+        }
+    }
+
+    public void SwapSlot()
+    {
+        (_targetItemManager.myMom, _itemManager.myMom) =
+            (_itemManager.myMom, _targetItemManager.myMom);
+
+        transform.SetParent(_itemManager.myMom);
+        _targetItemManager.transform.SetParent(_targetItemManager.myMom);
+
+        rect.anchoredPosition = Vector3.zero;
+        targetDraggableObject.rect.anchoredPosition = Vector3.zero;
+
+        _itemManager.myMom.GetComponent<SlotManage>().SetItemManager();
+        _targetItemManager.myMom.GetComponent<SlotManage>().SetItemManager();
+
+        if (gearSlot != null)
+        {
+            gearSlot.GearSet(_itemManager);
+        }
+        Debug.Log("slot is change");
+    }
+
+    public void AddSlot()
+    {
+        int canReceive =
+            GameManager.Instance.itemMaxAmout[_targetItemManager.type]
+            - _targetItemManager.amount;
+
+        int moveAmount = Mathf.Min(_itemManager.amount, canReceive);
+
+        _targetItemManager.amount += moveAmount;
+        _itemManager.amount -= moveAmount;
+
+        _itemManager.UpdateAmount();
+
+        // 드롭당한 슬롯이 부모를 강제로 자기 자신으로 바꾸는 경우 대비
+        _itemManager.transform.SetParent(previousParent);
+        rect.anchoredPosition = Vector3.zero;
+
+        Debug.Log("slot is Added");
+    }
+
+    public void ReturnSlot()
+    {
+        _itemManager.transform.SetParent(_itemManager.myMom);
+        rect.anchoredPosition = Vector3.zero;
+
+        Debug.Log("slot is max");
     }
 
     public void SetMyAmount(ItemManager itemManager, DraggableObject draggableObject)
@@ -122,10 +173,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         {
             draggableObject.myAmount.text = "";
         }
-
-        if (itemManager == null || draggableObject == null)
-        {
-            return;
-        }
     }
+    
+    
 }

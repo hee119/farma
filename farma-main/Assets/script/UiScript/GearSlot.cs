@@ -1,0 +1,36 @@
+using UnityEngine;
+
+public class GearSlot : MonoBehaviour
+{
+   private PrefapInfo playerInfo;
+   private PlayerMove playerMove;
+   public DraggableObject draggable;
+   [SerializeField]
+   private GameManager.Type GearType;
+   
+   public void Awake()
+   {
+      playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
+      playerMove = playerInfo.GetComponent<PlayerMove>();
+   }
+
+   public void IsGear(ItemManager item, ItemManager target)
+   {
+      bool canEquip = item != null && item.type == GearType && (target.type == GearType || target.type == GameManager.Type.NONE);
+
+      if (canEquip)
+      {
+         draggable.SwapSlot();
+      }
+      else
+         draggable.ReturnSlot();
+   }
+
+   public void GearSet(ItemManager item)
+   {
+      playerInfo._hp += GameManager.Instance.AllStats[item.id].hp;
+      playerInfo._attack += GameManager.Instance.AllStats[item.id].attack;
+      playerInfo._speed += GameManager.Instance.AllStats[item.id].speed;
+      playerMove.SetSpeed();
+   }
+}
