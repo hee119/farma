@@ -128,9 +128,17 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         _itemManager.myMom.GetComponent<SlotManage>().SetItemManager();
         _targetItemManager.myMom.GetComponent<SlotManage>().SetItemManager();
 
-        if (gearSlot != null)
+        
+        GearSlot oldGearSlot = previousParent.GetComponent<GearSlot>();
+        GearSlot newGearSlot = _itemManager.myMom.GetComponent<GearSlot>();
+
+        if (newGearSlot != null)
         {
             gearSlot.GearSet(_itemManager);
+        }
+        else
+        {
+            oldGearSlot.UnGear();
         }
         Debug.Log("slot is change");
     }

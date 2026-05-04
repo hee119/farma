@@ -7,7 +7,8 @@ public class GearSlot : MonoBehaviour
    public DraggableObject draggable;
    [SerializeField]
    private GameManager.Type GearType;
-   
+
+   private ItemManager lastGear;
    public void Awake()
    {
       playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
@@ -28,9 +29,27 @@ public class GearSlot : MonoBehaviour
 
    public void GearSet(ItemManager item)
    {
-      playerInfo._hp += GameManager.Instance.AllStats[item.id].hp;
-      playerInfo._attack += GameManager.Instance.AllStats[item.id].attack;
-      playerInfo._speed += GameManager.Instance.AllStats[item.id].speed;
+      UnGear();
+
+      if (item.type == GearType)
+      {
+         playerInfo._hp += GameManager.Instance.AllStats[item.id].hp;
+         playerInfo._attack += GameManager.Instance.AllStats[item.id].attack;
+         playerInfo._speed += GameManager.Instance.AllStats[item.id].speed;
+         playerMove.SetSpeed();
+         lastGear = item;
+      }
+   }
+   
+   public void UnGear()
+   {
+      if (lastGear == null) return;
+
+      playerInfo._hp -= GameManager.Instance.AllStats[lastGear.id].hp;
+      playerInfo._attack -= GameManager.Instance.AllStats[lastGear.id].attack;
+      playerInfo._speed -= GameManager.Instance.AllStats[lastGear.id].speed;
+
       playerMove.SetSpeed();
+      lastGear = null;
    }
 }
