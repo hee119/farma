@@ -16,8 +16,12 @@ public class GameManager : MonoBehaviour
         NONE = 1000,
         TOOL = 1,
         WEAPON = 2,
-        CROPS = 3,
-        SEED = 4
+        CROP = 3,
+        SEED = 4,
+        HELMET = 5,
+        ARMOR = 6,
+        PANTS = 7,
+        BOOTS = 8
     }
     public struct Stat
     {
@@ -74,7 +78,7 @@ public class GameManager : MonoBehaviour
         itemMaxAmout[Type.NONE] = 1000;
         itemMaxAmout[Type.TOOL] = 1;
         itemMaxAmout[Type.WEAPON] = 1;
-        itemMaxAmout[Type.CROPS] = 64;
+        itemMaxAmout[Type.CROP] = 64;
         itemMaxAmout[Type.SEED] = 64;
 
         LoadLocalCSV();

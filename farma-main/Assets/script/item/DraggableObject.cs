@@ -136,7 +136,7 @@ public class DraggableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         {
             gearSlot.GearSet(_itemManager);
         }
-        else
+        else if (oldGearSlot != null)
         {
             oldGearSlot.UnGear();
         }

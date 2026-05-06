@@ -17,7 +17,11 @@ public class PlayerAttack : MonoBehaviour
     {
         if (context.performed)
         {
-            
+            if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.CROP)
+            {
+                CropManager.Instance.EatCrop();
+                Debug.Log("OnRightButton");
+            }
         }
     }
 }

@@ -16,7 +16,6 @@ public class TileManager : MonoBehaviour
     private Vector3Int cellPos;
     private CustomRuleTile ruleTile;
     public GameObject outLintGameObject;
-    private PlayerHatbar playerHatbar;
     private Camera camera;
     public List<GameObject> farmTileList = new();
     public Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
@@ -51,7 +50,6 @@ public class TileManager : MonoBehaviour
             Destroy(gameObject);
         }
         
-        playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
         camera = Camera.main;
         
         outLintGameObject.SetActive(false);
@@ -78,10 +76,10 @@ public class TileManager : MonoBehaviour
     {
         ruleTile = tilemap.GetTile<CustomRuleTile>(cellPos);
         
-        if(!outLintGameObject.activeSelf && playerHatbar.curentItmeManager != null && playerHatbar.curentItmeManager.type != GameManager.Type.WEAPON && playerHatbar.curentItmeManager.type != GameManager.Type.NONE)
+        if(!outLintGameObject.activeSelf && PlayerHatbar.Instance.curentItmeManager != null && PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.WEAPON && PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.NONE)
             outLintGameObject.SetActive(true);
 
-        else if (playerHatbar.curentItmeManager != null && (playerHatbar.curentItmeManager.type == GameManager.Type.WEAPON || playerHatbar.curentItmeManager.type == GameManager.Type.NONE) && outLintGameObject.activeSelf)
+        else if (PlayerHatbar.Instance.curentItmeManager != null && (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.WEAPON || PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.NONE) && outLintGameObject.activeSelf)
             outLintGameObject.SetActive(false);
         outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, -0.31f, cellPos.y - 0.5f);
     }
@@ -91,7 +89,7 @@ public class TileManager : MonoBehaviour
         Ray ray = camera.ScreenPointToRay(Input.mousePosition);
         RaycastHit hit;
     
-        if (ruleTile == null || playerHatbar.curentItmeManager == null) return;
+        if (ruleTile == null || PlayerHatbar.Instance.curentItmeManager == null) return;
 
         int GrassLayer = 1 << LayerMask.NameToLayer("Grass");
         int FarmTileLayer = 1 << LayerMask.NameToLayer("FarmTile");
@@ -101,14 +99,14 @@ public class TileManager : MonoBehaviour
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
         {
             // 이미 농지를 맞췄으므로 작물을 심는다
-            if (playerHatbar.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
+            if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
             {
                 PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
                 targetObj.DestroyObj();
-                ObjectPooling.Instance.SetTilePos(farmTiles[playerHatbar.curentItmeManager.tileId].farmTileCropState._id, cellPos);
+                ObjectPooling.Instance.SetTilePos(farmTiles[PlayerHatbar.Instance.curentItmeManager.tileId].farmTileCropState._id, cellPos);
                 lastCellPos = cellPos;
-                playerHatbar.curentItmeManager.amount -= 1;
-                playerHatbar.curentItmeManager.UpdateAmount();
+                PlayerHatbar.Instance.curentItmeManager.amount -= 1;
+                PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
             }
             Debug.Log(hit.collider.gameObject.name);
             return; 
@@ -140,12 +138,12 @@ public class TileManager : MonoBehaviour
         // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, GrassLayer))
         {
-            if (ruleTile.isGrass && playerHatbar.curentItmeManager.type == GameManager.Type.TOOL  && lastCellPos != cellPos)
+            if (ruleTile.isGrass && PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.TOOL  && lastCellPos != cellPos)
             {
                 ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
                 lastCellPos = cellPos;
-                playerHatbar.curentItmeManager.amount -= 1;
-                playerHatbar.curentItmeManager.UpdateAmount();
+                PlayerHatbar.Instance.curentItmeManager.amount -= 1;
+                PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
             }
             Debug.Log(hit.collider.gameObject.name);
         }

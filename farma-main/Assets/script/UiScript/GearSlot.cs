@@ -1,3 +1,4 @@
+using UnityEngine.UI;
 using UnityEngine;
 
 public class GearSlot : MonoBehaviour
@@ -7,8 +8,8 @@ public class GearSlot : MonoBehaviour
    public DraggableObject draggable;
    [SerializeField]
    private GameManager.Type GearType;
-
    private ItemManager lastGear;
+   public SpriteRenderer gearSprite;
    public void Awake()
    {
       playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
@@ -37,6 +38,7 @@ public class GearSlot : MonoBehaviour
          playerInfo._attack += GameManager.Instance.AllStats[item.id].attack;
          playerInfo._speed += GameManager.Instance.AllStats[item.id].speed;
          playerMove.SetSpeed();
+         gearSprite.sprite = item.GetComponent<Image>().sprite;
          lastGear = item;
       }
    }
@@ -48,7 +50,7 @@ public class GearSlot : MonoBehaviour
       playerInfo._hp -= GameManager.Instance.AllStats[lastGear.id].hp;
       playerInfo._attack -= GameManager.Instance.AllStats[lastGear.id].attack;
       playerInfo._speed -= GameManager.Instance.AllStats[lastGear.id].speed;
-
+      gearSprite.sprite = null;
       playerMove.SetSpeed();
       lastGear = null;
    }
