@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class ItemClickManager : MonoBehaviour
 {
     MaterialInstancer _lastSelectedMaterialInstancer = null;
-    ItemClick _lastSelectedItemClick = null;
+    public ItemClick _lastSelectedItemClick = null;
     public static ItemClickManager Instance = null;
     [SerializeField]
     private TextMeshProUGUI availableStockText;
@@ -47,17 +47,18 @@ public class ItemClickManager : MonoBehaviour
     public void LastSelectedObjectUpdate(MaterialInstancer newSelectedObject, ItemClick lastSelectedItemClick)
     {
         _lastSelectedItemClick = lastSelectedItemClick;
-        if (_lastSelectedMaterialInstancer != null || _lastSelectedMaterialInstancer == newSelectedObject)
+
+        if (_lastSelectedMaterialInstancer != null)
         {
-            BuyUpDown.Instance.purchaseQuantity = 0;
-            BuyUpDown.Instance.PurchaseQuantityTextUpdate();
             _lastSelectedMaterialInstancer.ItemUnClicked();
         }
-        else
-        {
-            _lastSelectedMaterialInstancer = newSelectedObject;
-            _lastSelectedMaterialInstancer.ItemClicked();
-        }
+
+        _lastSelectedMaterialInstancer = newSelectedObject;
+
+        BuyUpDown.Instance.purchaseQuantity = 0;
+        BuyUpDown.Instance.PurchaseQuantityTextUpdate();
+
+        _lastSelectedMaterialInstancer.ItemClicked();
     }
 
     public void AvailableStockTextUpdate(int _availableStockAmount)
@@ -81,6 +82,8 @@ public class ItemClickManager : MonoBehaviour
     }
     public void BuyButtonClicked()
     {
+        if(_lastSelectedItemClick == null)
+            return;
         _selectedObjectAmount = buyUpDown.purchaseQuantity;
         availableStockAmount -= _selectedObjectAmount;
         selectedItemPrice = _lastSelectedItemClick.prefapInfo._price * _selectedObjectAmount;
