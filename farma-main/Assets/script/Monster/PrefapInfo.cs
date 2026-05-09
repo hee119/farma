@@ -7,7 +7,7 @@ public class PrefapInfo : MonoBehaviour
 {
     public string _id;
     private string _name;
-    public int _attack;
+    [FormerlySerializedAs("_damage")] public int _attack;
     public float _hp;
     public float _speed;
     public string _type;

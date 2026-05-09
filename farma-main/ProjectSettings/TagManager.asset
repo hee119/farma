@@ -15,6 +15,7 @@ TagManager:
   - Inventory
   - Available Stock Text
   - Weapon
+  - Home
   layers:
   - Default
   - TransparentFX

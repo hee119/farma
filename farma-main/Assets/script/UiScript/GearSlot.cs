@@ -54,4 +54,11 @@ public class GearSlot : MonoBehaviour
       playerMove.SetSpeed();
       lastGear = null;
    }
+
+   public void DestroyGear()
+   {
+      if (lastGear == null) return;
+      
+      lastGear.gameObject.SetActive(false);
+   }
 }

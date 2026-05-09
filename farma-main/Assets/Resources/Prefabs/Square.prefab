@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7348676190011861112}
   - component: {fileID: 52469328664086335}
   - component: {fileID: -5385256231781498690}
+  - component: {fileID: 8297823301328178972}
   m_Layer: 6
   m_Name: Square
   m_TagString: Monster
@@ -183,8 +184,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56a99947ad279bc4dbd5272da88f26bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterRogic
+  target: {fileID: 0}
+  targetStats: {fileID: 0}
   attackTime: 0.6
   canAttack: 0
+--- !u!54 &8297823301328178972
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950520194636526990}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &5532618163814473279
 GameObject:
   m_ObjectHideFlags: 0

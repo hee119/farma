@@ -10,7 +10,7 @@ public class PlayerMove : MonoBehaviour
     Vector2 moveDirection;
     public float _speed = 0;
     SpriteRenderer sr;
-    Rigidbody playerRb;
+    public Rigidbody playerRb;
     public Tilemap tilemap;
     private CustomTile tile;
     private PrefapInfo playerInfo;

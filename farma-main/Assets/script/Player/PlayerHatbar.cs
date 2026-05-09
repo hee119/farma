@@ -17,7 +17,7 @@ public class PlayerHatbar : MonoBehaviour
     public ItemManager curentItmeManager { get; private set; }
     public ItemManager lastItemManager;
 
-    public int hatValue = 1;
+    public int hatValue = 0;
 
     private void Awake()
     {
