@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
+using UnityEngine.UI;
+
 public class PlayerStats : MonoBehaviour
 {
     private PrefapInfo prefapInfo;
@@ -14,16 +16,20 @@ public class PlayerStats : MonoBehaviour
     public bool playerDead;
     public CapsuleCollider playerCollider;
     public List<GearSlot> gearSlots = new List<GearSlot>();
+    public TextMeshProUGUI hpText;
+    public Slider hpSlider;
     public void Awake()
     {
         prefapInfo = GetComponent<PrefapInfo>();
         playerMove = GetComponent<PlayerMove>();
         playerCollider = GetComponent<CapsuleCollider>();
+        HpUIUpdate(GameManager.Instance.AllStats["Player"].hp);
     }
 
     public void Hit(int damage)
     {
         prefapInfo._hp -= damage;
+        HpUIUpdate(prefapInfo._hp);    
         if (prefapInfo._hp <= 0)
         {
             StartCoroutine(Die());
@@ -70,7 +76,18 @@ public class PlayerStats : MonoBehaviour
         if (PlayerHatbar.Instance.curentItmeManager.item != null)
         {
             PlayerHatbar.Instance.curentItmeManager.item.SetActive(true); 
-        }        
+        }
+
+        HpUIUpdate(prefapInfo._hp);
         playerDead = false;
+    }
+
+    public void HpUIUpdate(float hp)
+    {
+        float maxHp = GameManager.Instance.AllStats["Player"].hp;
+        
+        hpText.text = $"{Mathf.Max(0, hp)} / {maxHp}";
+        
+        hpSlider.value = hp / maxHp;
     }
 }
