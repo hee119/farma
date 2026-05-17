@@ -1,6 +1,8 @@
 ID,NAME,ATTACK,SPEED,HP,TYPE,PRICE,TILEID
 Player,Farmer,20,5,300,,,
-Monster1,EYE,10,5,50,Melee,,
+Eye1,EYE1,5,10,30,Melee,,
+Eye2,EYE2,30,2,15,,,
+Eye3,EYE3,5,1,100,,,
 DefaltHoe,Hoe,1,0,0,TOOL,100,
 DefaltCarrot,Carrot,1,,,CROP,10,
 DefaltCarrotSeed,CarrotSeed,,,,SEED,5,DefaltCarrotTile

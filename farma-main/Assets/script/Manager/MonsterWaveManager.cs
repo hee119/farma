@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting.FullSerializer;
 
 public class MonsterWaveManager : MonoBehaviour
 {
@@ -21,7 +23,14 @@ public class MonsterWaveManager : MonoBehaviour
     public float currentTime;
     
     [Header("monsterSpawnPoint")]
-    public GameObject monsterSpawnPoint;
+    public GameObject MonsterSpawnPointMom;
+    List<GameObject> MonsterSpawnPointList = new();
+    
+    [Header("monsterList")]
+    public List<PrefapInfo> monsterList = new();
+    
+    [Header("MainCamera")]
+    public Camera mainCamera;
     private void Awake()
     {
         // �̱��� �ߺ� ����
@@ -40,6 +49,10 @@ public class MonsterWaveManager : MonoBehaviour
 
     private void Start()
     {
+        for (int i = 0; i < MonsterSpawnPointMom.transform.childCount; i++)
+        {
+            MonsterSpawnPointList.Add(MonsterSpawnPointMom.transform.GetChild(i).gameObject);
+        }
         StartCoroutine(Night());
     }
 
@@ -53,8 +66,18 @@ public class MonsterWaveManager : MonoBehaviour
                 yield return null;
                 continue;
             }
+            
+            int monsterIndex = Random.Range(0, monsterList.Count);
+            int monsterSpawnIndex = Random.Range(0, MonsterSpawnPointList.Count);
+            
+            while (ObjectInCamera(mainCamera, MonsterSpawnPointList[monsterSpawnIndex]))
+            {
+                monsterSpawnIndex = Random.Range(0, MonsterSpawnPointList.Count);
+            }
 
-            ObjectPooling.Instance.a("Monster1", monsterSpawnPoint.transform);
+            
+            
+            ObjectPooling.Instance.a(monsterList[monsterIndex]._id, MonsterSpawnPointList[monsterSpawnIndex].transform);
             monsterCount++;
 
             yield return new WaitForSeconds(spawnDelay);
@@ -115,5 +138,13 @@ public class MonsterWaveManager : MonoBehaviour
     public int GetMonsterCount()
     {
         return monsterCount;
+    }
+
+    public bool ObjectInCamera(Camera camera, GameObject target)
+    {
+        Vector3 viewPos = camera.WorldToViewportPoint(target.transform.position);
+
+        bool isVisible = viewPos.z > 0 && viewPos.x > 0 && viewPos.x < 1 && viewPos.y > 0 && viewPos.y < 1;
+        return isVisible;
     }
 }

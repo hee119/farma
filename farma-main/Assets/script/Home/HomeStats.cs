@@ -34,9 +34,9 @@ public class HomeStats : MonoBehaviour
     
     public void HpUIUpdate(float hp)
     {
-        float maxHp = GameManager.Instance.AllStats["Player"].hp;
+        float maxHp = GameManager.Instance.AllStats["Home"].hp;
         
-        hpText.text = $"{Mathf.Min(0, hp)} / {maxHp}";
+        hpText.text = $"{Mathf.Max(0, hp)} / {maxHp}";
         
         hpSlider.value = hp / maxHp;
     }
