@@ -1,11 +1,11 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting.FullSerializer;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class MonsterWaveManager : MonoBehaviour
 {
-    // --- Singleton ---
     public static MonsterWaveManager Instance { get; private set; }
 
     public int maxMonsters;
@@ -21,24 +21,30 @@ public class MonsterWaveManager : MonoBehaviour
     public float nightTime = 30f;
     public float dayTime = 10f;
     public float currentTime;
-    
+
     [Header("monsterSpawnPoint")]
     public GameObject MonsterSpawnPointMom;
     List<GameObject> MonsterSpawnPointList = new();
-    
+
     [Header("monsterList")]
     public List<PrefapInfo> monsterList = new();
-    
+
     [Header("MainCamera")]
     public Camera mainCamera;
+
+    [Header("Volume")]
+    public Volume globalVolume;
+
+    private ColorAdjustments colorAdjustments;
+
+    public Color dayColor = Color.white;
+    public Color nightColor = new Color(0.3f, 0.3f, 0.5f);
+
     private void Awake()
     {
-        // �̱��� �ߺ� ����
         if (Instance == null)
         {
             Instance = this;
-            // �� �Ѿ�� �����Ϸ��� ���
-            // DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -49,34 +55,36 @@ public class MonsterWaveManager : MonoBehaviour
 
     private void Start()
     {
+        globalVolume.profile.TryGet(out colorAdjustments);
+        colorAdjustments.colorFilter.value = dayColor;
+
         for (int i = 0; i < MonsterSpawnPointMom.transform.childCount; i++)
         {
             MonsterSpawnPointList.Add(MonsterSpawnPointMom.transform.GetChild(i).gameObject);
         }
+
         StartCoroutine(Night());
+        StartCoroutine(SkyColor());
     }
 
     IEnumerator MonsterWave()
     {
         while (isNight)
         {
-            // �ִ� �� ���� �� �� ���� ���
             if (monsterCount >= maxMonsters)
             {
                 yield return null;
                 continue;
             }
-            
+
             int monsterIndex = Random.Range(0, monsterList.Count);
             int monsterSpawnIndex = Random.Range(0, MonsterSpawnPointList.Count);
-            
+
             while (ObjectInCamera(mainCamera, MonsterSpawnPointList[monsterSpawnIndex]))
             {
                 monsterSpawnIndex = Random.Range(0, MonsterSpawnPointList.Count);
             }
 
-            
-            
             ObjectPooling.Instance.a(monsterList[monsterIndex]._id, MonsterSpawnPointList[monsterSpawnIndex].transform);
             monsterCount++;
 
@@ -88,53 +96,34 @@ public class MonsterWaveManager : MonoBehaviour
     {
         while (true)
         {
-            // ��
-            while (true)
+            // 낮
+            isNight = false;
+            currentTime = 0;
+            while (currentTime < dayTime)
             {
                 currentTime += Time.deltaTime;
-
-                if (currentTime >= dayTime)
-                {
-                    isNight = true;
-                    currentTime = 0;
-
-                    // �� ���� �� ���� ���̺� ����
-                    StartCoroutine(MonsterWave());
-
-                    break;
-                }
-
                 yield return null;
             }
 
-            // ��
-            while (true)
+            // 밤
+            isNight = true;
+            currentTime = 0;
+            StartCoroutine(MonsterWave());
+            while (currentTime < nightTime)
             {
                 currentTime += Time.deltaTime;
-
-                if (currentTime >= nightTime)
-                {
-                    isNight = false;
-                    currentTime = 0;
-
-                    break;
-                }
-
                 yield return null;
             }
         }
     }
 
-    // ���� ���� �� ȣ��
     public void MonsterCountUpdate()
     {
         monsterCount--;
-
         if (monsterCount < 0)
             monsterCount = 0;
     }
 
-    // �ʿ� �� �ܺ� ���ٿ�
     public int GetMonsterCount()
     {
         return monsterCount;
@@ -143,8 +132,28 @@ public class MonsterWaveManager : MonoBehaviour
     public bool ObjectInCamera(Camera camera, GameObject target)
     {
         Vector3 viewPos = camera.WorldToViewportPoint(target.transform.position);
-
         bool isVisible = viewPos.z > 0 && viewPos.x > 0 && viewPos.x < 1 && viewPos.y > 0 && viewPos.y < 1;
         return isVisible;
+    }
+
+    public IEnumerator SkyColor()
+    {
+        while (true)
+        {
+            float t;
+            if (isNight)
+            {
+                // 낮 → 밤으로 전환 (dayColor에서 nightColor로)
+                t = currentTime / nightTime;
+                colorAdjustments.colorFilter.value = Color.Lerp(nightColor, dayColor, t);
+            }
+            else
+            {
+                // 밤 → 낮으로 전환 (nightColor에서 dayColor로)
+                t = currentTime / dayTime;
+                colorAdjustments.colorFilter.value = Color.Lerp(dayColor, nightColor, t);
+            }
+            yield return null;
+        }
     }
 }

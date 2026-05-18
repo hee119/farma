@@ -55,6 +55,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (GetComponent<PlayerHealth>().IsDead) return;
         if (isAttacking) return;
 
         // 공격 입력 체크

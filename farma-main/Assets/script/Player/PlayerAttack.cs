@@ -1,27 +1,40 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System;
 public class PlayerAttack : MonoBehaviour
 {
-    public Weapon weapon;
-    
+    public static PlayerAttack Instance;
+    public Action playerClickLeft;
+    public Action playerClickRight;
+    public bool isHoldingRight;
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     public void OnLeftButton(InputAction.CallbackContext context)
     {
-        if (context.performed && weapon != null)
-        {
-            StartCoroutine(weapon.AttackTimeCount());
-        }
+        if (context.performed)
+            playerClickLeft?.Invoke();
     }
 
     public void OnRightButton(InputAction.CallbackContext context)
     {
         if (context.performed)
-        {
-            if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.CROP)
-            {
-                CropManager.Instance.EatCrop();
-                Debug.Log("OnRightButton");
-            }
-        }
+            playerClickRight.Invoke();
+
+        if (context.started)
+            isHoldingRight = true;
+
+        if (context.canceled)
+            isHoldingRight = false;
     }
 }

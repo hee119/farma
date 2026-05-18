@@ -2174,6 +2174,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d4705fd7a5aa2a54db3e6e9a1395319f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 884176436}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d4705fd7a5aa2a54db3e6e9a1395319f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 884176440}
   m_SourcePrefab: {fileID: 100100000, guid: d4705fd7a5aa2a54db3e6e9a1395319f, type: 3}
 --- !u!1 &884176433 stripped
 GameObject:
@@ -2298,6 +2301,20 @@ MonoBehaviour:
   slashEffectObject: {fileID: 895178710}
   slashEffectObject2: {fileID: 491585793}
   attackUnlockRatio: 0.8
+--- !u!114 &884176440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884176433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4dcb2b72d19320479c10af12be08d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHp: 100
+  currentHp: 0
 --- !u!1 &895178710 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1130446560849736, guid: 766af757e74b7424ab5ef75419a070a5, type: 3}
@@ -3066,7 +3083,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 5a53ae645d89f4bd0b892c10c3316e31, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 1f5deb79c7c4a4d14b69056ba01bd7d7, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 4b3f302eed32b31489101a47b2116494, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1

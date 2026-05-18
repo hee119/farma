@@ -13,10 +13,10 @@ public class PlayerHatbar : MonoBehaviour
 
     [SerializeField]
     public GameObject curentItme;
+    public PrefapInfo curentItmePrefapInfo;
 
     public ItemManager curentItmeManager { get; private set; }
     public ItemManager lastItemManager;
-
     public int hatValue = 0;
 
     private void Awake()
@@ -72,6 +72,7 @@ public class PlayerHatbar : MonoBehaviour
 
         curentItme = null;
         curentItmeManager = null;
+        curentItmePrefapInfo = null;
 
         for (int i = 0; i < slotManages[hatValue].transform.childCount; i++)
         {
@@ -79,6 +80,8 @@ public class PlayerHatbar : MonoBehaviour
             {
                 curentItme = slotManages[hatValue].transform.GetChild(i).gameObject;
                 curentItmeManager = curentItme.GetComponent<ItemManager>();
+                if (curentItmeManager != null && curentItmeManager.item != null)
+                    curentItmePrefapInfo = curentItmeManager.item.GetComponent<PrefapInfo>();
                 lastItemManager = curentItmeManager;
             }
         }

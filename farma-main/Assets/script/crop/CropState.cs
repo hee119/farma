@@ -15,7 +15,7 @@ public class CropState : MonoBehaviour
     public float canHarvestTime;
     public float[] harvestTime;
     public float currentTime;
-    
+
     public enum CropStep
     {
         isPlented,
@@ -42,14 +42,15 @@ public class CropState : MonoBehaviour
 
     void OnEnable()
     {
-        if (id != "FarmLand")
-        {
-            StartCoroutine(NextStep());
-        }
         currentStep = 0;
         currentTime = 0;
         cropSr.sprite = step[0];
+        if (id != "FarmLand")
+        {
+            StartCoroutine(NextStep());
+        }        
     }
+
     // 식물 성장 함수
     public IEnumerator NextStep()
     {

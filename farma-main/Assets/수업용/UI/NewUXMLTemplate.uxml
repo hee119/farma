@@ -1,0 +1,25 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ui="UnityEngine.UIElements"
+         xmlns:uie="UnityEditor.UIElements"
+         noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd"
+         editor-extension-mode="False">
+
+    <ui:VisualElement name="Container" style="flex-grow: 0; width: 800px; height: 80px; align-items: stretch; align-self: center; background-color: rgba(35, 33, 33, 0);">
+        <ui:Label text="Label" name="MonsterNameText" style="font-size: 30px; -unity-text-align: upper-center;"/>
+        <ui:ProgressBar value="22" title="" name="MonsterHealthBar" style="width: 100%; margin: 0; height: 100px;"/>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="PlayerHUD" style="position: absolute; left: 20px; bottom: 20px; width: 260px; background-color: rgba(0,0,0,0.55); border-radius: 8px; padding: 8px 12px 8px 12px;">
+    <ui:Label name="PlayerHPLabel" text="HP 100 / 100" style="color: rgb(255,255,255); font-size: 16px; -unity-font-style: bold; margin-bottom: 4px;"/>
+    <ui:VisualElement name="HPBarBG" style="width: 100%; height: 18px; background-color: rgba(30,30,30,0.9); border-radius: 4px; overflow: hidden;">
+        <ui:VisualElement name="HPBarGhost" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgb(160,160,160);"/>
+        <ui:VisualElement name="HPBarFill" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: rgb(50,210,50);"/>
+    </ui:VisualElement>
+</ui:VisualElement>
+
+    <ui:VisualElement name="GameOverPanel" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.75); align-items: center; justify-content: center; display: none;">
+        <ui:Label text="GAME OVER" style="font-size: 80px; color: rgb(220,50,50); -unity-font-style: bold; margin-bottom: 40px;"/>
+        <ui:Button name="RestartButton" text="Restart" style="width: 200px; height: 54px; font-size: 22px; background-color: rgb(200,50,50); color: white; border-radius: 8px; border-width: 0; -unity-font-style: bold;"/>
+    </ui:VisualElement>
+
+</ui:UXML>

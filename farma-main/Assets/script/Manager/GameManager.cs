@@ -33,7 +33,8 @@ public class GameManager : MonoBehaviour
         public string type { get; }
         public int price { get; }
         public string tileId { get; }
-        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId)
+        public int durability { get; }
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId, int _durability)
         {
             id = _id;
             name = _name;
@@ -43,6 +44,7 @@ public class GameManager : MonoBehaviour
             type = _type;
             price = _price;
             tileId = _tileId;
+            durability = _durability;
         }
     }
     public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
@@ -111,22 +113,23 @@ public class GameManager : MonoBehaviour
             string idString = line[0].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", "");
             string name = line[1].Trim().Replace("\"", "");
             string type = line[5].Trim().Replace("\"", "");
+            string tileId = line[7].Trim().Replace("\"", "");
 
             // 변환 실패하면 그냥 0으로 넘어감
             int.TryParse(line[2].Trim().Replace("\"", ""), out int attack);
             float.TryParse(line[3].Trim().Replace("\"", ""), out float speed);
             float.TryParse(line[4].Trim().Replace("\"", ""), out float hp);
             int.TryParse(line[6].Trim().Replace("\"", ""), out int price);
+            int.TryParse(line[8].Trim().Replace("\"", ""), out int durability);
             // 타일 전용
-            string tileId = line[7].Trim().Replace("\"", "");
 
-            Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId);
+            Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId, durability);
             AllStats.Add(idString, stat);
         }
         
         foreach (Stat stat in AllStats.Values)
         {
-            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}, {stat.price}");
+            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}, {stat.price}, {stat.durability}");
         }
     }
 }

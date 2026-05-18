@@ -171,6 +171,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1896143778}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &62981865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 62981866}
+  - component: {fileID: 62981867}
+  m_Layer: 0
+  m_Name: EquipmentManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &62981866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62981865}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554426857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &62981867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62981865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa852ef499bbb9649b42a07f2674ee23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
 --- !u!1 &77778881
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,6 +505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHatbar
   curentItme: {fileID: 0}
+  curentItmePrefapInfo: {fileID: 0}
   lastItemManager: {fileID: 0}
   hatValue: 0
 --- !u!114 &105685592
@@ -482,6 +527,7 @@ MonoBehaviour:
   _type: 
   _price: 0
   _tileId: 
+  _durability: 0
 --- !u!136 &105685593
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -544,7 +590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6de2c2299826b4b0e9cbb4dd0d54eecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  weapon: {fileID: 0}
+  isHoldingRight: 0
 --- !u!114 &105685599
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4363,6 +4409,7 @@ Transform:
   - {fileID: 318407723}
   - {fileID: 1449766087}
   - {fileID: 437311313}
+  - {fileID: 62981866}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &581291046 stripped
@@ -13478,7 +13525,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1449766087
 Transform:
   m_ObjectHideFlags: 0
@@ -13510,8 +13557,8 @@ MonoBehaviour:
   monsterCount: 0
   isNight: 0
   spawnDelay: 0.2
-  nightTime: 5
-  dayTime: 5
+  nightTime: 40
+  dayTime: 20
   currentTime: 0
   MonsterSpawnPointMom: {fileID: 1896143777}
   monsterList:
@@ -13519,6 +13566,9 @@ MonoBehaviour:
   - {fileID: 3467065617957455228, guid: 4d51990f0a0c548458d02b0cd47aa860, type: 3}
   - {fileID: 3467065617957455228, guid: eb9116a2c6ddf4f5495d92b273cb89f7, type: 3}
   mainCamera: {fileID: 330585545}
+  globalVolume: {fileID: 832575518}
+  dayColor: {r: 1, g: 1, b: 1, a: 1}
+  nightColor: {r: 0.29592383, g: 0.33187133, b: 0.6603774, a: 1}
 --- !u!1 &1471453206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251045,6 +1251095,7 @@ MonoBehaviour:
   _type: 
   _price: 0
   _tileId: 
+  _durability: 0
 --- !u!65 &1715975837
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -1,0 +1,46 @@
+using UnityEngine;
+
+public class EquipmentManager : MonoBehaviour
+{
+    public static EquipmentManager Instance;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+   
+    public void DurabilityControl()
+    {
+        switch (PlayerHatbar.Instance.curentItmeManager.type)
+        {
+            case GameManager.Type.ARMOR:
+                break;
+            case GameManager.Type.BOOTS:
+                break;                
+            case GameManager.Type.HELMET:
+                break;
+            case GameManager.Type.PANTS:
+                break;
+            case GameManager.Type.WEAPON:
+                PlayerHatbar.Instance.curentItmePrefapInfo._durability -= 1;
+                break;
+            case GameManager.Type.TOOL:
+                PlayerHatbar.Instance.curentItmePrefapInfo._durability -= 1;
+                break;
+        }
+
+        if (PlayerHatbar.Instance.curentItmePrefapInfo._durability <= 0)
+        {
+            PlayerHatbar.Instance.curentItmeManager.amount = 0;
+            PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
+        }
+    }
+
+}

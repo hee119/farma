@@ -20,6 +20,7 @@ public class TileManager : MonoBehaviour
     public List<GameObject> farmTileList = new();
     public Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
     private Vector3Int lastCellPos = new Vector3Int(-9999, -9999, -9999);
+    PooledObject targetObj;
     public struct TileInfo
     {
         public string id { get; }
@@ -56,20 +57,18 @@ public class TileManager : MonoBehaviour
 
         StartCoroutine(LoadCSV());
     }
+
+    private void Start()
+    {
+        PlayerAttack.Instance.playerClickRight += TileClick;
+    }
     private void Update()
     {
         // 마우스 위치가져와서 타일 좌표로 변환
         worldPos = camera.ScreenToWorldPoint(Input.mousePosition);
         cellPos = tilemap.WorldToCell(worldPos);
         
-        TileHover();
-        
-        if (Input.GetMouseButton(1))
-            TileClick();
-        if (Input.GetMouseButtonUp(1))
-            lastCellPos = new Vector3Int(-9999, -9999, -9999);
-        
-
+        TileHover();        
     }
 
     public void TileHover()
@@ -86,67 +85,77 @@ public class TileManager : MonoBehaviour
 
     public void TileClick()
     {
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
-        RaycastHit hit;
-    
-        if (ruleTile == null || PlayerHatbar.Instance.curentItmeManager == null) return;
+        StartCoroutine(TileClickCoroutine());
+    }
 
-        int GrassLayer = 1 << LayerMask.NameToLayer("Grass");
-        int FarmTileLayer = 1 << LayerMask.NameToLayer("FarmTile");
-        int CropTileLayer = 1 << LayerMask.NameToLayer("CropTile");
+    public IEnumerator TileClickCoroutine()
+    {
+        while (PlayerAttack.Instance.isHoldingRight)
+        {
+            Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
 
-        // 농지(FarmTile)가 있는지 먼저 확인
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
-        {
-            // 이미 농지를 맞췄으므로 작물을 심는다
-            if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
+            if (ruleTile == null || PlayerHatbar.Instance.curentItmeManager == null) yield break;
+
+            int GrassLayer = 1 << LayerMask.NameToLayer("Grass");
+            int FarmTileLayer = 1 << LayerMask.NameToLayer("FarmTile");
+            int CropTileLayer = 1 << LayerMask.NameToLayer("CropTile");
+
+            // 농지(FarmTile)가 있는지 먼저 확인
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
             {
-                PooledObject targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
-                targetObj.DestroyObj();
-                ObjectPooling.Instance.SetTilePos(farmTiles[PlayerHatbar.Instance.curentItmeManager.tileId].farmTileCropState._id, cellPos);
-                lastCellPos = cellPos;
-                PlayerHatbar.Instance.curentItmeManager.amount -= 1;
-                PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
-            }
-            Debug.Log(hit.collider.gameObject.name);
-            return; 
-        }
-    
-        // 작물(CropTile)이 있는지 확인
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, CropTileLayer))
-        {
-            if (lastCellPos != cellPos)
-            {
-                // 설치하자마자 수확하는것 방지
-                lastCellPos = cellPos;
-                // 이미 작물이 심어져 있고 성장한 상태라면 수확
-                GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
-                CropState cropState = crop.GetComponent<CropState>();
-                if (cropState.currentStep == (int)CropState.CropStep.canHarvest)
+                // 이미 농지를 맞췄으므로 작물을 심는다
+                if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
                 {
-                    crop.GetCropUi();
-                    return;
+                    targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
+                    targetObj.DestroyObj();
+                    ObjectPooling.Instance.SetTilePos(farmTiles[PlayerHatbar.Instance.curentItmeManager.tileId].farmTileCropState._id, cellPos);
+                    lastCellPos = cellPos;
+                    PlayerHatbar.Instance.curentItmeManager.amount -= 1;
+                    PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
                 }
-                else
-                {
-                    crop.GetSeedUi();
-                    return;
-                }
+                Debug.Log(hit.collider.gameObject.name);
+                yield return null;
+                continue;
             }
-        }
 
-        // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, GrassLayer))
-        {
-            if (ruleTile.isGrass && PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.TOOL  && lastCellPos != cellPos)
+            // 작물(CropTile)이 있는지 확인
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, CropTileLayer))
             {
-                ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
-                lastCellPos = cellPos;
-                PlayerHatbar.Instance.curentItmeManager.amount -= 1;
-                PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
+                if (lastCellPos != cellPos)
+                {
+                    // 이미 작물이 심어져 있고 성장한 상태라면 수확
+                    GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
+                    CropState cropState = crop.GetComponent<CropState>();
+                    if (cropState.currentStep == (int)CropState.CropStep.canHarvest)
+                    {
+                        crop.GetCropUi();
+                    }
+                    else
+                    {
+                        crop.GetSeedUi();
+                    }
+                    targetObj.EnableObj();
+
+                    // 설치하자마자 수확하는것 방지
+                    lastCellPos = cellPos;
+                }
             }
-            Debug.Log(hit.collider.gameObject.name);
+
+            // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, GrassLayer))
+            {
+                if (ruleTile.isGrass && PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.TOOL && lastCellPos != cellPos)
+                {
+                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
+                    lastCellPos = cellPos;
+                    EquipmentManager.Instance.DurabilityControl();
+                }
+                Debug.Log(hit.collider.gameObject.name);
+            }
+            yield return null;
         }
+        lastCellPos = new Vector3Int(-9999, -9999, -9999);
     }
 
     IEnumerator LoadCSV()

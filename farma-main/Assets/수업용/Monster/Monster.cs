@@ -28,6 +28,8 @@ public class Monster : MonoBehaviour
     private bool isHitPlaying = false;
     private Vector3 originalLocalPos;
 
+    bool isAttackCooldown;
+
     void Awake()
     {
         meshRenderer = GetComponent<Renderer>();
@@ -108,6 +110,8 @@ public class Monster : MonoBehaviour
 
             case MonsterState.Attack:
                 transform.LookAt(playerTransform);
+                if (!isAttackCooldown)
+                    StartCoroutine(AttackRoutine());
                 break;
         }
     }
@@ -153,6 +157,21 @@ public class Monster : MonoBehaviour
         {
             tmp.text = damage.ToString();
         }
+    }
+
+    private IEnumerator AttackRoutine()
+    {
+        isAttackCooldown = true;
+
+        PlayerHealth playerHealth = playerTransform.GetComponent<PlayerHealth>();
+        if(playerHealth != null)
+        {
+            playerHealth.TakeDamage(data.attackDamage);
+            Debug.Log(data.monsterName + " 공격! " + data.attackDamage + " 데미지");
+        }
+
+        yield return new WaitForSeconds(data.attackCooldown);
+        isAttackCooldown = false;
     }
 
     private IEnumerator HitRoutine()

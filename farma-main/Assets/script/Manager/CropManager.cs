@@ -19,8 +19,15 @@ public class CropManager : MonoBehaviour
         playerMove = playerInfo.GetComponent<PlayerMove>();
     }
 
+    private void Start()
+    {
+        PlayerAttack.Instance.playerClickRight += EatCrop;
+    }
     public void EatCrop()
     {
+        if (PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.CROP)
+            return;
+
         playerInfo._attack += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].attack;
         playerInfo._hp += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].hp;
         playerInfo._speed += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].speed;
