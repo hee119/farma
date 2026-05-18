@@ -132,10 +132,10 @@ MonoBehaviour:
   playerStats: {fileID: 0}
   attackTime: 0.6
   canAttack: 0
-  eyeFollowRange:
-  - 0.023
-  eye:
-  - {fileID: 2476700222374283581}
+  eyeDataList:
+  - eye: {fileID: 2476700222374283581}
+    eyeFollowRange: 0.018
+    defaultEyePos: {x: 0, y: 0}
   monsterAttackDistance: 0
 --- !u!54 &8297823301328178972
 Rigidbody:
