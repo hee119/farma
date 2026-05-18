@@ -35,6 +35,7 @@ public class EquipmentManager : MonoBehaviour
                 PlayerHatbar.Instance.curentItmePrefapInfo._durability -= 1;
                 break;
         }
+        PlayerHatbar.Instance.curentItmeManager.UpdateDurabilityBar();
 
         if (PlayerHatbar.Instance.curentItmePrefapInfo._durability <= 0)
         {

@@ -16,7 +16,8 @@ public class ItemManager : MonoBehaviour
     private DraggableObject draggableObject;
     public Image image;
     public GameObject item;
-    
+    public Slider durabilityBar;
+
     private void Awake()
     {
         
@@ -25,6 +26,11 @@ public class ItemManager : MonoBehaviour
         myMom = transform.parent;
         draggableObject = GetComponent<DraggableObject>();
         image = GetComponent<Image>();
+
+        if (type != GameManager.Type.TOOL && type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
+            durabilityBar.gameObject.SetActive(true);
+        else
+            durabilityBar.gameObject.SetActive(false);
     }
 
     public bool IsMaxAmount(ItemManager itemManager)
@@ -53,6 +59,11 @@ public class ItemManager : MonoBehaviour
         id = _id;
         type = (GameManager.Type)Enum.Parse(typeof(GameManager.Type), _type);
         tileId = _seedId;
+
+        if (type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
+            durabilityBar.gameObject.SetActive(true);
+        else
+            durabilityBar.gameObject.SetActive(false);
     }
 
     public void UpdateAmount()
@@ -71,5 +82,10 @@ public class ItemManager : MonoBehaviour
             draggableObject.myAmount.text = ReturnAmount().ToString();
         else
             draggableObject.myAmount.text = "";
+    }
+
+    public void UpdateDurabilityBar()
+    {
+        durabilityBar.value = PlayerHatbar.Instance.curentItmePrefapInfo._durability / GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmePrefapInfo._id].durability;
     }
 }
