@@ -31,6 +31,11 @@ public class CropState : MonoBehaviour
     private void Awake()
     {
         cropSr = GetComponent<SpriteRenderer>();
+        Init();
+    }
+
+    void Init()
+    {
         name = TileManager.instance.farmTiles[_id].farmTileTileData.name;
         isStep1Time = TileManager.instance.farmTiles[_id].farmTileTileData.isStep1Time;
         isStep2Time = TileManager.instance.farmTiles[_id].farmTileTileData.isStep2Time;
@@ -38,10 +43,6 @@ public class CropState : MonoBehaviour
         canHarvestTime = TileManager.instance.farmTiles[_id].farmTileTileData.canHarvestTime;
         harvestTime = new float[]{isStep1Time, isStep2Time, isStep3Time, canHarvestTime};
         
-    }
-
-    void OnEnable()
-    {
         currentStep = 0;
         currentTime = 0;
         cropSr.sprite = step[0];

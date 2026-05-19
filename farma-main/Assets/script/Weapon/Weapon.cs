@@ -42,6 +42,7 @@ public class Weapon : MonoBehaviour
             {
                 hitTargets.Add(other);
                 monsterScript.TakeDamage(weaponInfo._attack + (playerInfo._attack / 10));
+                EquipmentManager.Instance.DurabilityControl();
             }
         Debug.Log("Attack");
     }

@@ -20,7 +20,7 @@ public class TileManager : MonoBehaviour
     public List<GameObject> farmTileList = new();
     public Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
     private Vector3Int lastCellPos = new Vector3Int(-9999, -9999, -9999);
-    PooledObject targetObj;
+    private GameObject targetObj;
     public struct TileInfo
     {
         public string id { get; }
@@ -104,11 +104,12 @@ public class TileManager : MonoBehaviour
             // 농지(FarmTile)가 있는지 먼저 확인
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
             {
+                targetObj = hit.collider.gameObject;
+                
                 // 이미 농지를 맞췄으므로 작물을 심는다
                 if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
                 {
-                    targetObj = hit.collider.gameObject.GetComponent<PooledObject>();
-                    targetObj.DestroyObj();
+                    targetObj.layer = LayerMask.NameToLayer("PlentedTile");
                     ObjectPooling.Instance.SetTilePos(farmTiles[PlayerHatbar.Instance.curentItmeManager.tileId].farmTileCropState._id, cellPos);
                     lastCellPos = cellPos;
                     PlayerHatbar.Instance.curentItmeManager.amount -= 1;
@@ -135,7 +136,6 @@ public class TileManager : MonoBehaviour
                     {
                         crop.GetSeedUi();
                     }
-                    targetObj.EnableObj();
 
                     // 설치하자마자 수확하는것 방지
                     lastCellPos = cellPos;

@@ -76,6 +76,7 @@ public class ItemManager : MonoBehaviour
             draggableObject.myAmount.text = "";
             item.SetActive(false);
             item = null;
+            durabilityBar.gameObject.SetActive(false);
             return;
         }
         if (amount > 1)

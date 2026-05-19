@@ -13,7 +13,7 @@ public class PrefapInfo : MonoBehaviour
     public string _type;
     public int _price;
     public string _tileId;
-    public int _durability;
+    public float _durability;
     private void Awake()
     {
         SetInfo();

@@ -33,8 +33,8 @@ public class GameManager : MonoBehaviour
         public string type { get; }
         public int price { get; }
         public string tileId { get; }
-        public int durability { get; }
-        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId, int _durability)
+        public float durability { get; }
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId, float _durability)
         {
             id = _id;
             name = _name;
@@ -120,7 +120,7 @@ public class GameManager : MonoBehaviour
             float.TryParse(line[3].Trim().Replace("\"", ""), out float speed);
             float.TryParse(line[4].Trim().Replace("\"", ""), out float hp);
             int.TryParse(line[6].Trim().Replace("\"", ""), out int price);
-            int.TryParse(line[8].Trim().Replace("\"", ""), out int durability);
+            float.TryParse(line[8].Trim().Replace("\"", ""), out float durability);
             // 타일 전용
 
             Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId, durability);

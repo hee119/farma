@@ -31,7 +31,7 @@ TagManager:
   - FarmTile
   - CropTile
   - Player
-  - 
+  - PlentedTile
   - 
   - 
   - 
@@ -52,6 +52,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: farmland
+    uniqueID: 1121328167
     locked: 0
   - name: seed
     uniqueID: 2846991721
