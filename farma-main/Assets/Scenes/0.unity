@@ -2327,7 +2327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &325243791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8174,7 +8174,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &967308128
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13915,8 +13915,8 @@ MonoBehaviour:
   monsterCount: 0
   isNight: 0
   spawnDelay: 0.2
-  nightTime: 40
-  dayTime: 20
+  nightTime: 5
+  dayTime: 5
   currentTime: 0
   MonsterSpawnPointMom: {fileID: 1896143777}
   monsterList:
@@ -13925,8 +13925,15 @@ MonoBehaviour:
   - {fileID: 3467065617957455228, guid: eb9116a2c6ddf4f5495d92b273cb89f7, type: 3}
   mainCamera: {fileID: 330585545}
   globalVolume: {fileID: 832575518}
+  monsterWaveChance: 0
+  monsterWaveWeight: 0
+  monsterWaveTriggerThreshold: 0.7
+  monsterWaveWeightIncreaseRate: 0.1
+  minMonsterSpawnCount: 0
+  monsterSpawnIncreaseWaveInterval: 5
+  maxMonsterIncreaseWaveInterval: 10
   dayColor: {r: 1, g: 1, b: 1, a: 1}
-  nightColor: {r: 0.29592383, g: 0.33187133, b: 0.6603774, a: 1}
+  nightColor: {r: 0.5154415, g: 0.56044364, b: 0.9339623, a: 1}
 --- !u!1 &1471453206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1253216,8 +1253223,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 63, y: 197}
-  m_SizeDelta: {x: 500, y: 500}
+  m_AnchoredPosition: {x: 80, y: 434}
+  m_SizeDelta: {x: 1600, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2079135924
 MonoBehaviour:
@@ -1253236,7 +1253243,7 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 1
+  m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 1
   m_CellSize: {x: 500, y: 500}

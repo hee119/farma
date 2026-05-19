@@ -52,6 +52,8 @@ MonoBehaviour:
   _type: 
   _price: 0
   _tileId: 
+  _durability: 0
+  _cropId: 
 --- !u!212 &1569113482753815806
 SpriteRenderer:
   serializedVersion: 2
@@ -98,7 +100,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -976496851
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1f8721628052d4048aeb6a5af1fae398, type: 3}
@@ -214,6 +216,8 @@ MonoBehaviour:
   _type: 
   _price: 0
   _tileId: 
+  _durability: 0
+  _cropId: 
 --- !u!114 &2710707156196568828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,7 +276,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -976496851
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1f8721628052d4048aeb6a5af1fae398, type: 3}

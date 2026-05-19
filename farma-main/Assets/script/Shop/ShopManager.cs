@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Shop : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class Shop : MonoBehaviour
     public GameObject buyUI;
     public GameObject sellUI;
     [SerializeField]
-    private int maxItemCount = 3;
+    private int maxItemCount = 6;
     private TextAsset shopItemList;
     public Buy shop;
     private string[] _items;
@@ -31,23 +32,15 @@ public class Shop : MonoBehaviour
             return;
         }
 
-        StartCoroutine(ObjectPoolingWait());
         shopItemList = Resources.Load<TextAsset>("ShopItemList");
         _items = Array.ConvertAll(shopItemList.text.Split('\n'), item => item.Trim());
-    }
-
-    private IEnumerator ObjectPoolingWait()
-    {
-        // �̱����� ����� ���� Instance�� ���������� �Ҵ�� �� ������ ���� ���� �����մϴ�.
-        yield return new WaitWhile(() => ObjectPooling.Instance == null || !ObjectPooling.Instance.prefabIsLoaded);
-        BuyUiUpdate();
     }
     
     public void BuyUiUpdate()
     {
         Shuffle();
         shop.items.Clear();
-        for (int i = 0; i < Mathf.Min(maxItemCount, _items.Length); i++)
+        for (int i = 0; i < Random.Range(1, maxItemCount); i++)
         {
           shop.items.Add(ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform).GetComponent<Item>());
         }

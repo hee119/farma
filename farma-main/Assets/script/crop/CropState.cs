@@ -7,6 +7,7 @@ public class CropState : MonoBehaviour
     public string Id { get => id; set => id = value; }
     [SerializeField] List<Sprite> step = new();
     SpriteRenderer cropSr;
+    Coroutine nextStepCoroutine;
     public int currentStep { get; private set; } = 0;
     public string name;
     public float isStep1Time;
@@ -30,6 +31,7 @@ public class CropState : MonoBehaviour
         cropSr = GetComponent<SpriteRenderer>();
         Id = id;
     }
+
     private void Start()
     {
         Init();
@@ -37,11 +39,17 @@ public class CropState : MonoBehaviour
 
     public void Init(string newId = null)
     {
+        if (nextStepCoroutine != null)
+        {
+            StopCoroutine(nextStepCoroutine);
+            nextStepCoroutine = null;
+        }
+
         if (newId != null)
         {
-            Id = newId; 
+            Id = newId;
         }
-        
+
         step.Clear();
         foreach (ImageData data in TileImageManager.Instance.imageData)
         {
@@ -54,24 +62,25 @@ public class CropState : MonoBehaviour
                 break;
             }
         }
-        
-        
-        name = TileManager.Instance.farmTiles[Id].farmTileTileData.name;
-        isStep1Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep1Time;
-        isStep2Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep2Time;
-        isStep3Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep3Time;
-        canHarvestTime = TileManager.Instance.farmTiles[Id].farmTileTileData.canHarvestTime;
-        harvestTime = new float[]{isStep1Time, isStep2Time, isStep3Time, canHarvestTime};
+
+        if (Id != "FarmLand")
+        {
+            name = TileManager.Instance.farmTiles[Id].farmTileTileData.name;
+            isStep1Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep1Time;
+            isStep2Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep2Time;
+            isStep3Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep3Time;
+            canHarvestTime = TileManager.Instance.farmTiles[Id].farmTileTileData.canHarvestTime;
+            harvestTime = new float[] { isStep1Time, isStep2Time, isStep3Time, canHarvestTime };
+        }
+
         currentStep = 0;
         currentTime = 0;
+        
         cropSr.sprite = step[0];
-        if (id != "FarmLand")
-        {
-            StartCoroutine(NextStep());
-        }        
+
+        nextStepCoroutine = StartCoroutine(NextStep());
     }
 
-    // 식물 성장 함수
     public IEnumerator NextStep()
     {
         while (currentStep < harvestTime.Length)

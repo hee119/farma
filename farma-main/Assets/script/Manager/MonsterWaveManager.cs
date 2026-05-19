@@ -35,11 +35,25 @@ public class MonsterWaveManager : MonoBehaviour
     [Header("Volume")]
     public Volume globalVolume;
 
+    [Header("Monster Wave Probability")]
+    public float monsterWaveChance;
+    public float monsterWaveWeight;
+    public float monsterWaveTriggerThreshold = 0.7f;
+    public float monsterWaveWeightIncreaseRate = 0.1f;
+    
+    [Header("Monster Wave Probability")]
+    public int minMonsterSpawnCount;
+    
+    private int monsterWaveCount;
+    public int monsterSpawnIncreaseWaveInterval = 5;
+    public int maxMonsterIncreaseWaveInterval = 10;
+    
     private ColorAdjustments colorAdjustments;
 
     public Color dayColor = Color.white;
     public Color nightColor = new Color(0.3f, 0.3f, 0.5f);
 
+    
     private void Awake()
     {
         if (Instance == null)
@@ -49,7 +63,6 @@ public class MonsterWaveManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
-            return;
         }
     }
 
@@ -69,7 +82,8 @@ public class MonsterWaveManager : MonoBehaviour
 
     IEnumerator MonsterWave()
     {
-        while (isNight)
+        int randomMonsterSpawnCount = Random.Range(minMonsterSpawnCount, maxMonsters);
+        while (randomMonsterSpawnCount > monsterCount)
         {
             if (monsterCount >= maxMonsters)
             {
@@ -87,8 +101,19 @@ public class MonsterWaveManager : MonoBehaviour
 
             ObjectPooling.Instance.a(monsterList[monsterIndex]._id, MonsterSpawnPointList[monsterSpawnIndex].transform);
             monsterCount++;
-
             yield return new WaitForSeconds(spawnDelay);
+        }
+        monsterWaveCount++;
+
+        if (monsterWaveCount != 0 &&  monsterWaveCount % monsterSpawnIncreaseWaveInterval == 0)
+        {
+            minMonsterSpawnCount++;
+            
+        }
+
+        if (monsterWaveCount != 0 && monsterWaveCount % maxMonsterIncreaseWaveInterval == 0)
+        {
+            maxMonsters++;
         }
     }
 
@@ -98,6 +123,9 @@ public class MonsterWaveManager : MonoBehaviour
         {
             // 낮
             isNight = false;
+            if(ObjectPooling.Instance != null && ObjectPooling.Instance.prefabIsLoaded)
+                Shop.Instance.BuyUiUpdate();
+            
             currentTime = 0;
             while (currentTime < dayTime)
             {
@@ -108,7 +136,17 @@ public class MonsterWaveManager : MonoBehaviour
             // 밤
             isNight = true;
             currentTime = 0;
-            StartCoroutine(MonsterWave());
+            monsterWaveChance = Random.Range(monsterWaveWeight, 1f);
+            if (monsterWaveChance >= monsterWaveTriggerThreshold)
+            {
+                monsterWaveWeight = 0.05f;
+                StartCoroutine(MonsterWave());
+            }
+            else
+            {
+                monsterWaveWeight += monsterWaveChance * monsterWaveWeightIncreaseRate;
+            }
+
             while (currentTime < nightTime)
             {
                 currentTime += Time.deltaTime;
