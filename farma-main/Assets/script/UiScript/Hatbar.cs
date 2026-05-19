@@ -53,7 +53,7 @@ public class Hatbar : MonoBehaviour
                     Debug.Log(drag);
                     Debug.Log(itemManager);
                     drag.SetMyAmount(itemManager, drag);   
-                    itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId);
+                    itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId, targetItemInfo._cropId);
                     itemManager.amount = 1;
                     Item item = targetItem.GetComponent<Item>();
                     itemManager.item = item.item;

@@ -528,6 +528,7 @@ MonoBehaviour:
   _price: 0
   _tileId: 
   _durability: 0
+  _cropId: 
 --- !u!136 &105685593
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -4482,6 +4483,7 @@ Transform:
   - {fileID: 1449766087}
   - {fileID: 437311313}
   - {fileID: 62981866}
+  - {fileID: 612895871}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &581291046 stripped
@@ -4692,6 +4694,90 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::slotManage
   itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
+--- !u!1 &612895870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 612895871}
+  - component: {fileID: 612895872}
+  m_Layer: 0
+  m_Name: TileImageManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &612895871
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612895870}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554426857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &612895872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612895870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a560688b2acd146f68e33ac32aecaa22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TileImageManager
+  imageData:
+  - id: FarmLand
+    sprite:
+    - {fileID: 21300000, guid: 09f92daafc491de4b8565c6e155caae2, type: 3}
+    - {fileID: 21300000, guid: 2a014092b1c7467448b1f9935732e907, type: 3}
+  - id: DefaltCarrotTile
+    sprite:
+    - {fileID: 21300000, guid: a30f2b815283b4c5eba3de95e8027e43, type: 3}
+    - {fileID: 21300000, guid: f37bbb0bd80484a9284b91a27081fb39, type: 3}
+    - {fileID: 21300000, guid: a1cc96016b12e46f694dc0fc504d80f5, type: 3}
+    - {fileID: 21300000, guid: dcb2e441e729640a5890c0a5419824b0, type: 3}
+    - {fileID: 21300000, guid: 1693930cff2294dab80cd9392afbddf1, type: 3}
+  - id: DefaltPotatoTile
+    sprite:
+    - {fileID: 21300000, guid: d625436db5b954cdbbb7553cdc49f84c, type: 3}
+    - {fileID: 21300000, guid: 307cbb5123b594e62b76fc1969a8fa17, type: 3}
+    - {fileID: 21300000, guid: 6eacb8d7aeec14379993e35e1874a2aa, type: 3}
+    - {fileID: 21300000, guid: 2af474e02bc604a889095a965c965922, type: 3}
+    - {fileID: 21300000, guid: 529f536cdee8040ec8f6d58885b092d2, type: 3}
+  - id: DefaltWatermelonTile
+    sprite:
+    - {fileID: 21300000, guid: d584d4a897e4540c38a92857af357bef, type: 3}
+    - {fileID: 21300000, guid: 262291cd81745439c86687e88cee2c90, type: 3}
+    - {fileID: 21300000, guid: f2e78ea1af3a54e33962b0ed0fa315cc, type: 3}
+    - {fileID: 21300000, guid: eaaaeee3a8a514be6bcefb3fa4834baf, type: 3}
+    - {fileID: 21300000, guid: ab830bf12531a44d3bab95e0700691f9, type: 3}
+  - id: DefaltWheatTile
+    sprite:
+    - {fileID: 21300000, guid: ea8aaad7ff8114e2c8bc7e44cc86f1ee, type: 3}
+    - {fileID: 21300000, guid: 9e8eca15beff24a0a9b7bf8b16d5a8af, type: 3}
+    - {fileID: 21300000, guid: 1266e16574f924d5785a62274d438f33, type: 3}
+    - {fileID: 21300000, guid: a2f430b8ebbe047a98718d42b68b6b85, type: 3}
+    - {fileID: 21300000, guid: d9a4d7a4847af4bda9454082b7382231, type: 3}
+  - id: DefaltCabbageTile
+    sprite:
+    - {fileID: 21300000, guid: d81651780076548ac8a18dced00057ec, type: 3}
+    - {fileID: 21300000, guid: 8d3f8a9a7fcfb434b89590122bb2e734, type: 3}
+    - {fileID: 21300000, guid: 81ad776a315a94e6bba3fd1b89cf8811, type: 3}
+    - {fileID: 21300000, guid: 3c6413c33b62342f0b532aa59445694b, type: 3}
+    - {fileID: 21300000, guid: 257016b94fede443c83b53bc2c9fd60a, type: 3}
 --- !u!114 &618731642 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 22579758847088444, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}
@@ -1251416,6 +1251502,7 @@ MonoBehaviour:
   _price: 0
   _tileId: 
   _durability: 0
+  _cropId: 
 --- !u!65 &1715975837
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1253352,8 +1253439,8 @@ MonoBehaviour:
   - {fileID: 7429146348895870067, guid: 7b6b8b56b47b3074189d3f81bc43f8f5, type: 3}
   - {fileID: 7429146348895870067, guid: 28bb9ae8c1f03423896870e43d779e99, type: 3}
   - {fileID: 7429146348895870067, guid: 22f73f29f5d3345dbba68a54239a8955, type: 3}
-  - {fileID: 7429146348895870067, guid: 4df6876db5517409fbc072165f254bb1, type: 3}
   - {fileID: 7429146348895870067, guid: 22f141d23d385436fb0bece5e1a0661d, type: 3}
+  - {fileID: 7429146348895870067, guid: 4df6876db5517409fbc072165f254bb1, type: 3}
 --- !u!4 &2122498766
 Transform:
   m_ObjectHideFlags: 0

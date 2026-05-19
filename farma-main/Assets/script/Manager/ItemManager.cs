@@ -12,7 +12,8 @@ public class ItemManager : MonoBehaviour
     public int amount = 0;
     public Transform myMom;
     public string id;
-    [FormerlySerializedAs("seedId")] public string tileId;
+    public string tileId;
+    public string cropId;
     private DraggableObject draggableObject;
     public Image image;
     public GameObject item;
@@ -53,13 +54,13 @@ public class ItemManager : MonoBehaviour
         return amount;
     }
 
-    public void SetType(string _id, string _type, string _seedId)
+    public void SetType(string _id, string _type, string _tildId, string _cropId)
     {
         Debug.Log($"TYPE RAW: [{_type}]");
         id = _id;
         type = (GameManager.Type)Enum.Parse(typeof(GameManager.Type), _type);
-        tileId = _seedId;
-
+        tileId = _tildId;
+        cropId = _cropId;
         if (type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
             durabilityBar.gameObject.SetActive(true);
         else

@@ -34,7 +34,9 @@ public class GameManager : MonoBehaviour
         public int price { get; }
         public string tileId { get; }
         public float durability { get; }
-        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId, float _durability)
+        public string cropId { get; }
+
+        public Stat(string _id, string _name, int _attack, float _speed ,float _hp, string _type, int _price, string _tileId, float _durability, string _cropId)
         {
             id = _id;
             name = _name;
@@ -44,7 +46,8 @@ public class GameManager : MonoBehaviour
             type = _type;
             price = _price;
             tileId = _tileId;
-            durability = _durability;
+            durability = _durability; 
+            cropId = _cropId;
         }
     }
     public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
@@ -114,6 +117,7 @@ public class GameManager : MonoBehaviour
             string name = line[1].Trim().Replace("\"", "");
             string type = line[5].Trim().Replace("\"", "");
             string tileId = line[7].Trim().Replace("\"", "");
+            string cropId = line[9].Trim().Replace("\"", "");
 
             // 변환 실패하면 그냥 0으로 넘어감
             int.TryParse(line[2].Trim().Replace("\"", ""), out int attack);
@@ -123,13 +127,13 @@ public class GameManager : MonoBehaviour
             float.TryParse(line[8].Trim().Replace("\"", ""), out float durability);
             // 타일 전용
 
-            Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId, durability);
+            Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId, durability, cropId);
             AllStats.Add(idString, stat);
         }
         
         foreach (Stat stat in AllStats.Values)
         {
-            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}, {stat.price}, {stat.durability}");
+            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}, {stat.price}, {stat.durability}, {stat.cropId}");
         }
     }
 }

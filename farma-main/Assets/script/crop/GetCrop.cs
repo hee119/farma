@@ -16,12 +16,16 @@ public class GetCrop : MonoBehaviour
     public void GetCropUi()
     {
         ObjectPooling.Instance.a(cropId, transform);
-        pooledObject.DestroyObj();
     }
     
     public void GetSeedUi()
     {
         ObjectPooling.Instance.a(seedId, transform);
-        pooledObject.DestroyObj();
+    }
+
+    public void Init()
+    {
+        cropId = PlayerHatbar.Instance.curentItmeManager.cropId;
+        seedId = PlayerHatbar.Instance.curentItmeManager.id;
     }
 }

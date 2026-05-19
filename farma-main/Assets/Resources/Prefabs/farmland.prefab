@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: -1777355014238150873}
   - component: {fileID: 1496642537511500385}
   - component: {fileID: 7125647678956270342}
+  - component: {fileID: -1432590647439012394}
   m_Layer: 11
-  m_Name: farmland
+  m_Name: FarmLand
   m_TagString: farmland
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -150,3 +151,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.0000002, z: 0.20000005}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-1432590647439012394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8795319347814915147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48594e4810924406291df1717960d0cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GetCrop
+  hatbar: {fileID: 0}
+  cropId: 
+  seedId: 

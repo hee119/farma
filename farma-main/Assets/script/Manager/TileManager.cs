@@ -10,17 +10,18 @@ public class TileManager : MonoBehaviour
 {
     public string AllTileURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSL_ni1aOFRJwT-lRGCWimgHqyonVPM_3YwIo2_td1NXhho97Tyw72TRupnTOB44bYBVLn1uRVKhVAQ/pub?gid=0&single=true&output=csv";
     public string csvText;
-    public static TileManager instance;
+    public static TileManager Instance;
     public Tilemap tilemap;
     private Vector3 worldPos;
     private Vector3Int cellPos;
     private CustomRuleTile ruleTile;
     public GameObject outLintGameObject;
     private Camera camera;
+    [SerializeField]
     public List<GameObject> farmTileList = new();
     public Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
     private Vector3Int lastCellPos = new Vector3Int(-9999, -9999, -9999);
-    private GameObject targetObj;
+    private CropState targetObj;
     public struct TileInfo
     {
         public string id { get; }
@@ -41,9 +42,9 @@ public class TileManager : MonoBehaviour
     }
     private void Awake()
     {
-        if (instance == null)
+        if (Instance == null)
         {
-            instance = this;
+            Instance = this;
             DontDestroyOnLoad(this);
         }
         else
@@ -104,13 +105,15 @@ public class TileManager : MonoBehaviour
             // 농지(FarmTile)가 있는지 먼저 확인
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))
             {
-                targetObj = hit.collider.gameObject;
-                
+                targetObj = hit.collider.gameObject.GetComponent<CropState>();
+
                 // 이미 농지를 맞췄으므로 작물을 심는다
                 if (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.SEED && lastCellPos != cellPos)
                 {
-                    targetObj.layer = LayerMask.NameToLayer("PlentedTile");
-                    ObjectPooling.Instance.SetTilePos(farmTiles[PlayerHatbar.Instance.curentItmeManager.tileId].farmTileCropState._id, cellPos);
+                    GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
+                    targetObj.Init(PlayerHatbar.Instance.curentItmeManager.tileId);
+                    crop.Init();
+                    targetObj.gameObject.layer = LayerMask.NameToLayer("CropTile");
                     lastCellPos = cellPos;
                     PlayerHatbar.Instance.curentItmeManager.amount -= 1;
                     PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
@@ -128,6 +131,7 @@ public class TileManager : MonoBehaviour
                     // 이미 작물이 심어져 있고 성장한 상태라면 수확
                     GetCrop crop = hit.collider.gameObject.GetComponent<GetCrop>();
                     CropState cropState = crop.GetComponent<CropState>();
+                    crop.gameObject.layer = LayerMask.NameToLayer("FarmTile");
                     if (cropState.currentStep == (int)CropState.CropStep.canHarvest)
                     {
                         crop.GetCropUi();
@@ -136,7 +140,7 @@ public class TileManager : MonoBehaviour
                     {
                         crop.GetSeedUi();
                     }
-
+                    targetObj.Init("FarmLand");
                     // 설치하자마자 수확하는것 방지
                     lastCellPos = cellPos;
                 }
@@ -147,7 +151,7 @@ public class TileManager : MonoBehaviour
             {
                 if (ruleTile.isGrass && PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.TOOL && lastCellPos != cellPos)
                 {
-                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState._id, cellPos);
+                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState.Id, cellPos);
                     lastCellPos = cellPos;
                     EquipmentManager.Instance.DurabilityControl();
                 }
@@ -171,6 +175,7 @@ public class TileManager : MonoBehaviour
         {
             csvText = www.downloadHandler.text;
         }
+        
         SetTileInfo(csvText);
     }
 
@@ -191,10 +196,10 @@ public class TileManager : MonoBehaviour
             float canHarvestTime = float.Parse(line[5].Trim().Replace("\r", "").Replace("\ufeff", "").Replace("\"", ""));
             
             TileInfo tileInfo = new TileInfo(idString, name, isStep1Time, isStep2Time, isStep3Time, canHarvestTime);
-            GameObject tileObj = farmTileList.Find(obj => obj.GetComponent<CropState>()._id == idString);
+            GameObject tileObj = farmTileList.Find(obj => obj.GetComponent<CropState>().Id == idString);
             CropState cropState = tileObj.GetComponent<CropState>();
-            Debug.Log($"CSV id: {idString}, GameObject _id: {cropState._id}, farmTileList count: {farmTileList.Count}");
-            farmTiles.Add(cropState._id, new FarmTileState(farmTileList[i - 1], cropState, tileInfo));
+            Debug.Log($"CSV id: {idString}, GameObject _id: {cropState.Id}, farmTileList count: {farmTileList.Count}");
+            farmTiles.Add(cropState.Id, new FarmTileState(farmTileList[i - 1], cropState, tileInfo));
         }
         foreach(var kvp in farmTiles)
         {

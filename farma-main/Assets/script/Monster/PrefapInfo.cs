@@ -14,6 +14,7 @@ public class PrefapInfo : MonoBehaviour
     public int _price;
     public string _tileId;
     public float _durability;
+    public string _cropId;
     private void Awake()
     {
         SetInfo();
@@ -31,6 +32,7 @@ public class PrefapInfo : MonoBehaviour
             _price = GameManager.Instance.AllStats[_id].price;
             _tileId = GameManager.Instance.AllStats[_id].tileId;
             _durability = GameManager.Instance.AllStats[_id].durability;
+            _cropId = GameManager.Instance.AllStats[_id].cropId;
         }
     }
 }

@@ -47,7 +47,7 @@ public class ObjectPooling : MonoBehaviour
                 continue;
                 
             if (prefapInfo == null)
-                id = cropState._id;
+                id = cropState.Id;
             else
                 id = prefapInfo._id;
             SetPool(i);
