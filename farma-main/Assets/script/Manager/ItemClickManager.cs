@@ -28,6 +28,10 @@ public class ItemClickManager : MonoBehaviour
     [FormerlySerializedAs("upDown")] [SerializeField]
     private BuyUpDown buyUpDown;
     private int _selectedObjectAmount;
+    
+    public Sprite soldOut;
+    
+    public Sprite defaultSprite;
     void Awake()
     {
             if(Instance == null)
@@ -46,44 +50,64 @@ public class ItemClickManager : MonoBehaviour
     
     public void LastSelectedObjectUpdate(MaterialInstancer newSelectedObject, ItemClick lastSelectedItemClick)
     {
-        _lastSelectedItemClick = lastSelectedItemClick;
-
         if (_lastSelectedMaterialInstancer != null)
         {
             _lastSelectedMaterialInstancer.ItemUnClicked();
         }
-
-        _lastSelectedMaterialInstancer = newSelectedObject;
-
+        
         BuyUpDown.Instance.purchaseQuantity = 0;
         BuyUpDown.Instance.PurchaseQuantityTextUpdate();
+        
+        AvailableStockTextUpdate(lastSelectedItemClick.availableStockAmount);
 
+        if (availableStockAmount <= 0)
+            ResetShopUi();
+        
+        _lastSelectedItemClick = lastSelectedItemClick;
+
+        _lastSelectedMaterialInstancer = newSelectedObject;
+        
         _lastSelectedMaterialInstancer.ItemClicked();
     }
 
-    public void AvailableStockTextUpdate(int _availableStockAmount)
+    public void AvailableStockTextUpdate(int? _availableStockAmount)
     {
         Debug.Log(localizedText);
         Debug.Log(availableStockText);
-        availableStockAmount = _availableStockAmount;
+        
+        if (_availableStockAmount == null)
+        {
+            availableStockAmount = 0;
+            availableStockText.text = $"{localizedText.text} :" + " ";
+            return;
+        }
+        
+        availableStockAmount = _availableStockAmount.Value;
         availableStockText.text = $"{localizedText.text} : {availableStockAmount}";
     }
 
-    public void SelectedObjectImageUpdate(Image image)
+    public void SelectedObjectImageUpdate(Sprite sprite)
     {
         if(selectedItemImage == null)
             Debug.LogError("selectedItemImage is null");
-        selectedItemImage.sprite = image.sprite;
+        selectedItemImage.sprite = sprite;
     }
 
-    public void SelectedObjectPrice(int price)
+    public void SelectedObjectPrice(int? price)
     {
+        if (price == null)
+        {
+            selectedItemPriceText.text = "개당 : " + "";
+            return;
+        }
+
         selectedItemPriceText.text = "개당 : " + price;
     }
     public void BuyButtonClicked()
     {
         if(_lastSelectedItemClick == null)
             return;
+        
         _selectedObjectAmount = buyUpDown.purchaseQuantity;
         availableStockAmount -= _selectedObjectAmount;
         selectedItemPrice = _lastSelectedItemClick.prefapInfo._price * _selectedObjectAmount;
@@ -107,5 +131,24 @@ public class ItemClickManager : MonoBehaviour
             _lastSelectedItemClick.AvailableStockAmountUpdate(availableStockAmount);
             AvailableStockTextUpdate(availableStockAmount);
         }
+
+        if (availableStockAmount <= 0)
+        {
+            _lastSelectedItemClick.transform.localRotation = Quaternion.Euler(0, 0, 3);
+            _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOut;
+            ResetShopUi();
+        }
+    }
+
+    public void ResetShopUi()
+    {
+        buyUpDown.purchaseQuantity = 0;
+        buyUpDown.PurchaseQuantityTextUpdate(null);
+        AvailableStockTextUpdate(null);
+        _lastSelectedMaterialInstancer.ItemUnClicked();
+        SelectedObjectImageUpdate(defaultSprite);
+        SelectedObjectPrice(null);
+        _lastSelectedItemClick = null;
+        _lastSelectedMaterialInstancer = null;
     }
 }

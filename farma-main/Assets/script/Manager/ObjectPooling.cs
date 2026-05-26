@@ -147,6 +147,12 @@ public class ObjectPooling : MonoBehaviour
     {
         PooledObject obj = _pools[id].Get();
         obj.transform.position = player.transform.position;
+        
+        Item item = obj.GetComponent<Item>();
+
+        if (item != null)
+            item.PickUp();
+        
         return obj.gameObject;
     }
 }

@@ -42,8 +42,14 @@ public class BuyUpDown : MonoBehaviour
         PurchaseQuantityTextUpdate();
     }
 
-    public void PurchaseQuantityTextUpdate()
+    public void PurchaseQuantityTextUpdate(string text = "NotNull")
     {
+        if (text == null)
+        {
+            purchaseQuantityText.text = $"{localizedText.text} : ";
+            return;
+        }
+
         purchaseQuantityText.text = $"{localizedText.text} : {purchaseQuantity}";
     }
 }

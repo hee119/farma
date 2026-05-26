@@ -19,6 +19,8 @@ public class Buy : MonoBehaviour
         {
             item.ItemRotation(false);
         }
+
+        ItemClickManager.Instance.ResetShopUi();
         Time.timeScale = 1;
     }
 }

@@ -2,19 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-public class Shop : MonoBehaviour
+public class ShopManager : MonoBehaviour
 {
     // --- �̱��� �ν��Ͻ� ---
-    public static Shop Instance { get; private set; }
+    public static ShopManager Instance { get; private set; }
 
     public GameObject buyUI;
     public GameObject sellUI;
     [SerializeField]
     private int maxItemCount = 6;
     private TextAsset shopItemList;
-    public Buy shop;
+    public Buy buyShop;
     private string[] _items;
     private void Awake()
     {
@@ -39,10 +40,10 @@ public class Shop : MonoBehaviour
     public void BuyUiUpdate()
     {
         Shuffle();
-        shop.items.Clear();
+        buyShop.items.Clear();
         for (int i = 0; i < Random.Range(1, maxItemCount); i++)
         {
-          shop.items.Add(ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform).GetComponent<Item>());
+          buyShop.items.Add(ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform).GetComponent<Item>());
         }
     }
 

@@ -124,7 +124,7 @@ public class MonsterWaveManager : MonoBehaviour
             // 낮
             isNight = false;
             if(ObjectPooling.Instance != null && ObjectPooling.Instance.prefabIsLoaded)
-                Shop.Instance.BuyUiUpdate();
+                ShopManager.Instance.BuyUiUpdate();
             
             currentTime = 0;
             while (currentTime < dayTime)

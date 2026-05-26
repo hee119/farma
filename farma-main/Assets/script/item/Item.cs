@@ -53,4 +53,14 @@ public class Item : MonoBehaviour
     {
         isPicked = false;
     }
+    
+    public void PickUp()
+    {
+        if (isPicked)
+            return;
+
+        isPicked = true;
+        hatbar.CheckEmpty(gameObject);
+        gameObject.SetActive(false);
+    }
 }

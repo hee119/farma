@@ -6,8 +6,8 @@ using UnityEngine.UI;
 public class ItemClick : MonoBehaviour, IPointerClickHandler
 {
     MaterialInstancer materialInstancer = null;
-    AvailableStock availableStock = null;
-    int availableStockAmount = 0;
+    public AvailableStock availableStock;
+    public int availableStockAmount { get; set; }
     Image image = null;
     public PrefapInfo prefapInfo {get; private set;}
     void Start()
@@ -22,11 +22,12 @@ public class ItemClick : MonoBehaviour, IPointerClickHandler
     
     public void OnPointerClick(PointerEventData eventData)
     {
-        
+        if (availableStockAmount <= 0)
+            return;
         Debug.Log(gameObject.name + " 클릭됨 " + availableStockAmount);
         ItemClickManager.Instance.LastSelectedObjectUpdate(materialInstancer, this);
         ItemClickManager.Instance.AvailableStockTextUpdate(availableStockAmount);
-        ItemClickManager.Instance.SelectedObjectImageUpdate(image);
+        ItemClickManager.Instance.SelectedObjectImageUpdate(image.sprite);
         ItemClickManager.Instance.SelectedObjectPrice(prefapInfo._price);
     }
 
