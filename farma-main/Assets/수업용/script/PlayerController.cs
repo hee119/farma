@@ -31,7 +31,7 @@ public class PlayerController : MonoBehaviour
 
     private Animator animator;
     private Rigidbody rb;
-    private bool isGrounded;
+    public bool isGrounded;
     private bool isAttacking = false;
 
     private float currentSpeed;
@@ -39,6 +39,8 @@ public class PlayerController : MonoBehaviour
     private Vector3 moveDirection;      // 최종 이동 방향 저장용
     private Transform mainCameraTransform;
 
+    public bool hasInput = false;
+    public bool isRunning = false;
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -75,9 +77,12 @@ public class PlayerController : MonoBehaviour
         // 이동 입력 계산
         float rawX = Input.GetAxisRaw("Horizontal");
         float rawY = Input.GetAxisRaw("Vertical");
+
+        hasInput = (rawX != 0f || rawY != 0f);
+
         Vector3 inputDirection = new Vector3(rawX, 0f, rawY).normalized;
 
-        bool isRunning = Input.GetKey(KeyCode.LeftShift);
+        isRunning = Input.GetKey(KeyCode.LeftShift);
         currentSpeed = inputDirection.magnitude > 0 ? (isRunning ? runSpeed : walkSpeed) : 0f;
 
         if (inputDirection.magnitude >= 0.1f)
