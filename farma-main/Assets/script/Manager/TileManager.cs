@@ -76,12 +76,36 @@ public class TileManager : MonoBehaviour
     {
         ruleTile = tilemap.GetTile<CustomRuleTile>(cellPos);
         
-        if(!outLintGameObject.activeSelf && PlayerHatbar.Instance.curentItmeManager != null && PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.WEAPON && PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.NONE)
-            outLintGameObject.SetActive(true);
+        Vector3 center = new Vector3(cellPos.x + 0.5f, 0.5f, cellPos.y - 0.5f);
+        Vector3 halfExtents = new Vector3(0.6f, 1f, 0.6f);
 
-        else if (PlayerHatbar.Instance.curentItmeManager != null && (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.WEAPON || PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.NONE) && outLintGameObject.activeSelf)
+        Collider[] hits = Physics.OverlapBox(
+            center,
+            halfExtents,
+            Quaternion.identity,
+            LayerMask.GetMask("Building")
+        );
+        
+        if (hits.Length > 0)
+        {
             outLintGameObject.SetActive(false);
-        outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, -0.31f, cellPos.y - 0.5f);
+        }
+        else
+        {
+            if (!outLintGameObject.activeSelf && PlayerHatbar.Instance.curentItmeManager != null &&
+                PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.WEAPON &&
+                PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.NONE &&
+            PlayerHatbar.Instance.curentItmeManager.type != GameManager.Type.CROP)
+                outLintGameObject.SetActive(true);
+
+            else if (PlayerHatbar.Instance.curentItmeManager != null &&
+                     (PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.WEAPON ||
+                      PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.NONE || 
+                      PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.CROP) &&
+                     outLintGameObject.activeSelf)
+                outLintGameObject.SetActive(false);
+            outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, -0.31f, cellPos.y - 0.5f);
+        }
     }
 
     public void TileClick()
@@ -101,6 +125,13 @@ public class TileManager : MonoBehaviour
             int GrassLayer = 1 << LayerMask.NameToLayer("Grass");
             int FarmTileLayer = 1 << LayerMask.NameToLayer("FarmTile");
             int CropTileLayer = 1 << LayerMask.NameToLayer("CropTile");
+
+            // 건물이 맞는지 확인
+            if (!outLintGameObject.activeSelf)
+            {
+                yield return null;
+                continue;
+            }
 
             // 농지(FarmTile)가 있는지 먼저 확인
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, FarmTileLayer))

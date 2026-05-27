@@ -40,6 +40,15 @@ public class ShopManager : MonoBehaviour
     public void BuyUiUpdate()
     {
         Shuffle();
+        foreach (Item item in buyShop.items)
+        {
+            PooledObject pooledObject = item.GetComponent<PooledObject>();
+
+            if (pooledObject != null)
+            {
+                pooledObject.DestroyObj();
+            }
+        }
         buyShop.items.Clear();
         for (int i = 0; i < Random.Range(1, maxItemCount); i++)
         {

@@ -120,7 +120,7 @@ public class ItemClickManager : MonoBehaviour
         
         for (int i = 0; i < _selectedObjectAmount; i++)
         {
-            ObjectPooling.Instance.b(_lastSelectedItemClick.prefapInfo._id);
+            ObjectPooling.Instance.SpawnAtPlayer(_lastSelectedItemClick.prefapInfo._id);
         }
         _selectedObjectAmount = 0;
         buyUpDown.purchaseQuantity = _selectedObjectAmount;
@@ -145,7 +145,7 @@ public class ItemClickManager : MonoBehaviour
         buyUpDown.purchaseQuantity = 0;
         buyUpDown.PurchaseQuantityTextUpdate(null);
         AvailableStockTextUpdate(null);
-        _lastSelectedMaterialInstancer.ItemUnClicked();
+        _lastSelectedMaterialInstancer?.ItemUnClicked();
         SelectedObjectImageUpdate(defaultSprite);
         SelectedObjectPrice(null);
         _lastSelectedItemClick = null;

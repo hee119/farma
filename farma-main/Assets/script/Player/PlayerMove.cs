@@ -26,7 +26,7 @@ public class PlayerMove : MonoBehaviour
     
     void FixedUpdate()
     {
-        if (CanIGo())
+        if (CanMove(moveDirection))
         {
             playerRb.linearVelocity = new Vector3(moveDirection.x * _speed, 0f, moveDirection.y * _speed);
         }
@@ -52,19 +52,42 @@ public class PlayerMove : MonoBehaviour
     {
             _speed = playerInfo._speed;
     }
+    
+    bool CanMove(Vector3 dir)
+    {
+        if (dir == Vector3.zero)
+            return false;
 
-    bool CanIGo()
+        if (CheckWallObject(dir))
+            return false;
+
+        if (CheckTileWall(dir))
+            return false;
+
+        return true;
+    }
+
+    bool CheckTileWall(Vector3 dir)
     {
         Vector3 playerPos = transform.position;
-        Vector3 dir = new Vector3(moveDirection.x, 0f, moveDirection.y);  
         Vector3 nextPos = (playerPos + dir.normalized);
         Vector3Int cellPos = tilemap.WorldToCell(nextPos);
         tile = tilemap.GetTile<CustomTile>(cellPos);
         if (tile != null && tile.CurrentState == CustomTile.TileState.isWall)
         {
-            return false;
+            return true;
         }
 
-        return true;
+        return false;
     }
+    
+    bool CheckWallObject(Vector3 dir)
+    {
+        float distance = 0.6f;
+        int wallMask = LayerMask.GetMask("Building");
+
+        return Physics.Raycast(transform.position, dir.normalized, distance, wallMask);
+    }
+
+    
 }
