@@ -172,23 +172,4 @@ public class ObjectPooling : MonoBehaviour
 
         return obj.gameObject;
     }
-    
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            _pools["DefaltHoe"].Get();
-            _pools["DefaltCarrot"].Get();
-            _pools["DefaltCarrotSeed"].Get();
-            _pools["DefaltPotato"].Get();
-            _pools["DefaltPotatoSeed"].Get();
-            _pools["DefaltWatermelon"].Get();
-            _pools["DefaltWatermelonSeed"].Get();
-            _pools["DefaltCabbage"].Get();
-            _pools["DefaltCabbageSeed"].Get();
-            _pools["DefaltWheat"].Get();
-            _pools["DefaltWheatSeed"].Get();
-            _pools["DefaltStick"].Get();
-        }
-    }
 }

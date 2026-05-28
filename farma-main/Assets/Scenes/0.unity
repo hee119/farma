@@ -2170,7 +2170,7 @@ MonoBehaviour:
   buyUI: {fileID: 2079135922}
   sellUI: {fileID: 119568380}
   maxItemCount: 3
-  buyShop: {fileID: 967308129}
+  buyShop: {fileID: 325243795}
 --- !u!1 &319334160
 GameObject:
   m_ObjectHideFlags: 0
@@ -2182,6 +2182,7 @@ GameObject:
   - component: {fileID: 319334161}
   - component: {fileID: 319334163}
   - component: {fileID: 319334162}
+  - component: {fileID: 319334164}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2308,6 +2309,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 319334160}
   m_CullTransparentMesh: 1
+--- !u!114 &319334164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319334160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed4e35739ddb7bd4085c39c70ef56af9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: buy
+  text: 
 --- !u!1 &325243790
 GameObject:
   m_ObjectHideFlags: 0
@@ -2320,6 +2335,7 @@ GameObject:
   - component: {fileID: 325243793}
   - component: {fileID: 325243792}
   - component: {fileID: 325243791}
+  - component: {fileID: 325243795}
   m_Layer: 5
   m_Name: Shop
   m_TagString: Untagged
@@ -2416,6 +2432,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &325243795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325243790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c97179b914ebd42b8b20c229944f24c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Buy
+  items: []
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -7973,7 +8002,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 967308128}
-  - component: {fileID: 967308129}
   m_Layer: 0
   m_Name: BuyUIMom
   m_TagString: Untagged
@@ -8006,19 +8034,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &967308129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 967308127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c97179b914ebd42b8b20c229944f24c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Buy
-  items: []
 --- !u!1 &969061219
 GameObject:
   m_ObjectHideFlags: 0
@@ -9614,6 +9629,7 @@ GameObject:
   - component: {fileID: 1094403618}
   - component: {fileID: 1094403620}
   - component: {fileID: 1094403619}
+  - component: {fileID: 1094403621}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -9740,6 +9756,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1094403617}
   m_CullTransparentMesh: 1
+--- !u!114 &1094403621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094403617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed4e35739ddb7bd4085c39c70ef56af9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: quit
+  text: 
 --- !u!1001 &1122743461
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11802,7 +11832,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemClickManager
   _lastSelectedItemClick: {fileID: 0}
   availableStockText: {fileID: 819176119}
-  localizedText: {fileID: 819176121}
+  availableStocklocalizedText: {fileID: 819176121}
+  perPiecelocalizedText: {fileID: 1582504936}
   selectedItemImage: {fileID: 77778883}
   selectedItemPriceText: {fileID: 1582504934}
   buyUpDown: {fileID: 1513769098}
@@ -13856,6 +13887,7 @@ GameObject:
   - component: {fileID: 1471453207}
   - component: {fileID: 1471453209}
   - component: {fileID: 1471453208}
+  - component: {fileID: 1471453210}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -13982,6 +14014,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1471453206}
   m_CullTransparentMesh: 1
+--- !u!114 &1471453210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1471453206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed4e35739ddb7bd4085c39c70ef56af9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: sell
+  text: 
 --- !u!1001 &1495750393
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1250322,6 +1250368,7 @@ GameObject:
   - component: {fileID: 1582504933}
   - component: {fileID: 1582504935}
   - component: {fileID: 1582504934}
+  - component: {fileID: 1582504936}
   m_Layer: 5
   m_Name: price
   m_TagString: Untagged
@@ -1250450,6 +1250497,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1582504932}
   m_CullTransparentMesh: 1
+--- !u!114 &1582504936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582504932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed4e35739ddb7bd4085c39c70ef56af9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: per_piece
+  text: 
 --- !u!1 &1587746380 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8472854637350914125, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}

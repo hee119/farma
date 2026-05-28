@@ -14,7 +14,9 @@ public class ItemClickManager : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI availableStockText;
     [SerializeField]
-    private LocalizedText localizedText;
+    private LocalizedText availableStocklocalizedText;
+    [SerializeField]
+    private LocalizedText perPiecelocalizedText;
    [SerializeField]
     private Image selectedItemImage;
     [SerializeField]
@@ -72,18 +74,18 @@ public class ItemClickManager : MonoBehaviour
 
     public void AvailableStockTextUpdate(int? _availableStockAmount)
     {
-        Debug.Log(localizedText);
+        Debug.Log(availableStocklocalizedText);
         Debug.Log(availableStockText);
         
         if (_availableStockAmount == null)
         {
             availableStockAmount = 0;
-            availableStockText.text = $"{localizedText.text} :" + " ";
+            availableStockText.text = $"{availableStocklocalizedText.text} :" + " ";
             return;
         }
         
         availableStockAmount = _availableStockAmount.Value;
-        availableStockText.text = $"{localizedText.text} : {availableStockAmount}";
+        availableStockText.text = $"{availableStocklocalizedText.text} : {availableStockAmount}";
     }
 
     public void SelectedObjectImageUpdate(Sprite sprite)
@@ -97,11 +99,11 @@ public class ItemClickManager : MonoBehaviour
     {
         if (price == null)
         {
-            selectedItemPriceText.text = "개당 : " + "";
+            selectedItemPriceText.text = $"{perPiecelocalizedText.text} : ";
             return;
         }
 
-        selectedItemPriceText.text = "개당 : " + price;
+        selectedItemPriceText.text = $"{perPiecelocalizedText.text} : " + price;
     }
     public void BuyButtonClicked()
     {
