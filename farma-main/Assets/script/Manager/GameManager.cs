@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public string AllStatURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv";
     public string csvText;
     public Dictionary<Type, int> itemMaxAmout = new();
+    public string currentLanguage = "ko";
     public enum Type
     {
         NONE = 1000,

@@ -26,7 +26,7 @@ public class BuyUpDown : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Up()
     {
-        if (purchaseQuantity >= ItemClickManager.Instance.availableStockAmount || ItemClickManager.Instance._lastSelectedItemClick == null || ItemClickManager.Instance._lastSelectedItemClick.prefapInfo._price * (purchaseQuantity + 1) > Gold.Instance.goldAmount)
+        if (purchaseQuantity >= ItemClickManager.Instance.availableStockAmount || ItemClickManager.Instance._lastSelectedItemClick == null || ItemClickManager.Instance._lastSelectedItemClick.prefabInfo._price * (purchaseQuantity + 1) > Gold.Instance.goldAmount)
             return;
 
         purchaseQuantity++;

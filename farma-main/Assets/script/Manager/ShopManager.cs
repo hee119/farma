@@ -52,7 +52,13 @@ public class ShopManager : MonoBehaviour
         buyShop.items.Clear();
         for (int i = 0; i < Random.Range(1, maxItemCount); i++)
         {
-          buyShop.items.Add(ObjectPooling.Instance.SetItemPos(_items[i],  buyUI.transform).GetComponent<Item>());
+            GameObject obj = ObjectPooling.Instance.SetItemPos(_items[i], buyUI.transform).gameObject;
+            PrefabInfo prefabInfo = obj.GetComponent<PrefabInfo>();
+            AvailableStock availableStock = obj.GetComponent<AvailableStock>();
+            availableStock.SetRandomAmount();
+            obj.GetComponent<ItemClick>().AvailableStockAmountUpdate(availableStock.randomAmount);
+            prefabInfo.SetInfo();
+            buyShop.items.Add(obj.GetComponent<Item>());          
         }
     }
 

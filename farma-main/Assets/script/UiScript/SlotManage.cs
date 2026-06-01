@@ -18,7 +18,7 @@ public class SlotManage : MonoBehaviour
         SetItemManager();
     }
 
-    public bool EmptySet(PrefapInfo targetItemInfo)
+    public bool EmptySet(PrefabInfo targetItemInfo)
     {
         if(itemManager.ReturnAmount() < GameManager.Instance.itemMaxAmout[itemManager.type] && itemManager.id == targetItemInfo._id || itemManager.type == GameManager.Type.NONE)
             return true;

@@ -9,3 +9,4 @@ DefaltCabbage
 DefaltCabbageSeed
 DefaltWheat
 DefaltWheatSeed
+DefaltStick

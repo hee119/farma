@@ -4,18 +4,18 @@ using System.Collections.Generic;
 
 public class Weapon : MonoBehaviour
 {
-    PrefapInfo weaponInfo;
+    PrefabInfo weaponInfo;
     public LayerMask monsterMask;
     public Collider myCollider;
     public float attackTime;
     public bool isAttack = false;
-    private PrefapInfo playerInfo;
+    private PrefabInfo playerInfo;
     private HashSet<Collider> hitTargets = new HashSet<Collider>();
     public void Awake()
     {
-        weaponInfo = GetComponent<PrefapInfo>();
+        weaponInfo = GetComponent<PrefabInfo>();
         myCollider = GetComponent<BoxCollider>();
-        playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
+        playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefabInfo>();
     }
 
     public void Start()

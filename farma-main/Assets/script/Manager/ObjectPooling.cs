@@ -54,7 +54,7 @@ public class ObjectPooling : MonoBehaviour
     {
         GameObject prefab = prefabs[i];
 
-        var prefabInfo = prefab.GetComponent<PrefapInfo>();
+        var prefabInfo = prefab.GetComponent<PrefabInfo>();
         var cropState = prefab.GetComponent<CropState>();
 
         string key;

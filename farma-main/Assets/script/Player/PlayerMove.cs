@@ -13,10 +13,10 @@ public class PlayerMove : MonoBehaviour
     public Rigidbody playerRb;
     public Tilemap tilemap;
     private CustomTile tile;
-    private PrefapInfo playerInfo;
+    private PrefabInfo playerInfo;
     void Awake()
     {
-        playerInfo = GetComponent<PrefapInfo>();
+        playerInfo = GetComponent<PrefabInfo>();
         playerRb = GetComponent<Rigidbody>();
         if (GameManager.Instance != null)
         {
@@ -58,9 +58,6 @@ public class PlayerMove : MonoBehaviour
         if (dir == Vector3.zero)
             return false;
 
-        if (CheckWallObject(dir))
-            return false;
-
         if (CheckTileWall(dir))
             return false;
 
@@ -80,14 +77,4 @@ public class PlayerMove : MonoBehaviour
 
         return false;
     }
-    
-    bool CheckWallObject(Vector3 dir)
-    {
-        float distance = 0.6f;
-        int wallMask = LayerMask.GetMask("Building");
-
-        return Physics.Raycast(transform.position, dir.normalized, distance, wallMask);
-    }
-
-    
 }

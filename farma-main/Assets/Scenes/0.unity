@@ -321,6 +321,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   AllStatURL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv
   csvText: 
+  currentLanguage: ko
 --- !u!4 &85865627
 Transform:
   m_ObjectHideFlags: 0
@@ -505,7 +506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHatbar
   curentItme: {fileID: 0}
-  curentItmePrefapInfo: {fileID: 0}
+  curentItmePrefabInfo: {fileID: 0}
   lastItemManager: {fileID: 0}
   hatValue: 0
 --- !u!114 &105685592
@@ -12304,7 +12305,8 @@ MonoBehaviour:
   selectedItemImage: {fileID: 77778883}
   selectedItemPriceText: {fileID: 1582504934}
   buyUpDown: {fileID: 1513769098}
-  soldOut: {fileID: 21300000, guid: bb296e93ae6854eb38f01dcd8e111572, type: 3}
+  soldOutKo: {fileID: 21300000, guid: 0d8ff4add3b464ff4825b61ecc96e67f, type: 3}
+  soldOutEn: {fileID: 21300000, guid: cdbc46c31a36644bfbc9f0256d636659, type: 3}
   defaultSprite: {fileID: 1589289917378938916, guid: fd89b34b9905449b48f67c1c962e8ee7, type: 3}
 --- !u!1 &1309220547
 GameObject:
@@ -1252464,8 +1252466,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.63403445, y: 0.49588707, z: 0.38057625}
-  m_Center: {x: 0.017643834, y: -0.003179312, z: 0.090288386}
+  m_Size: {x: 0.7144622, y: 0.49097547, z: 0.38057625}
+  m_Center: {x: -0.0004892826, y: -0.0026995423, z: 0.090288386}
 --- !u!1 &1896143777
 GameObject:
   m_ObjectHideFlags: 0

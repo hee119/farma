@@ -3,7 +3,7 @@ using UnityEngine;
 public class CropManager : MonoBehaviour
 {
     public static CropManager Instance;
-    PrefapInfo playerInfo;
+    PrefabInfo playerInfo;
     PlayerMove playerMove;
     private void Awake()
     {
@@ -15,7 +15,7 @@ public class CropManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
+        playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefabInfo>();
         playerMove = playerInfo.GetComponent<PlayerMove>();
     }
 

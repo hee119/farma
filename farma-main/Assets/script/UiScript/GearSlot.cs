@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class GearSlot : MonoBehaviour
 {
-   private PrefapInfo playerInfo;
+   private PrefabInfo playerInfo;
    private PlayerMove playerMove;
    public DraggableObject draggable;
    [SerializeField]
@@ -12,7 +12,7 @@ public class GearSlot : MonoBehaviour
    public SpriteRenderer gearSprite;
    public void Awake()
    {
-      playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefapInfo>();
+      playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefabInfo>();
       playerMove = playerInfo.GetComponent<PlayerMove>();
    }
 
