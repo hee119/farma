@@ -8,7 +8,7 @@ public class Item : MonoBehaviour
     private SpriteRenderer itemUi;
     private RectTransform rect;
     public GameObject item;
-    private PrefapInfo prefapInfo;
+    private PrefabInfo _prefabInfo;
     private GameObject target;
     private bool isPicked = false;
     void Awake()
@@ -21,7 +21,7 @@ public class Item : MonoBehaviour
 
     private void Start()
     {
-        prefapInfo = GetComponent<PrefapInfo>();
+        _prefabInfo = GetComponent<PrefabInfo>();
     }
 
     private void OnTriggerEnter(Collider other)

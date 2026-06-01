@@ -4,9 +4,9 @@ public class Open2 : MonoBehaviour
 {
 
     public GameObject targetObject;
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
             targetObject.SetActive(true);
         }

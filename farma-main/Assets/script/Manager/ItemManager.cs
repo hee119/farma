@@ -88,6 +88,6 @@ public class ItemManager : MonoBehaviour
 
     public void UpdateDurabilityBar()
     {
-        durabilityBar.value = PlayerHatbar.Instance.curentItmePrefapInfo._durability / GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmePrefapInfo._id].durability;
+        durabilityBar.value = PlayerHatbar.Instance.curentItmePrefabInfo._durability / GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmePrefabInfo._id].durability;
     }
 }

@@ -2,12 +2,13 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
-public class PrefapInfo : MonoBehaviour
+public class PrefabInfo : MonoBehaviour
 {
     public string _id;
     private string _name;
-    [FormerlySerializedAs("_damage")] public int _attack;
+    public int _attack;
     public float _hp;
     public float _speed;
     public string _type;
@@ -15,12 +16,25 @@ public class PrefapInfo : MonoBehaviour
     public string _tileId;
     public float _durability;
     public string _cropId;
+    private Image _image;
+    private SpriteRenderer spriteRenderer;
+    private Sprite defaultImageSprite;
+    private Sprite defaultRendererSprite;
     private void Awake()
     {
+        _image = GetComponent<Image>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        
+        if (_image != null)
+            defaultImageSprite = _image.sprite;
+
+        if (spriteRenderer != null)
+            defaultRendererSprite = spriteRenderer.sprite;
+        
         SetInfo();
     }
-
-    void SetInfo()
+    
+    public void SetInfo()
     {
         if (GameManager.Instance.AllStats.ContainsKey(_id))
         {
@@ -33,6 +47,16 @@ public class PrefapInfo : MonoBehaviour
             _tileId = GameManager.Instance.AllStats[_id].tileId;
             _durability = GameManager.Instance.AllStats[_id].durability;
             _cropId = GameManager.Instance.AllStats[_id].cropId;
+        }
+
+        if (_image != null)
+        {
+            _image.sprite = defaultImageSprite;
+        }
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sprite = defaultRendererSprite;
         }
     }
 }

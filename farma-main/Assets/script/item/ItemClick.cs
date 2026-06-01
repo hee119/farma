@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,17 +10,17 @@ public class ItemClick : MonoBehaviour, IPointerClickHandler
     public AvailableStock availableStock;
     public int availableStockAmount { get; set; }
     Image image = null;
-    public PrefapInfo prefapInfo {get; private set;}
+    public PrefabInfo prefabInfo {get; private set;}
     void Start()
     {
         materialInstancer = GetComponent<MaterialInstancer>();
         availableStock = GetComponent<AvailableStock>();
         image = GetComponent<Image>();
-        prefapInfo = GetComponent<PrefapInfo>();
+        prefabInfo = GetComponent<PrefabInfo>();
         availableStockAmount = availableStock.randomAmount;
         materialInstancer.ItemUnClicked();
     }
-    
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if (availableStockAmount <= 0)
@@ -28,7 +29,7 @@ public class ItemClick : MonoBehaviour, IPointerClickHandler
         ItemClickManager.Instance.LastSelectedObjectUpdate(materialInstancer, this);
         ItemClickManager.Instance.AvailableStockTextUpdate(availableStockAmount);
         ItemClickManager.Instance.SelectedObjectImageUpdate(image.sprite);
-        ItemClickManager.Instance.SelectedObjectPrice(prefapInfo._price);
+        ItemClickManager.Instance.SelectedObjectPrice(prefabInfo._price);
     }
 
     public void AvailableStockAmountUpdate(int amount)

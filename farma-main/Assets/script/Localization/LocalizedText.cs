@@ -6,6 +6,7 @@ public class LocalizedText : MonoBehaviour
     public string key;
     private TextMeshProUGUI textComponent;
     public string text;
+    public bool isTextInit = true;
 
     void Awake()
     {
@@ -14,7 +15,7 @@ public class LocalizedText : MonoBehaviour
 
     void Start()
     {
-        if (LocalizationManager.Instance != null)
+        if (LocalizationManager.Instance != null && isTextInit)
         {
             LocalizationManager.Instance.OnLanguageChanged += UpdateText;
             UpdateText();

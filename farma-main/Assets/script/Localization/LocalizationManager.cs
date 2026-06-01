@@ -10,7 +10,7 @@ public class LocalizationManager : MonoBehaviour
     private Dictionary<string, Dictionary<string, string>> localizationData = new Dictionary<string, Dictionary<string, string>>();
     public string currentLanguage = "ko";
 
-    // CSV ÆÄ½Ì¿ë Á¤±Ô½Ä (½°Ç¥ Æ÷ÇÔ ¹®Àå Ã³¸®)
+    // CSV ï¿½Ä½Ì¿ï¿½ ï¿½ï¿½ï¿½Ô½ï¿½ (ï¿½ï¿½Ç¥ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½)
     private readonly string CSV_REGEX = @",(?=(?:[^""]*""[^""]*"")*[^""]*$)";
 
     public event Action OnLanguageChanged;
@@ -25,27 +25,27 @@ public class LocalizationManager : MonoBehaviour
 
     public void LoadCSV()
     {
-        // ÆÄÀÏ¸íÀÌ LocalizationÀÎÁö ²À È®ÀÎÇÏ¼¼¿ä.
+        // ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ Localizationï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È®ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.
         TextAsset csvFile = Resources.Load<TextAsset>("Localization");
         if (csvFile == null)
         {
-            Debug.LogError("CSV ÆÄÀÏÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù! Resources/Localization.csv ÆÄÀÏÀ» È®ÀÎÇÏ¼¼¿ä.");
+            Debug.LogError("CSV ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½! Resources/Localization.csv ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½ï¿½Ï¼ï¿½ï¿½ï¿½.");
             return;
         }
 
         localizationData.Clear();
 
-        // [ÇÙ½É ¼öÁ¤] ÀÎÄÚµù ±úÁü ¹æÁö¸¦ À§ÇØ byte ¹è¿­À» UTF8·Î º¯È¯
+        // [ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½] ï¿½ï¿½ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ byte ï¿½è¿­ï¿½ï¿½ UTF8ï¿½ï¿½ ï¿½ï¿½È¯
         byte[] utf8Bytes = csvFile.bytes;
         string content = System.Text.Encoding.UTF8.GetString(utf8Bytes);
 
-        // ÁÙ¹Ù²Þ ±âÈ£ Ã³¸® ¹× ºó ÁÙ Á¦°Å
+        // ï¿½Ù¹Ù²ï¿½ ï¿½ï¿½È£ Ã³ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         content = content.Replace("\r\n", "\n").Replace("\r", "\n");
         string[] lines = content.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
         if (lines.Length == 0) return;
 
-        // Çì´õ ÆÄ½Ì ¹× ¼Ò¹®ÀÚ Á¤±ÔÈ­ (ko, en, ja)
+        // ï¿½ï¿½ï¿½ ï¿½Ä½ï¿½ ï¿½ï¿½ ï¿½Ò¹ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½È­ (ko, en, ja)
         string[] headers = Regex.Split(lines[0], CSV_REGEX);
         for (int i = 0; i < headers.Length; i++) headers[i] = headers[i].Trim().ToLower();
 
@@ -60,14 +60,14 @@ public class LocalizationManager : MonoBehaviour
             for (int j = 1; j < headers.Length; j++)
             {
                 string lang = headers[j];
-                // ¾ç³¡ µû¿ÈÇ¥ ¹× ºÒÇÊ¿äÇÑ °ø¹é Á¦°Å
+                // ï¿½ç³¡ ï¿½ï¿½ï¿½ï¿½Ç¥ ï¿½ï¿½ ï¿½ï¿½ï¿½Ê¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
                 string value = row[j].Trim().Trim('"').Replace("\"\"", "\"");
                 translations[lang] = value;
             }
             localizationData[key] = translations;
         }
 
-        Debug.Log($"[Localization] {localizationData.Count} °³ÀÇ µ¥ÀÌÅÍ ·Îµå ¿Ï·á.");
+        Debug.Log($"[Localization] {localizationData.Count} ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ ï¿½Ï·ï¿½.");
     }
 
     public string GetTranslation(string key)
@@ -85,7 +85,8 @@ public class LocalizationManager : MonoBehaviour
     public void SetLanguage(string langCode)
     {
         currentLanguage = langCode.ToLower();
+        GameManager.Instance.currentLanguage = currentLanguage;
         OnLanguageChanged?.Invoke();
-        Debug.Log($"[Localization] ¾ð¾î º¯°æ: {currentLanguage}");
+        Debug.Log($"[Localization] ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½: {currentLanguage}");
     }
 }

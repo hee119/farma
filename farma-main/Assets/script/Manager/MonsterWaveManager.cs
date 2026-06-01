@@ -27,7 +27,7 @@ public class MonsterWaveManager : MonoBehaviour
     List<GameObject> MonsterSpawnPointList = new();
 
     [Header("monsterList")]
-    public List<PrefapInfo> monsterList = new();
+    public List<PrefabInfo> monsterList = new();
 
     [Header("MainCamera")]
     public Camera mainCamera;
@@ -53,7 +53,11 @@ public class MonsterWaveManager : MonoBehaviour
     public Color dayColor = Color.white;
     public Color nightColor = new Color(0.3f, 0.3f, 0.5f);
 
+    public Reroll reroll;
     
+    public PlayerStats playerState;
+    
+    private bool firstDay = true;
     private void Awake()
     {
         if (Instance == null)
@@ -123,9 +127,30 @@ public class MonsterWaveManager : MonoBehaviour
         {
             // 낮
             isNight = false;
+            
             if(ObjectPooling.Instance != null && ObjectPooling.Instance.prefabIsLoaded)
                 ShopManager.Instance.BuyUiUpdate();
             
+            reroll.rerollCost = reroll.defaltRerollCost;
+            reroll.canReroll = true;
+            reroll.text.text = reroll.defaltRerollCost.ToString();
+
+            if (!firstDay)
+            {
+                if (!playerState.playerDead)
+                    Gold.Instance.goldAmount += 150;
+                else
+                    Gold.Instance.goldAmount += 50;
+                
+                Gold.Instance.UpdateGold();
+            }
+            else
+            {
+                firstDay = false;
+            }
+
+
+
             currentTime = 0;
             while (currentTime < dayTime)
             {

@@ -6,21 +6,32 @@ public class Buy : MonoBehaviour
     public List<Item> items = new List<Item>();
     private void OnEnable()
     {
-        foreach (Item item in items)
-        {
-            item.ItemRotation(true);
-        }
-        Time.timeScale = 0;
+        SetItemRotation(true);
+        PauseGame(true);
     }
-    
+
     private void OnDisable()
+    {
+        SetItemRotation(false);
+        ResetShopUI();
+        PauseGame(false);
+    }
+
+    public void SetItemRotation(bool isRotate)
     {
         foreach (Item item in items)
         {
-            item.ItemRotation(false);
+            item.ItemRotation(isRotate);
         }
+    }
 
+    private void PauseGame(bool isPause)
+    {
+        Time.timeScale = isPause ? 0 : 1;
+    }
+
+    private void ResetShopUI()
+    {
         ItemClickManager.Instance.ResetShopUi();
-        Time.timeScale = 1;
     }
 }

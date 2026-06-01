@@ -29,15 +29,15 @@ public class EquipmentManager : MonoBehaviour
             case GameManager.Type.PANTS:
                 break;
             case GameManager.Type.WEAPON:
-                PlayerHatbar.Instance.curentItmePrefapInfo._durability -= 1;
+                PlayerHatbar.Instance.curentItmePrefabInfo._durability -= 1;
                 break;
             case GameManager.Type.TOOL:
-                PlayerHatbar.Instance.curentItmePrefapInfo._durability -= 1;
+                PlayerHatbar.Instance.curentItmePrefabInfo._durability -= 1;
                 break;
         }
         PlayerHatbar.Instance.curentItmeManager.UpdateDurabilityBar();
 
-        if (PlayerHatbar.Instance.curentItmePrefapInfo._durability <= 0)
+        if (PlayerHatbar.Instance.curentItmePrefabInfo._durability <= 0)
         {
             PlayerHatbar.Instance.curentItmeManager.amount = 0;
             PlayerHatbar.Instance.curentItmeManager.UpdateAmount();

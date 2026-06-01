@@ -14,7 +14,9 @@ public class ItemClickManager : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI availableStockText;
     [SerializeField]
-    private LocalizedText localizedText;
+    private LocalizedText availableStocklocalizedText;
+    [SerializeField]
+    private LocalizedText perPiecelocalizedText;
    [SerializeField]
     private Image selectedItemImage;
     [SerializeField]
@@ -29,7 +31,8 @@ public class ItemClickManager : MonoBehaviour
     private BuyUpDown buyUpDown;
     private int _selectedObjectAmount;
     
-    public Sprite soldOut;
+    public Sprite soldOutKo;
+    public Sprite soldOutEn;
     
     public Sprite defaultSprite;
     void Awake()
@@ -72,18 +75,18 @@ public class ItemClickManager : MonoBehaviour
 
     public void AvailableStockTextUpdate(int? _availableStockAmount)
     {
-        Debug.Log(localizedText);
+        Debug.Log(availableStocklocalizedText);
         Debug.Log(availableStockText);
         
         if (_availableStockAmount == null)
         {
             availableStockAmount = 0;
-            availableStockText.text = $"{localizedText.text} :" + " ";
+            availableStockText.text = $"{availableStocklocalizedText.text} :" + " ";
             return;
         }
         
         availableStockAmount = _availableStockAmount.Value;
-        availableStockText.text = $"{localizedText.text} : {availableStockAmount}";
+        availableStockText.text = $"{availableStocklocalizedText.text} : {availableStockAmount}";
     }
 
     public void SelectedObjectImageUpdate(Sprite sprite)
@@ -97,11 +100,11 @@ public class ItemClickManager : MonoBehaviour
     {
         if (price == null)
         {
-            selectedItemPriceText.text = "개당 : " + "";
+            selectedItemPriceText.text = $"{perPiecelocalizedText.text} : ";
             return;
         }
 
-        selectedItemPriceText.text = "개당 : " + price;
+        selectedItemPriceText.text = $"{perPiecelocalizedText.text} : " + price;
     }
     public void BuyButtonClicked()
     {
@@ -109,8 +112,8 @@ public class ItemClickManager : MonoBehaviour
             return;
         
         _selectedObjectAmount = buyUpDown.purchaseQuantity;
-        availableStockAmount -= _selectedObjectAmount;
-        selectedItemPrice = _lastSelectedItemClick.prefapInfo._price * _selectedObjectAmount;
+        _lastSelectedItemClick.availableStockAmount = availableStockAmount;
+        selectedItemPrice = _lastSelectedItemClick.prefabInfo._price * _selectedObjectAmount;
         
         if (selectedItemPrice > Gold.Instance.goldAmount)
             return;
@@ -120,7 +123,7 @@ public class ItemClickManager : MonoBehaviour
         
         for (int i = 0; i < _selectedObjectAmount; i++)
         {
-            ObjectPooling.Instance.b(_lastSelectedItemClick.prefapInfo._id);
+            ObjectPooling.Instance.SpawnAtPlayer(_lastSelectedItemClick.prefabInfo._id);
         }
         _selectedObjectAmount = 0;
         buyUpDown.purchaseQuantity = _selectedObjectAmount;
@@ -134,8 +137,11 @@ public class ItemClickManager : MonoBehaviour
 
         if (availableStockAmount <= 0)
         {
-            _lastSelectedItemClick.transform.localRotation = Quaternion.Euler(0, 0, 3);
-            _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOut;
+            if(GameManager.Instance.currentLanguage == "ko")
+                _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutKo;
+            else if(GameManager.Instance.currentLanguage == "en")
+                _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutEn;
+            
             ResetShopUi();
         }
     }
@@ -145,7 +151,7 @@ public class ItemClickManager : MonoBehaviour
         buyUpDown.purchaseQuantity = 0;
         buyUpDown.PurchaseQuantityTextUpdate(null);
         AvailableStockTextUpdate(null);
-        _lastSelectedMaterialInstancer.ItemUnClicked();
+        _lastSelectedMaterialInstancer?.ItemUnClicked();
         SelectedObjectImageUpdate(defaultSprite);
         SelectedObjectPrice(null);
         _lastSelectedItemClick = null;

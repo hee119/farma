@@ -4,7 +4,17 @@ item_hoe_desc,농경지를 짓습니다.,build farmland.,のうこうちを つ�
 shop_title,상점,shop,a
 buy_Button,구매하기,Buy,a
 sell_Button,판매하기,Sell,a
-Purchase_Quantity,구매수량,Purchase Quantity,a
-Available_Stock,재고,Available Stock,a
+Purchase_Quantity,구매수량,Quantity,a
+Available_Stock,재고,Stock,a
+add,추가하기,add,
 prompt_interact_npc,대화하기,interact,はなす
 npc_shop_hello,어이 물건좀 둘러보고 가라고,"Hey, take a look around the stuff",おい、ものみてってよ。
+game_title,농사하는 할배,Farming grandpa,
+new_game,새 게임,New game,
+continue,이어하기,Continue,
+quit,나가기,Quit,
+buy,구매하기,buy,
+per_piece,개당,Each,
+sell,판매하기,Sell,
+reroll,재입고,reroll,
+Out_of_Rerolls,재입고 횟수 소진,Out of Rerolls,

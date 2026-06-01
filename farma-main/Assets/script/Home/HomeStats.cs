@@ -6,21 +6,21 @@ using UnityEngine.UI;
 
 public class HomeStats : MonoBehaviour
 {
-    private PrefapInfo prefapInfo;
+    private PrefabInfo _prefabInfo;
     public GameObject dieUI;
     public TextMeshProUGUI hpText;
     public Slider hpSlider;
     public void Awake()
     {
-        prefapInfo = GetComponent<PrefapInfo>();
+        _prefabInfo = GetComponent<PrefabInfo>();
         HpUIUpdate(GameManager.Instance.AllStats["Home"].hp);
     }
 
     public void Hit(int damage)
     {
-        prefapInfo._hp -= damage;
-        HpUIUpdate(prefapInfo._hp);
-        if (prefapInfo._hp <= 0)
+        _prefabInfo._hp -= damage;
+        HpUIUpdate(_prefabInfo._hp);
+        if (_prefabInfo._hp <= 0)
         {
             Die();
         }

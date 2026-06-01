@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class PlayerStats : MonoBehaviour
 {
-    private PrefapInfo prefapInfo;
+    private PrefabInfo _prefabInfo;
     public GameObject dieUI;
     public int respawnTime;
     public TextMeshProUGUI respawnTimeText;
@@ -20,7 +20,7 @@ public class PlayerStats : MonoBehaviour
     public Slider hpSlider;
     public void Awake()
     {
-        prefapInfo = GetComponent<PrefapInfo>();
+        _prefabInfo = GetComponent<PrefabInfo>();
         playerMove = GetComponent<PlayerMove>();
         playerCollider = GetComponent<CapsuleCollider>();
         HpUIUpdate(GameManager.Instance.AllStats["Player"].hp);
@@ -28,9 +28,9 @@ public class PlayerStats : MonoBehaviour
 
     public void Hit(int damage)
     {
-        prefapInfo._hp -= damage;
-        HpUIUpdate(prefapInfo._hp);    
-        if (prefapInfo._hp <= 0)
+        _prefabInfo._hp -= damage;
+        HpUIUpdate(_prefabInfo._hp);    
+        if (_prefabInfo._hp <= 0)
         {
             StartCoroutine(Die());
         }
@@ -70,15 +70,15 @@ public class PlayerStats : MonoBehaviour
         dieUI.SetActive(false);
         playerSprite.SetActive(true);
         playerMove.enabled = true;
-        prefapInfo._hp = GameManager.Instance.AllStats["Player"].hp;
-        prefapInfo._attack = GameManager.Instance.AllStats["Player"].attack;
+        _prefabInfo._hp = GameManager.Instance.AllStats["Player"].hp;
+        _prefabInfo._attack = GameManager.Instance.AllStats["Player"].attack;
         playerCollider.enabled = true;
         if (PlayerHatbar.Instance.curentItmeManager.item != null)
         {
             PlayerHatbar.Instance.curentItmeManager.item.SetActive(true); 
         }
 
-        HpUIUpdate(prefapInfo._hp);
+        HpUIUpdate(_prefabInfo._hp);
         playerDead = false;
     }
 

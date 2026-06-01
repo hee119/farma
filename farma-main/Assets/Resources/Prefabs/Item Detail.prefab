@@ -470,6 +470,7 @@ MonoBehaviour:
   availableStockText: {fileID: 5850170024412731139}
   purchaseQuantityTextlocalizedText: {fileID: 7628176493864748007}
   availableStockLocalizedText: {fileID: 8177837409616343327}
+  priceLocalizedText: {fileID: 2477874506236032227}
   a: {fileID: 772039479254444042}
   itemManager: {fileID: 0}
   priceText: {fileID: 8260941681129069377}
@@ -694,6 +695,8 @@ MonoBehaviour:
   _type: 
   _price: 0
   _tileId: 
+  _durability: 0
+  _cropId: 
 --- !u!114 &772039479254444042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1177,6 +1180,7 @@ GameObject:
   - component: {fileID: 6634091281243287187}
   - component: {fileID: 7830222472176148315}
   - component: {fileID: 8260941681129069377}
+  - component: {fileID: 2477874506236032227}
   m_Layer: 5
   m_Name: price
   m_TagString: Untagged
@@ -1303,6 +1307,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2477874506236032227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7688379576133811368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed4e35739ddb7bd4085c39c70ef56af9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: per_piece
+  text: 
 --- !u!1 &8714171583840054573
 GameObject:
   m_ObjectHideFlags: 0
@@ -1314,6 +1332,7 @@ GameObject:
   - component: {fileID: 3468401153004524676}
   - component: {fileID: 7504515879781728962}
   - component: {fileID: 4056384762908313610}
+  - component: {fileID: 142499838737450099}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1440,6 +1459,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &142499838737450099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8714171583840054573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed4e35739ddb7bd4085c39c70ef56af9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: add
+  text: 
 --- !u!1 &9047205561589863886
 GameObject:
   m_ObjectHideFlags: 0
