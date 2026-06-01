@@ -71,6 +71,7 @@ public class CropState : MonoBehaviour
             isStep3Time = TileManager.Instance.farmTiles[Id].farmTileTileData.isStep3Time;
             canHarvestTime = TileManager.Instance.farmTiles[Id].farmTileTileData.canHarvestTime;
             harvestTime = new float[] { isStep1Time, isStep2Time, isStep3Time, canHarvestTime };
+            nextStepCoroutine = StartCoroutine(NextStep());
         }
 
         currentStep = 0;
@@ -78,7 +79,6 @@ public class CropState : MonoBehaviour
         
         cropSr.sprite = step[0];
 
-        nextStepCoroutine = StartCoroutine(NextStep());
     }
 
     public IEnumerator NextStep()

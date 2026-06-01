@@ -196,12 +196,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 62981865}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 472.99997, y: 787, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &62981867
 MonoBehaviour:
@@ -996,11 +996,11 @@ Transform:
   m_GameObject: {fileID: 173603182}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -468.9467, y: -790.77045, z: -6.102463}
+  m_LocalPosition: {x: 4.0532837, y: -3.7704468, z: -6.102463}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &173603184
 MonoBehaviour:
@@ -1845,7 +1845,7 @@ GameObject:
   - component: {fileID: 306181801}
   - component: {fileID: 306181800}
   m_Layer: 5
-  m_Name: Gold
+  m_Name: GoldManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1865,7 +1865,7 @@ RectTransform:
   m_Children:
   - {fileID: 1309220548}
   - {fileID: 1044155174}
-  m_Father: {fileID: 970774116}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -2196,11 +2196,11 @@ Transform:
   m_GameObject: {fileID: 318407722}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 487.00003, y: -247, z: 0}
+  m_LocalPosition: {x: 960, y: 540, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &318407724
 MonoBehaviour:
@@ -2384,6 +2384,7 @@ GameObject:
   - component: {fileID: 325243792}
   - component: {fileID: 325243791}
   - component: {fileID: 325243795}
+  - component: {fileID: 325243796}
   m_Layer: 5
   m_Name: Shop
   m_TagString: Untagged
@@ -2493,6 +2494,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
   items: []
+--- !u!114 &325243796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325243790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b80a9d42e1e416409c0b2b89d802682, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OpenCloseSound
+  openSoundKey: ShopOpen
+  closeSoundKey: ShopClose
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -3567,12 +3582,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 437311312}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 472.99997, y: 787, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &437311314
 MonoBehaviour:
@@ -5041,46 +5056,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8472854637350914125, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}
   m_PrefabInstance: {fileID: 875421905}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &554426856
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 554426857}
-  m_Layer: 0
-  m_Name: Manager..................
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &554426857
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 554426856}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 472.99997, y: 787, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2122498766}
-  - {fileID: 1175317850}
-  - {fileID: 1309075990}
-  - {fileID: 318407723}
-  - {fileID: 1449766087}
-  - {fileID: 437311313}
-  - {fileID: 62981866}
-  - {fileID: 612895871}
-  - {fileID: 173603183}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &581291046 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8472854637350914125, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}
@@ -5316,12 +5291,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 612895870}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 472.99997, y: 787, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &612895872
 MonoBehaviour:
@@ -8809,7 +8784,6 @@ Transform:
   m_Children:
   - {fileID: 989144570}
   - {fileID: 325243794}
-  - {fileID: 306181799}
   - {fileID: 1287919174}
   - {fileID: 1324737317}
   - {fileID: 2130434230}
@@ -10762,9 +10736,13 @@ MonoBehaviour:
   sfxVolume: 1
   sfxList:
   - key: InventoryOpen
-    clip: {fileID: 8300000, guid: e5a92e847c0ca4041a234deb0a362076, type: 3}
+    clip: {fileID: 8300000, guid: 7b6c6f0afdb86274aa357207712fa3b8, type: 3}
   - key: InventoryClose
-    clip: {fileID: 8300000, guid: 1e63bc36ab0bf9747a987957a3e06e56, type: 3}
+    clip: {fileID: 8300000, guid: 8f51d0116dab9054886ecbc1ae54d9bd, type: 3}
+  - key: ShopOpen
+    clip: {fileID: 8300000, guid: c1b866d89d76b8849937cf5a6df0b445, type: 3}
+  - key: ShopClose
+    clip: {fileID: 8300000, guid: b4e6cc558acf7ce41abb139b7e720c84, type: 3}
 --- !u!4 &1148107719
 Transform:
   m_ObjectHideFlags: 0
@@ -10918,11 +10896,11 @@ Transform:
   m_GameObject: {fileID: 1175317848}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -472.49487, y: -787, z: 0}
+  m_LocalPosition: {x: 0.50509644, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1176964793
 PrefabInstance:
@@ -12715,11 +12693,11 @@ Transform:
   m_GameObject: {fileID: 1309075989}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 472.99997, y: 787, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1309075991
 MonoBehaviour:
@@ -14736,7 +14714,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1449766087
 Transform:
   m_ObjectHideFlags: 0
@@ -14746,11 +14724,11 @@ Transform:
   m_GameObject: {fileID: 1449766086}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -482.5254, y: -787.32, z: 34.5}
+  m_LocalPosition: {x: -9.525421, y: -0.32000732, z: 34.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1449766088
 MonoBehaviour:
@@ -14767,7 +14745,8 @@ MonoBehaviour:
   maxMonsters: 30
   monsterCount: 0
   isNight: 0
-  spawnDelay: 0.2
+  daySpawnDelay: 5
+  nightSpawnDelay: 0.1
   nightTime: 40
   dayTime: 30
   currentTime: 0
@@ -14778,13 +14757,6 @@ MonoBehaviour:
   - {fileID: 3467065617957455228, guid: eb9116a2c6ddf4f5495d92b273cb89f7, type: 3}
   mainCamera: {fileID: 330585545}
   globalVolume: {fileID: 832575518}
-  monsterWaveChance: 0
-  monsterWaveWeight: 0.4
-  monsterWaveTriggerThreshold: 0.7
-  monsterWaveWeightIncreaseRate: 0.1
-  minMonsterSpawnCount: 0
-  monsterSpawnIncreaseWaveInterval: 5
-  maxMonsterIncreaseWaveInterval: 10
   dayColor: {r: 1, g: 1, b: 1, a: 1}
   nightColor: {r: 0.5154415, g: 0.56044364, b: 0.9339623, a: 1}
   reroll: {fileID: 420723758}
@@ -1254505,11 +1254477,11 @@ Transform:
   m_GameObject: {fileID: 2122498764}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -466.666, y: -787.32, z: -3.8387}
+  m_LocalPosition: {x: 6.3339844, y: -0.32000732, z: -3.8387}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 554426857}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2130434229
 GameObject:
@@ -1254668,7 +1254640,6 @@ SceneRoots:
   - {fileID: 1089161434}
   - {fileID: 1616652905}
   - {fileID: 970774116}
-  - {fileID: 554426857}
   - {fileID: 1868707024}
   - {fileID: 85865627}
   - {fileID: 1715975834}
@@ -1254677,3 +1254648,13 @@ SceneRoots:
   - {fileID: 1208227322}
   - {fileID: 1148107719}
   - {fileID: 1797256967}
+  - {fileID: 2122498766}
+  - {fileID: 1175317850}
+  - {fileID: 1309075990}
+  - {fileID: 318407723}
+  - {fileID: 1449766087}
+  - {fileID: 437311313}
+  - {fileID: 62981866}
+  - {fileID: 612895871}
+  - {fileID: 173603183}
+  - {fileID: 306181799}

@@ -1,9 +1,9 @@
 ID,NAME,ATTACK,SPEED,HP,TYPE,PRICE,TILEID,DURABILITY,CROPID
 Player,Farmer,20,5,300,,,,,
-Eye1,EYE1,5,10,30,Melee,,,,
-Eye2,EYE2,30,2,15,Ranged,,,,
-Eye3,EYE3,5,1,100,Tank,,,,
-DefaltHoe,Hoe,1,0,0,TOOL,100,,10,
+Eye1,EYE1,5,10,30,Melee,20,,,
+Eye2,EYE2,30,2,15,Ranged,10,,,
+Eye3,EYE3,5,1,100,Tank,30,,,
+DefaltHoe,Hoe,1,0,0,TOOL,100,,20,
 DefaltCarrot,Carrot,1,,,CROP,10,,,
 DefaltCarrotSeed,CarrotSeed,,,,SEED,5,DefaltCarrotTile,,DefaltCarrot
 DefaltPotato,Potato,2,,,CROP,30,,,
@@ -14,7 +14,7 @@ DefaltCabbage,Cabbage,,,2,CROP,60,,,
 DefaltCabbageSeed,CabbageSeed,,,,SEED,70,DefaltCabbageTile,,DefaltCabbage
 DefaltWheat,Wheat,3,,,CROP,80,,,
 DefaltWheatSeed,WheatSeed,,,,SEED,90,DefaltWheatTile,,DefaltWheat
-DefaltStick,WoodStick,10,10,,WEAPON,100,,20,
+DefaltStick,WoodStick,10,10,,WEAPON,100,,500,
 LeatherHelmet,LeatherHelmet,,,10,HELMET,100,,10,
 LeatherArmor,LeatherArmor,,,10,ARMOR,100,,10,
 LeatherLeggings,LeatherLeggings,,,10,PANTS,100,,10,

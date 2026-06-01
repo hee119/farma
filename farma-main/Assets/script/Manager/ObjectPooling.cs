@@ -45,7 +45,6 @@ public class ObjectPooling : MonoBehaviour
         prefabIsLoaded = true;
         player = GameObject.FindGameObjectWithTag("Player");
     }
-
     // =========================
     // POOL SETUP
     // =========================

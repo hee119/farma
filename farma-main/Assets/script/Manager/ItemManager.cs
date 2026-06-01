@@ -17,6 +17,7 @@ public class ItemManager : MonoBehaviour
     private DraggableObject draggableObject;
     public Image image;
     public GameObject item;
+    public PrefabInfo itemPrefab;
     public Slider durabilityBar;
 
     private void Awake()
@@ -62,7 +63,11 @@ public class ItemManager : MonoBehaviour
         tileId = _tildId;
         cropId = _cropId;
         if (type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
+        {
+            itemPrefab = item.GetComponent<PrefabInfo>();
+            UpdateDurabilityBar();
             durabilityBar.gameObject.SetActive(true);
+        }
         else
             durabilityBar.gameObject.SetActive(false);
     }
@@ -77,6 +82,7 @@ public class ItemManager : MonoBehaviour
             draggableObject.myAmount.text = "";
             item.SetActive(false);
             item = null;
+            itemPrefab = null;
             durabilityBar.gameObject.SetActive(false);
             return;
         }
@@ -88,6 +94,9 @@ public class ItemManager : MonoBehaviour
 
     public void UpdateDurabilityBar()
     {
-        durabilityBar.value = PlayerHatbar.Instance.curentItmePrefabInfo._durability / GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmePrefabInfo._id].durability;
+        if (amount <= 0 || itemPrefab == null)
+            return;
+        
+        durabilityBar.value = itemPrefab._durability / GameManager.Instance.AllStats[id].durability;
     }
 }

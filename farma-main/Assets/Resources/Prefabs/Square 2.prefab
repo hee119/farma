@@ -60,6 +60,8 @@ MonoBehaviour:
   _type: 
   _price: 0
   _tileId: 
+  _durability: 0
+  _cropId: 
 --- !u!114 &7985416905229746964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,6 +139,8 @@ MonoBehaviour:
     eyeFollowRange: 0.018
     defaultEyePos: {x: 0, y: 0}
   monsterAttackDistance: 0
+  currentMonsterType: 0
+  bullet: {fileID: 0}
 --- !u!54 &8297823301328178972
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -162,7 +166,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 4
   m_CollisionDetection: 0
 --- !u!1 &2476700222374283581
 GameObject:

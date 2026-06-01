@@ -11,16 +11,13 @@ public class Item : MonoBehaviour
     private PrefabInfo _prefabInfo;
     private GameObject target;
     private bool isPicked = false;
+
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
         itemUi = GetComponent<SpriteRenderer>();
         rect = GetComponent<RectTransform>();
         target = GameObject.FindGameObjectWithTag("Player");
-    }
-
-    private void Start()
-    {
         _prefabInfo = GetComponent<PrefabInfo>();
     }
 
@@ -60,6 +57,7 @@ public class Item : MonoBehaviour
             return;
 
         isPicked = true;
+        _prefabInfo.SetInfo();
         hatbar.CheckEmpty(gameObject);
         gameObject.SetActive(false);
     }

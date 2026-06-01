@@ -110,28 +110,39 @@ public class ItemClickManager : MonoBehaviour
     {
         if(_lastSelectedItemClick == null)
             return;
-        
+    
         _selectedObjectAmount = buyUpDown.purchaseQuantity;
-        _lastSelectedItemClick.availableStockAmount = availableStockAmount;
+    
+        if (_selectedObjectAmount <= 0)
+            return;
+
         selectedItemPrice = _lastSelectedItemClick.prefabInfo._price * _selectedObjectAmount;
-        
+    
         if (selectedItemPrice > Gold.Instance.goldAmount)
             return;
-        
+    
+        // ✅ 재고 부족 체크
+        if (_selectedObjectAmount > availableStockAmount)
+            return;
+
         Gold.Instance.goldAmount -= selectedItemPrice;
         Gold.Instance.UpdateGold();
-        
+    
         for (int i = 0; i < _selectedObjectAmount; i++)
         {
             ObjectPooling.Instance.SpawnAtPlayer(_lastSelectedItemClick.prefabInfo._id);
         }
+
+        // ✅ 재고 차감
+        availableStockAmount -= _selectedObjectAmount;
+
         _selectedObjectAmount = 0;
-        buyUpDown.purchaseQuantity = _selectedObjectAmount;
+        buyUpDown.purchaseQuantity = 0;
         buyUpDown.PurchaseQuantityTextUpdate();
-        
+    
         if (_lastSelectedItemClick != null)
         {
-            _lastSelectedItemClick.AvailableStockAmountUpdate(availableStockAmount);
+            _lastSelectedItemClick.AvailableStockAmountUpdate(availableStockAmount); // ✅ 차감된 값 전달
             AvailableStockTextUpdate(availableStockAmount);
         }
 
@@ -139,9 +150,9 @@ public class ItemClickManager : MonoBehaviour
         {
             if(GameManager.Instance.currentLanguage == "ko")
                 _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutKo;
-            else if(GameManager.Instance.currentLanguage == "en")
+            else
                 _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutEn;
-            
+        
             ResetShopUi();
         }
     }

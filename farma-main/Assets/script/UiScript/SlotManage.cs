@@ -24,7 +24,7 @@ public class SlotManage : MonoBehaviour
 
     public bool EmptySet(PrefabInfo targetItemInfo)
     {
-        if(itemManager.ReturnAmount() < GameManager.Instance.itemMaxAmout[itemManager.type] && itemManager.id == targetItemInfo._id || itemManager.type == GameManager.Type.NONE)
+        if(itemManager.ReturnAmount() < GameManager.Instance.itemMaxAmout[itemManager.type] && itemManager.id == targetItemInfo._id || itemManager.type == GameManager.Type.NONE && string.IsNullOrEmpty(itemManager.id))
             return true;
         
             return false;

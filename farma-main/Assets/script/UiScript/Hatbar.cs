@@ -23,6 +23,14 @@ public class Hatbar : MonoBehaviour
         }
         playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
     }
+
+    public void Start()
+    {
+        
+        ObjectPooling.Instance.SpawnAtPlayer("DefaltHoe");
+        ObjectPooling.Instance.SpawnAtPlayer("DefaltStick");
+        
+    }
     public void CheckEmpty(GameObject targetItem)
     {
         PrefabInfo targetItemInfo = targetItem.GetComponent<PrefabInfo>();
@@ -53,11 +61,12 @@ public class Hatbar : MonoBehaviour
                     Debug.Log(drag);
                     Debug.Log(itemManager);
                     drag.SetMyAmount(itemManager, drag);   
-                    itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId, targetItemInfo._cropId);
-                    itemManager.amount = 1;
                     Item item = targetItem.GetComponent<Item>();
                     itemManager.item = item.item;
+                    itemManager.amount = 1;
+                    itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId, targetItemInfo._cropId);
                     item.ItemInit();
+                    PlayerHatbar.Instance.CurrentItemFind(PlayerHatbar.Instance.hatValue);
                     targetItem.transform.localPosition = Vector3.zero;
                     if (!first)
                     {

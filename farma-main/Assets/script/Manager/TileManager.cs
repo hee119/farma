@@ -79,16 +79,23 @@ public class TileManager : MonoBehaviour
         Vector3 center = new Vector3(cellPos.x + 0.5f, 0.5f, cellPos.y - 0.5f);
         Vector3 halfExtents = new Vector3(0.6f, 1f, 0.6f);
 
-        Collider[] hits = Physics.OverlapBox(
+        Collider[] buildingHits = Physics.OverlapBox(
             center,
             halfExtents,
             Quaternion.identity,
             LayerMask.GetMask("Building")
         );
         
-        if (hits.Length > 0)
+        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        
+        if (buildingHits.Length > 0)
         {
             outLintGameObject.SetActive(false);
+        }
+        else if (Physics.Raycast(ray, Mathf.Infinity, LayerMask.GetMask("CropTile")))
+        {
+            outLintGameObject.SetActive(true);
+            outLintGameObject.transform.position = new Vector3(cellPos.x + 0.5f, -0.31f, cellPos.y - 0.5f);
         }
         else
         {
@@ -171,7 +178,7 @@ public class TileManager : MonoBehaviour
                     {
                         crop.GetSeedUi();
                     }
-                    targetObj.Init("FarmLand");
+                    cropState.Init("FarmLand");
                     // 설치하자마자 수확하는것 방지
                     lastCellPos = cellPos;
                 }
