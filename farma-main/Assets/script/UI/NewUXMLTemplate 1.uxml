@@ -1,0 +1,177 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ui="UnityEngine.UIElements"
+         xmlns:uie="UnityEditor.UIElements"
+         noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd"
+         editor-extension-mode="False">
+
+    <ui:VisualElement name="SoundSettingsPanel"
+                      style="width: 1500px;
+                             height: 1000px;
+                             background-color: rgba(25,25,25,0.95);
+                             align-self: center;
+                             padding: 20px;
+                             border-radius: 10px;">
+
+        <ui:Label text="Sound Settings"
+                  name="TitleLabel"
+                  style="font-size: 40px;
+                         color: white;
+                         -unity-font-style: bold;
+                         -unity-text-align: middle-center;
+                         margin-bottom: 50px;" />
+
+        <!-- MASTER -->
+        <ui:VisualElement style="flex-direction: row;
+                                 justify-content: center;
+                                 align-items: center;
+                                 margin-bottom: 40px;">
+
+            <ui:Label text="Master"
+                      style="width: 150px;
+                             color: white;
+                             font-size: 28px;
+                             -unity-font-style: bold;
+                             -unity-text-align: middle-center;" />
+
+            <ui:Button name="MasterPlusButton"
+                       text="+"
+                       style="width: 60px;
+                              height: 60px;
+                              font-size: 32px;
+                              -unity-font-style: bold;
+                              margin-right: 10px;" />
+
+            <ui:IntegerField name="MasterValue"
+                             value="100"
+                             style="width: 100px;
+                                    margin-right: 15px;" />
+
+            <ui:Slider name="MasterSlider"
+                       low-value="0"
+                       high-value="100"
+                       value="100"
+                       style="width: 700px;" />
+
+            <ui:Button name="MasterMinusButton"
+                       text="-"
+                       style="width: 60px;
+                              height: 60px;
+                              font-size: 32px;
+                              -unity-font-style: bold;
+                              margin-left: 10px;" />
+
+        </ui:VisualElement>
+
+        <!-- BGM -->
+        <ui:VisualElement style="flex-direction: row;
+                                 justify-content: center;
+                                 align-items: center;
+                                 margin-bottom: 40px;">
+
+            <ui:Label text="BGM"
+                      style="width: 150px;
+                             color: white;
+                             font-size: 28px;
+                             -unity-font-style: bold;
+                             -unity-text-align: middle-center;" />
+
+            <ui:Button name="BGMPlusButton"
+                       text="+"
+                       style="width: 60px;
+                              height: 60px;
+                              font-size: 32px;
+                              -unity-font-style: bold;
+                              margin-right: 10px;" />
+
+            <ui:IntegerField name="BGMValue"
+                             value="100"
+                             style="width: 100px;
+                                    margin-right: 15px;" />
+
+            <ui:Slider name="BGMSlider"
+                       low-value="0"
+                       high-value="100"
+                       value="100"
+                       style="width: 600px;" />
+
+            <ui:Button name="BGMMinusButton"
+                       text="-"
+                       style="width: 60px;
+                              height: 60px;
+                              font-size: 32px;
+                              -unity-font-style: bold;
+                              margin-left: 10px;
+                              margin-right: 10px;" />
+
+            <ui:Button name="BGMOffButton"
+                       text="OFF"
+                       style="width: 100px;
+                              height: 40px;
+                              background-color: rgb(180,40,40);
+                              color: white;
+                              border-radius: 4px;
+                              -unity-font-style: bold;" />
+
+        </ui:VisualElement>
+
+        <!-- SFX -->
+        <ui:VisualElement style="flex-direction: row;
+                                 justify-content: center;
+                                 align-items: center;
+                                 margin-bottom: 80px;">
+
+            <ui:Label text="SFX"
+                      style="width: 150px;
+                             color: white;
+                             font-size: 28px;
+                             -unity-font-style: bold;
+                             -unity-text-align: middle-center;" />
+
+            <ui:Button name="SFXPlusButton"
+                       text="+"
+                       style="width: 60px;
+                              height: 60px;
+                              font-size: 32px;
+                              -unity-font-style: bold;
+                              margin-right: 10px;" />
+
+            <ui:IntegerField name="SFXValue"
+                             value="100"
+                             style="width: 100px;
+                                    margin-right: 15px;" />
+
+            <ui:Slider name="SFXSlider"
+                       low-value="0"
+                       high-value="100"
+                       value="100"
+                       style="width: 700px;" />
+
+            <ui:Button name="SFXMinusButton"
+                       text="-"
+                       style="width: 60px;
+                              height: 60px;
+                              font-size: 32px;
+                              -unity-font-style: bold;
+                              margin-left: 10px;" />
+
+        </ui:VisualElement>
+
+        <!-- Close Button -->
+        <ui:VisualElement style="align-items: center;">
+
+            <ui:Button name="CloseButton"
+                       text="Close"
+                       style="width: 250px;
+                              height: 60px;
+                              background-color: rgb(70,70,70);
+                              color: white;
+                              border-radius: 6px;
+                              -unity-font-style: bold;
+                              margin-top: 250px;
+                              font-size: 24px;" />
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>
