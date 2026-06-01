@@ -3,7 +3,8 @@ using UnityEngine.InputSystem;
 public class InventoryUi : MonoBehaviour
 {
     public GameObject inventory;
-    void Start()
+
+    public void Start()
     {
         inventory.SetActive(false);
     }

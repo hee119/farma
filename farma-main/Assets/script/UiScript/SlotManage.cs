@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 public class SlotManage : MonoBehaviour
 {
-    public GameObject slotOutLine { get; set; }
+    public GameObject slotOutLine;
     public bool isSelected { get; set; }
     
     public GameObject itemManagerObject;
@@ -14,6 +14,10 @@ public class SlotManage : MonoBehaviour
     {
         if(slotOutLine == null)
         slotOutLine = transform.GetChild(0).gameObject;
+        if(slotOutLine == null)
+        {
+            Debug.LogError(this);
+        }
         isSelected = false;
         SetItemManager();
     }

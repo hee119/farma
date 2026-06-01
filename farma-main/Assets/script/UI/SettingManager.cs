@@ -6,7 +6,11 @@ public class SettingManager : MonoBehaviour
     public GameObject SettingObj;
     void Awake()
     {
-        if (Instance == null) Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(this);
+        }
         else Destroy(gameObject);
     }
 

@@ -144,7 +144,6 @@ public class set : MonoBehaviour
         float bgm = bgmValue.value / 100f;
         float sfx = sfxValue.value / 100f;
 
-        // ¿˙¿Â
         PlayerPrefs.SetInt("MasterVolume", masterValue.value);
         PlayerPrefs.SetInt("BGMVolume", bgmValue.value);
         PlayerPrefs.SetInt("SFXVolume", sfxValue.value);
@@ -153,6 +152,12 @@ public class set : MonoBehaviour
         if (BgmSoundManager.Instance != null)
         {
             BgmSoundManager.Instance.SetVolume(master * bgm);
+        }
+
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.SetMasterVolume(master);
+            SFXManager.Instance.SetSFXVolume(sfx);
         }
     }
 

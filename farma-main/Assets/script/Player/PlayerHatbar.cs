@@ -10,6 +10,7 @@ public class PlayerHatbar : MonoBehaviour
     public static PlayerHatbar Instance { get; private set; }
 
     Hatbar hatbar = null;
+    [SerializeField]
     List<SlotManage> slotManages = new List<SlotManage>();
 
     [SerializeField]
@@ -22,27 +23,36 @@ public class PlayerHatbar : MonoBehaviour
 
     private void Awake()
     {
-        // ⭐ 싱글톤 로직
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
-        // DontDestroyOnLoad(gameObject); // 필요하면 켜
 
-        hatbar = GameObject.FindWithTag("hatbar").GetComponent<Hatbar>();
+        var hatbarObj = GameObject.FindWithTag("hatbar");
+        Debug.Log("hatbarObj: " + hatbarObj); // null이면 여기가 문제
+        hatbar = hatbarObj.GetComponent<Hatbar>();
+        Debug.Log("hatbar: " + hatbar);
     }
 
     void Start()
     {
-        for(int i = 0; i < hatbar.SlotList.Count; i++)
+        if (hatbar == null)
         {
-            slotManages.Add(hatbar.SlotList[i].GetComponent<SlotManage>());
+            Debug.LogError("hatbar를 찾지 못했습니다! 태그 확인하세요.");
+            return;
         }
 
-        slotManages[0].slotOutLine.GetComponent<Image>().color = new Color(98f/255f,98f/255f,98f/255f,231f/255f);
+        for (int i = 0; i < hatbar.SlotList.Count; i++)
+        {
+            var slot = hatbar.SlotList[i].GetComponent<SlotManage>();
+            if (slot == null)
+                Debug.LogError($"SlotList[{i}]에 SlotManage 컴포넌트가 없습니다!");
+            slotManages.Add(slot);
+        }
+
+        slotManages[0].slotOutLine.GetComponent<Image>().color = new Color(98f / 255f, 98f / 255f, 98f / 255f, 231f / 255f);
         CurrentItemFind(hatValue);
     }
 
@@ -60,7 +70,11 @@ public class PlayerHatbar : MonoBehaviour
         {
             slotManages[i].isSelected = false;
             if (!slotManages[i].isSelected)
-                slotManages[i].slotOutLine.GetComponent<Image>().color = new Color(98f / 255f, 98f / 255f, 98f / 255f, 231f / 255f);
+            {
+                Debug.Log(i);
+                if(slotManages[i].slotOutLine != null)
+                    slotManages[i].slotOutLine.GetComponent<Image>().color = new Color(98f / 255f, 98f / 255f, 98f / 255f, 231f / 255f);
+            }
         }
 
         hatValue = context;

@@ -23,8 +23,7 @@ public class ShopManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            // �ʿ��ϴٸ� ���� �ٲ� �ı����� �ʰ� ����
-            // DontDestroyOnLoad(gameObject); 
+            DontDestroyOnLoad(gameObject); 
         }
         else
         {
