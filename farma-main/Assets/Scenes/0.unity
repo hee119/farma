@@ -488,6 +488,7 @@ MonoBehaviour:
   _speed: 5.85
   playerRb: {fileID: 0}
   tilemap: {fileID: 1503105229}
+  monsterPushForce: 1
 --- !u!224 &105685586 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3431018974941178782, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
@@ -612,7 +613,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -2586,7 +2587,7 @@ Camera:
   far clip plane: 1000
   field of view: 60.000004
   orthographic: 1
-  orthographic size: 6.875
+  orthographic size: 5.625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -11011,6 +11012,14 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: c1b866d89d76b8849937cf5a6df0b445, type: 3}
   - key: ShopClose
     clip: {fileID: 8300000, guid: b4e6cc558acf7ce41abb139b7e720c84, type: 3}
+  - key: PurchaseSucsses
+    clip: {fileID: 8300000, guid: 9fb00fa2d2de646b694a11ffa4afa889, type: 3}
+  - key: PurchaseFail
+    clip: {fileID: 8300000, guid: 94e545950afb94cae80b92488f42da4c, type: 3}
+  - key: RerollSound
+    clip: {fileID: 8300000, guid: c82faf5651b004fac8ff49b6b00dd504, type: 3}
+  - key: RerollFailed
+    clip: {fileID: 8300000, guid: 738ac5248cc344ab28500f330e24cd39, type: 3}
 --- !u!4 &1148107719
 Transform:
   m_ObjectHideFlags: 0

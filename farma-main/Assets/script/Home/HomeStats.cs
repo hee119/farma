@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -14,6 +15,7 @@ public class HomeStats : MonoBehaviour
     {
         _prefabInfo = GetComponent<PrefabInfo>();
         HpUIUpdate(GameManager.Instance.AllStats["Home"].hp);
+        StartCoroutine(HpRegen());
     }
 
     public void Hit(int damage)
@@ -26,6 +28,21 @@ public class HomeStats : MonoBehaviour
         }
     }
 
+    public IEnumerator HpRegen()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(1f);
+            
+            _prefabInfo._hp = Mathf.Min(
+                _prefabInfo._hp + 30,
+                GameManager.Instance.AllStats["Home"].hp
+            );
+
+            HpUIUpdate(_prefabInfo._hp);
+        }
+    }
+    
     public void Die()
     {
         dieUI.SetActive(true);

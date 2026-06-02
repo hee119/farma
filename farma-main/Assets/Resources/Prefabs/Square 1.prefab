@@ -157,8 +157,10 @@ MonoBehaviour:
     eyeFollowRange: 0.029
     defaultEyePos: {x: 0.172, y: -0.267}
   monsterAttackDistance: 0
+  pushForce: 1
   currentMonsterType: 0
   bullet: {fileID: 0}
+  pushDamping: 5
 --- !u!54 &8297823301328178972
 Rigidbody:
   m_ObjectHideFlags: 0

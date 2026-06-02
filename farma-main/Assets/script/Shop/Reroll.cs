@@ -32,11 +32,16 @@ public class Reroll : MonoBehaviour
             Gold.Instance.UpdateGold();
             rerollCost = Mathf.RoundToInt(rerollCost * 1.2f);
             text.text = rerollCost.ToString();
+            SFXManager.Instance.Play("RerollSound");
 
             if (maxRerollCost < rerollCost)
             {
                 text.GetComponent<LocalizedText>().UpdateText();
             }
+        }
+        else
+        {
+            SFXManager.Instance.Play("RerollFailed");
         }
     }
 }

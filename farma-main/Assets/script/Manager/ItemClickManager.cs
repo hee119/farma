@@ -108,25 +108,35 @@ public class ItemClickManager : MonoBehaviour
     }
     public void BuyButtonClicked()
     {
-        if(_lastSelectedItemClick == null)
-            return;
-    
+        bool purchaseFail = false;
+        
+        if(_lastSelectedItemClick == null) purchaseFail = true;
+        
         _selectedObjectAmount = buyUpDown.purchaseQuantity;
     
         if (_selectedObjectAmount <= 0)
-            return;
-
+            purchaseFail = true;
+        
         selectedItemPrice = _lastSelectedItemClick.prefabInfo._price * _selectedObjectAmount;
     
         if (selectedItemPrice > Gold.Instance.goldAmount)
-            return;
-    
+            purchaseFail = true;
+
         // ✅ 재고 부족 체크
         if (_selectedObjectAmount > availableStockAmount)
-            return;
+            purchaseFail = true;
 
+        if (purchaseFail)
+        {
+            SFXManager.Instance.Play("PurchaseFail");
+            return;
+        }
+        
         Gold.Instance.goldAmount -= selectedItemPrice;
         Gold.Instance.UpdateGold();
+        
+        // 구매 성공 효과음
+        SFXManager.Instance.Play("PurchaseSucsses");
     
         for (int i = 0; i < _selectedObjectAmount; i++)
         {
