@@ -20,6 +20,7 @@ public class PrefabInfo : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Sprite defaultImageSprite;
     private Sprite defaultRendererSprite;
+    
     private void Awake()
     {
         _image = GetComponent<Image>();

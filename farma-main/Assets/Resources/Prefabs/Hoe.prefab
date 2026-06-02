@@ -349,6 +349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8c091182e43e42808be5691c041ee59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemClick
+  availableStock: {fileID: 0}
 --- !u!114 &8288577107657668514
 MonoBehaviour:
   m_ObjectHideFlags: 0

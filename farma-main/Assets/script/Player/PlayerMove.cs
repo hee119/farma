@@ -14,15 +14,17 @@ public class PlayerMove : MonoBehaviour
     public Tilemap tilemap;
     private CustomTile tile;
     private PrefabInfo playerInfo;
-    void Awake()
-    {
-        playerInfo = GetComponent<PrefabInfo>();
+
+void Awake()
+{
+
+    playerInfo = GetComponent<PrefabInfo>();
         playerRb = GetComponent<Rigidbody>();
         if (GameManager.Instance != null)
         {
             SetSpeed();
         }
-    }
+}
     
     void FixedUpdate()
     {

@@ -14,7 +14,7 @@ public class PlayerStats : MonoBehaviour
     public GameObject playerSprite;
     public PlayerMove playerMove;
     public bool playerDead;
-    public CapsuleCollider playerCollider;
+    public BoxCollider playerCollider;
     public List<GearSlot> gearSlots = new List<GearSlot>();
     public TextMeshProUGUI hpText;
     public Slider hpSlider;
@@ -22,7 +22,7 @@ public class PlayerStats : MonoBehaviour
     {
         _prefabInfo = GetComponent<PrefabInfo>();
         playerMove = GetComponent<PlayerMove>();
-        playerCollider = GetComponent<CapsuleCollider>();
+        playerCollider = GetComponent<BoxCollider>();
         HpUIUpdate(GameManager.Instance.AllStats["Player"].hp);
     }
 
