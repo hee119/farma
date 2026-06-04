@@ -111,14 +111,14 @@ public class MonsterWaveManager : MonoBehaviour
         {
             // 🌞 낮
             isNight = false;
-
-            if (DataManager.Instance.loadedFromSave)
-            {
-                DataManager.Instance.loadedFromSave = false;
-            }
-            else if (ObjectPooling.Instance != null && ObjectPooling.Instance.prefabIsLoaded)
+            
+            if(DataManager.Instance.isFirstLoad || !DataManager.Instance.loadedFromSave)
             {
                 ShopManager.Instance.BuyUiUpdate();
+            }
+            else
+            {
+                DataManager.Instance.isFirstLoad = false;
             }
 
             reroll.rerollCost = reroll.defaltRerollCost;

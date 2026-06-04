@@ -17,6 +17,7 @@ TagManager:
   - Weapon
   - Home
   - Building
+  - Unit
   layers:
   - Default
   - TransparentFX

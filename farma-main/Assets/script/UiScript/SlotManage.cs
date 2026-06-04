@@ -33,6 +33,9 @@ public class SlotManage : MonoBehaviour
 
     public int SetItemManager()
     {
+        itemManagerObject = null;
+        itemManager = null;
+
         foreach (Transform child in transform)
         {
             if (child.CompareTag("ItemUi"))
@@ -41,7 +44,19 @@ public class SlotManage : MonoBehaviour
                 break;
             }
         }
+
+        if (itemManagerObject == null)
+        {
+            return -1; // 🔥 중요
+        }
+
         itemManager = itemManagerObject.GetComponent<ItemManager>();
+
+        if (itemManager == null)
+        {
+            return -1;
+        }
+
         return itemManager.transform.GetSiblingIndex();
     }
 }

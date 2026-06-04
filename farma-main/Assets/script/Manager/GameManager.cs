@@ -116,6 +116,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(1);
         DataManager.Instance.loadedFromSave = true;
+        DataManager.Instance.isFirstLoad = false;
         yield return null;
         DataManager.Instance.Load();
 
@@ -125,6 +126,19 @@ public class GameManager : MonoBehaviour
     // GameManager AutoSaveRoutine 수정
     public IEnumerator AutoSaveRoutine()
     {
+        yield return new WaitUntil(() =>
+            DataManager.Instance != null &&
+            ObjectPooling.Instance != null &&
+        !DataManager.Instance.isLoading
+        );
+        
+        if (DataManager.Instance.loadedFromSave == false)
+        {
+            ObjectPooling.Instance.SpawnAtPlayer("DefaltHoe");
+            ObjectPooling.Instance.SpawnAtPlayer("DefaltStick");
+            Debug.Log("bbb");
+        }
+
         while (true)
         {
             yield return new WaitForSecondsRealtime(1f);

@@ -3,13 +3,15 @@ using System.IO;
 using UnityEngine;
 using System.Linq;
 using NUnit.Framework;
+using UnityEngine.UI;
 
 public class DataManager : MonoBehaviour
 {
     public static DataManager Instance;
     private string path;
     public bool isLoading = true;
-    public bool loadedFromSave = true;
+    public bool loadedFromSave = false;
+    public bool isFirstLoad = true;
     void Awake()
     {
         if (Instance == null)
@@ -104,7 +106,25 @@ public class DataManager : MonoBehaviour
             data.shopData.Add(shopData);
         }
         
+        //Inventory
         
+            data.inventoryData = new List<InventoryData>();
+
+            Hatbar hatbar = FindAnyObjectByType<Hatbar>();
+            for (int i = 0; i < hatbar.SlotList.Count; i++)
+            {
+                hatbar.slotManages[i].SetItemManager();
+                InventoryData inventoryData = new InventoryData
+                {
+                    currentSlot = PlayerHatbar.Instance.hatValue,
+                    id = hatbar.slotManages[i].itemManager.id,
+                    amount = hatbar.slotManages[i].itemManager.amount,
+                };
+                data.inventoryData.Add(inventoryData);
+                Debug.Log(inventoryData.id);
+            }
+            
+        data.isFirstLoad = isFirstLoad;
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
         Debug.Log("저장완료");
@@ -176,7 +196,6 @@ public class DataManager : MonoBehaviour
             }
         }
 
-
         List<int> array = new();
         for (int i = 0; i < data.shopData[0].rand; i++)
         {
@@ -185,7 +204,30 @@ public class DataManager : MonoBehaviour
         ShopManager.Instance.ItemUpdateLoad(array);
         ShopManager.Instance.buyShop.ItemUiUpdate();
         
+        //Inventory
+        Hatbar hatbar = FindAnyObjectByType<Hatbar>();
+        if (data.inventoryData.Count >= 1)
+        {
+            for (int i = 0; i < hatbar.SlotList.Count; i++)
+            {
+                if (string.IsNullOrEmpty(data.inventoryData[i].id))
+                    continue;
+
+                Item item = ObjectPooling.Instance.a(data.inventoryData[i].id, new Vector3(10000, 10000, 10000)).gameObject.GetComponent<Item>();
+                hatbar.slotManages[i].itemManager.item = item.item;
+                item.ItemInit();
+                item.GetComponent<PooledObject>().DestroyObj();
+                hatbar.slotManages[i].itemManager.id = data.inventoryData[i].id;
+                hatbar.slotManages[i].itemManager.amount = data.inventoryData[i].amount;
+                hatbar.slotManages[i].itemManager.image.sprite = item.GetComponent<Image>().sprite;
+                hatbar.slotManages[i].itemManager.image.enabled = true;
+                hatbar.slotManages[i].itemManager.SetType(data.inventoryData[i].id, GameManager.Instance.AllStats[data.inventoryData[i].id].type,GameManager.Instance.AllStats[data.inventoryData[i].id].tileId, GameManager.Instance.AllStats[data.inventoryData[i].id].cropId);
+            }
+        }
+
+        PlayerHatbar.Instance.CurrentItemFind(data.inventoryData[0].currentSlot);
         
+        isFirstLoad = data.isFirstLoad;
         isLoading = false;
     }
     
@@ -196,13 +238,13 @@ public class DataManager : MonoBehaviour
 public class SaveData
 {
     public int gold;
-
+    public bool isFirstLoad = true;
     public PlayerData player;
     public List<MonsterData> monsters = new List<MonsterData>();
     public HomeData home;
     public List<TileData> tiles = new List<TileData>();
     public List<ShopData> shopData;
-    public int firstLoad;
+    public List<InventoryData> inventoryData = new List<InventoryData>();
 }
 
 [System.Serializable]
@@ -245,4 +287,12 @@ public class ShopData
     public int rand;
     public string id;
     public int availableStock;
+}
+
+[System.Serializable]
+public class InventoryData
+{
+    public int currentSlot;
+    public string id;
+    public int amount;
 }

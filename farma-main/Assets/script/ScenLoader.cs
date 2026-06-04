@@ -10,6 +10,7 @@ public class ScenLoader : MonoBehaviour
     {
         Time.timeScale = 1;
         DataManager.Instance.loadedFromSave = false;
+        DataManager.Instance.isFirstLoad = true;
         StartCoroutine(GameManager.Instance.AutoSaveRoutine());
         SceneManager.LoadScene(nextSceneIndex);
     }

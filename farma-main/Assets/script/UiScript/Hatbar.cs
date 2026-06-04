@@ -24,13 +24,7 @@ public class Hatbar : MonoBehaviour
         playerHatbar = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerHatbar>();
     }
 
-    public void Start()
-    {
-        
-        ObjectPooling.Instance.SpawnAtPlayer("DefaltHoe");
-        ObjectPooling.Instance.SpawnAtPlayer("DefaltStick");
-        
-    }
+
     public void CheckEmpty(GameObject targetItem)
     {
         PrefabInfo targetItemInfo = targetItem.GetComponent<PrefabInfo>();
