@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Lobby.unity
     guid: 1b111db20df67244a8489913b54aac9f
   - enabled: 1
-    path: Assets/Scenes/0.unity
+    path: Assets/Scenes/GameScene.unity
     guid: c6cbb6b2195e048c993b7ccc5961d90a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

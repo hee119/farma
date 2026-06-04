@@ -1,0 +1,248 @@
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using System.Linq;
+using NUnit.Framework;
+
+public class DataManager : MonoBehaviour
+{
+    public static DataManager Instance;
+    private string path;
+    public bool isLoading = true;
+    public bool loadedFromSave = true;
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+        
+        path = Application.persistentDataPath + "/save.json";
+    }
+
+    public void Save()
+    {
+        
+        SaveData data = new SaveData();
+        
+        //===========Gold===========
+        data.gold = Gold.Instance.goldAmount;
+        
+        //===========Player===========
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        PrefabInfo playerInfo = player.GetComponent<PrefabInfo>();
+        data.player = new PlayerData
+        {
+            hp = playerInfo._hp,
+            speed = playerInfo._speed,
+            attack = playerInfo._attack,
+            spawnVec = player.transform.position,
+        };
+        
+        //===========Monster===========
+        GameObject[] monsters = GameObject.FindGameObjectsWithTag("Monster");
+        data.monsters = new List<MonsterData>();
+        foreach (GameObject monster in monsters)
+        {
+            PrefabInfo monsterInfo =  monster.GetComponent<PrefabInfo>();
+            data.monsters.Add(new MonsterData
+            {
+                id = monsterInfo._id,
+                hp = monsterInfo._hp,
+                spawnVec = new Vector3(monster.transform.position.x,monster.transform.position.y,monster.transform.position.z)
+            }); 
+        }
+        //===========Home===========
+        GameObject home = GameObject.FindGameObjectWithTag("Home");
+        PrefabInfo homeInfo = home.GetComponent<PrefabInfo>();
+        data.home = new HomeData
+        {
+            hp = homeInfo._hp,
+        };
+        
+        //===========Tiles===========
+        GameObject[] tiles = GameObject.FindGameObjectsWithTag("farmland")
+            .Concat(GameObject.FindGameObjectsWithTag("crop"))
+            .ToArray();        
+        
+        data.tiles = new List<TileData>();
+        
+        foreach (GameObject tile in tiles)
+        {
+            CropState tileInfo =  tile.GetComponent<CropState>();
+            data.tiles.Add(new TileData
+                {
+                    id = tileInfo.Id,
+                    currentTime = tileInfo.currentTime,
+                    currentStep = tileInfo.currentStep,
+                    spawnVec = tile.transform.position,
+                }
+                );
+        }
+
+        //===========Shop===========
+        data.shopData = new List<ShopData>();
+
+        for (int i = 0; i < ShopManager.Instance.buyShop.items.Count; i++)
+        {
+            ItemClick targetItem = ShopManager.Instance.buyShop.items[i].GetComponent<ItemClick>();
+
+            ShopData shopData = new ShopData
+            {
+                id = ShopManager.Instance.buyShop.items[i]._prefabInfo._id,
+                availableStock = targetItem.availableStockAmount,
+                rand = ShopManager.Instance.rand
+            };
+            Debug.Log(shopData.id);
+            Debug.Log(shopData.availableStock);
+            Debug.Log(shopData.rand);
+            data.shopData.Add(shopData);
+        }
+        
+        
+        string json = JsonUtility.ToJson(data);
+        File.WriteAllText(path, json);
+        Debug.Log("저장완료");
+    }
+
+    public void Load()
+    {
+        isLoading = true;
+        if (!File.Exists(path))
+        {
+            Debug.Log("세이브 파일 없음");
+            return;
+        }
+
+        string json = File.ReadAllText(path);
+        SaveData data = JsonUtility.FromJson<SaveData>(json);
+        Debug.Log("shopData count: " + (data.shopData == null ? "null" : data.shopData.Count.ToString()));
+
+        // ================= GOLD =================
+        Gold.Instance.goldAmount = data.gold;
+        Gold.Instance.UpdateGold();
+
+        // ================= PLAYER =================
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        PrefabInfo playerInfo = player.GetComponent<PrefabInfo>();
+
+        playerInfo._hp = data.player.hp;
+        playerInfo._speed = data.player.speed;
+        playerInfo._attack = data.player.attack;
+
+        player.transform.position = data.player.spawnVec;
+
+        // ================= MONSTERS =================
+        for (int i = 0; i < data.monsters.Count; i++)
+        {
+            PrefabInfo monsterInfo = ObjectPooling.Instance.a(data.monsters[i].id, data.monsters[i].spawnVec).gameObject.GetComponent<PrefabInfo>();
+            monsterInfo._hp = data.monsters[i].hp;
+            monsterInfo._id = data.monsters[i].id;
+        }
+
+        // ================= Home =================
+        GameObject home = GameObject.FindGameObjectWithTag("Home");
+        PrefabInfo homeInfo = home.GetComponent<PrefabInfo>();
+        
+        homeInfo._hp = data.home.hp;
+        
+        // ================= Tile =================
+        for (int i = 0; i < data.tiles.Count; i++)
+        {
+            CropState tile = ObjectPooling.Instance.a(data.tiles[i].id, data.tiles[i].spawnVec).gameObject.GetComponent<CropState>();
+            tile.Init(data.tiles[i].id, data.tiles[i].currentTime, data.tiles[i].currentStep);
+        }
+        
+        //===========Shop===========
+        ShopManager.Instance.rand = data.shopData[0].rand;
+
+        int count = 0;
+        for (int i = 0; i < data.shopData[0].rand; i++)
+        {
+            for (int j = 0; j < ShopManager.Instance._items.Length; j++)
+            {
+                if (ShopManager.Instance._items[j] == data.shopData[i].id)
+                {
+                    (ShopManager.Instance._items[j] , ShopManager.Instance._items[count]) = (ShopManager.Instance._items[count], ShopManager.Instance._items[j]);
+                    count++;
+                    break;
+                }
+            
+            }
+        }
+
+
+        List<int> array = new();
+        for (int i = 0; i < data.shopData[0].rand; i++)
+        {
+            array.Add(data.shopData[i].availableStock);
+        }
+        ShopManager.Instance.ItemUpdateLoad(array);
+        ShopManager.Instance.buyShop.ItemUiUpdate();
+        
+        
+        isLoading = false;
+    }
+    
+}
+
+
+[System.Serializable]
+public class SaveData
+{
+    public int gold;
+
+    public PlayerData player;
+    public List<MonsterData> monsters = new List<MonsterData>();
+    public HomeData home;
+    public List<TileData> tiles = new List<TileData>();
+    public List<ShopData> shopData;
+    public int firstLoad;
+}
+
+[System.Serializable]
+public class PlayerData
+{
+    public Vector3 spawnVec;
+
+    public float hp;
+    public float speed;
+    public int attack;
+}
+
+[System.Serializable]
+public class MonsterData
+{
+    public string id;
+    public float hp;
+    
+    public Vector3 spawnVec;
+}
+
+[System.Serializable]
+public class HomeData
+{
+    public float hp;
+}
+
+[System.Serializable]
+public class TileData
+{
+    public string id;
+    public float currentTime;
+    public int currentStep;
+    public Vector3 spawnVec;
+}
+
+[System.Serializable]
+public class ShopData
+{
+    public int rand;
+    public string id;
+    public int availableStock;
+}

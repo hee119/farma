@@ -11,16 +11,20 @@ public class HomeStats : MonoBehaviour
     public GameObject dieUI;
     public TextMeshProUGUI hpText;
     public Slider hpSlider;
+    public bool homeDead = false;
     public void Awake()
     {
         _prefabInfo = GetComponent<PrefabInfo>();
-        HpUIUpdate(GameManager.Instance.AllStats["Home"].hp);
+        HpUIUpdate(_prefabInfo._hp);
         StartCoroutine(HpRegen());
     }
 
     public void Hit(int damage)
     {
+        Debug.Log("hit");
+       
         _prefabInfo._hp -= damage;
+        Debug.Log(_prefabInfo._hp);
         HpUIUpdate(_prefabInfo._hp);
         if (_prefabInfo._hp <= 0)
         {
@@ -45,8 +49,10 @@ public class HomeStats : MonoBehaviour
     
     public void Die()
     {
+        homeDead = true;
         dieUI.SetActive(true);
         gameObject.SetActive(false);
+        Time.timeScale = 0;
     }
     
     public void HpUIUpdate(float hp)

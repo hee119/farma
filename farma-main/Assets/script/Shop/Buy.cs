@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Buy : MonoBehaviour
 {
@@ -33,5 +34,21 @@ public class Buy : MonoBehaviour
     private void ResetShopUI()
     {
         ItemClickManager.Instance.ResetShopUi();
+    }
+
+    public void ItemUiUpdate()
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i].GetComponent<ItemClick>().availableStockAmount <= 0)
+            {
+                if(GameManager.Instance.currentLanguage == "ko")
+                    items[i].GetComponent<Image>().sprite = ItemClickManager.Instance.soldOutKo;
+                else
+                    items[i].GetComponent<Image>().sprite = ItemClickManager.Instance.soldOutKo;
+        
+                ItemClickManager.Instance.ResetShopUi();
+            }
+        }
     }
 }

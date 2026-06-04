@@ -322,6 +322,7 @@ MonoBehaviour:
   AllStatURL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv
   csvText: 
   currentLanguage: ko
+  isDataReady: 0
 --- !u!4 &85865627
 Transform:
   m_ObjectHideFlags: 0
@@ -488,7 +489,6 @@ MonoBehaviour:
   _speed: 5.85
   playerRb: {fileID: 0}
   tilemap: {fileID: 1503105229}
-  monsterPushForce: 1
 --- !u!224 &105685586 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3431018974941178782, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
@@ -7167,98 +7167,6 @@ MonoBehaviour:
   slotOutLine: {fileID: 0}
   itemManagerObject: {fileID: 0}
   itemManager: {fileID: 0}
---- !u!1 &800878704
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 800878706}
-  - component: {fileID: 800878705}
-  m_Layer: 0
-  m_Name: Spline
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &800878705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 800878704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
-  m_Spline:
-    m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Splines:
-  - m_EditModeType: 1
-    m_Knots:
-    - Position:
-        x: 0
-        y: 0
-        z: 0
-      TangentIn:
-        x: -0
-        y: -0
-        z: -0
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0
-      Rotation:
-        value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
-    m_MetaData:
-    - Mode: 0
-      Tension: 0.5
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Knots:
-    m_KnotsLink: []
---- !u!4 &800878706
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 800878704}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.5659052, y: 5.072371, z: 7.0650063}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &819068735 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8472854637350914125, guid: b14eafc0819d341239949d4c67cda6a2, type: 3}
@@ -1252651,6 +1252559,7 @@ MonoBehaviour:
   dieUI: {fileID: 1287919173}
   hpText: {fileID: 1375239728}
   hpSlider: {fileID: 314952903}
+  homeDead: 0
 --- !u!114 &1715975836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1252687,7 +1252596,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1252716,7 +1252625,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
@@ -1252733,7 +1252642,7 @@ NavMeshObstacle:
   m_Extents: {x: 0.675, y: 0.3, z: 0.1}
   m_MoveThreshold: 0.1
   m_Carve: 0
-  m_CarveOnlyStationary: 1
+  m_CarveOnlyStationary: 0
   m_Center: {x: 0, y: 0.02, z: 0}
   m_TimeToStationary: 0.5
 --- !u!1001 &1749833092
@@ -1253896,7 +1253805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5836857197505123814, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 5836857197505123814, guid: c54b36ee7861c4b41bd1dabf2455160f, type: 3}
       propertyPath: m_IsActive
@@ -1255082,6 +1254991,8 @@ MonoBehaviour:
   - {fileID: 7429146348895870067, guid: 22f73f29f5d3345dbba68a54239a8955, type: 3}
   - {fileID: 7429146348895870067, guid: 22f141d23d385436fb0bece5e1a0661d, type: 3}
   - {fileID: 7429146348895870067, guid: 4df6876db5517409fbc072165f254bb1, type: 3}
+  homeStats: {fileID: 1715975835}
+  playerStats: {fileID: 105685599}
 --- !u!4 &2122498766
 Transform:
   m_ObjectHideFlags: 0
@@ -1255272,4 +1255183,3 @@ SceneRoots:
   - {fileID: 612895871}
   - {fileID: 173603183}
   - {fileID: 306181799}
-  - {fileID: 800878706}

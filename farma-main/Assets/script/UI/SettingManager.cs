@@ -9,7 +9,6 @@ public class SettingManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(this);
         }
         else Destroy(gameObject);
     }

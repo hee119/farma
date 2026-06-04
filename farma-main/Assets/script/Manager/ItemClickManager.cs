@@ -25,7 +25,6 @@ public class ItemClickManager : MonoBehaviour
     private int selectedItemPrice;
 
     public int availableStockAmount { get; private set; }
-    Hatbar hatbar;
     
     [FormerlySerializedAs("upDown")] [SerializeField]
     private BuyUpDown buyUpDown;
@@ -40,14 +39,11 @@ public class ItemClickManager : MonoBehaviour
             if(Instance == null)
             {
                 Instance = this as ItemClickManager;
-
-                DontDestroyOnLoad(gameObject);
             }   
             else if(Instance != this)
             {
                 Destroy(gameObject);
             }
-            hatbar = GameObject.FindWithTag("hatbar").GetComponent<Hatbar>();
             _selectedObjectAmount = buyUpDown.purchaseQuantity;    
     }
     

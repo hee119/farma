@@ -8,16 +8,17 @@ public class Item : MonoBehaviour
     private SpriteRenderer itemUi;
     private RectTransform rect;
     public GameObject item;
-    private PrefabInfo _prefabInfo;
-    private GameObject target;
+    public PrefabInfo _prefabInfo;
+    public GameObject target;
     private bool isPicked = false;
-
+    private PlayerStats playerStats;
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
         itemUi = GetComponent<SpriteRenderer>();
         rect = GetComponent<RectTransform>();
-        target = GameObject.FindGameObjectWithTag("Player");
+        playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerStats>();
+        target = playerStats.playerSprite;
         _prefabInfo = GetComponent<PrefabInfo>();
     }
 

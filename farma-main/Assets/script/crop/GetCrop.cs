@@ -15,12 +15,12 @@ public class GetCrop : MonoBehaviour
     }
     public void GetCropUi()
     {
-        ObjectPooling.Instance.a(cropId, transform);
+        ObjectPooling.Instance.a(cropId, new Vector3(transform.position.x, transform.position.y, transform.position.z));
     }
     
     public void GetSeedUi()
     {
-        ObjectPooling.Instance.a(seedId, transform);
+        ObjectPooling.Instance.a(seedId, new Vector3(transform.position.x, transform.position.y, transform.position.z));
     }
 
     public void Init()

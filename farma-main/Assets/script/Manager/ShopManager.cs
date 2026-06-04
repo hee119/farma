@@ -16,14 +16,14 @@ public class ShopManager : MonoBehaviour
     private int maxItemCount = 6;
     private TextAsset shopItemList;
     public Buy buyShop;
-    private string[] _items;
+    public int rand;
+    public string[] _items;
     private void Awake()
     {
         // �̱��� �ߺ� üũ �� �ʱ�ȭ
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject); 
         }
         else
         {
@@ -38,6 +38,7 @@ public class ShopManager : MonoBehaviour
     
     public void BuyUiUpdate()
     {
+        Debug.Log("BuyUiUpdate 호출됨");
         Shuffle();
         foreach (Item item in buyShop.items)
         {
@@ -49,7 +50,22 @@ public class ShopManager : MonoBehaviour
             }
         }
         buyShop.items.Clear();
-        for (int i = 0; i < Random.Range(1, maxItemCount); i++)
+        rand = Random.Range(1, maxItemCount);
+        ItemUpdate();
+    }
+
+    private void Shuffle()
+    {
+        for (int i = 0; i < _items.Length; i++)
+        {
+            int rand = UnityEngine.Random.Range(i, _items.Length);
+            (_items[i], _items[rand]) = (_items[rand], _items[i]);
+        }
+    }
+
+    public void ItemUpdate()
+    {
+        for (int i = 0; i < rand; i++)
         {
             GameObject obj = ObjectPooling.Instance.SetItemPos(_items[i], buyUI.transform).gameObject;
             PrefabInfo prefabInfo = obj.GetComponent<PrefabInfo>();
@@ -60,13 +76,18 @@ public class ShopManager : MonoBehaviour
             buyShop.items.Add(obj.GetComponent<Item>());          
         }
     }
-
-    private void Shuffle()
+    
+    public void ItemUpdateLoad(List<int> availableStockAmount)
     {
-        for (int i = 0; i < _items.Length; i++)
+        for (int i = 0; i < rand; i++)
         {
-            int rand = UnityEngine.Random.Range(i, _items.Length);
-            (_items[i], _items[rand]) = (_items[rand], _items[i]);
+            GameObject obj = ObjectPooling.Instance.SetItemPos(_items[i], buyUI.transform).gameObject;
+            PrefabInfo prefabInfo = obj.GetComponent<PrefabInfo>();
+            AvailableStock availableStock = obj.GetComponent<AvailableStock>();
+            availableStock.randomAmount = availableStockAmount[i];
+            obj.GetComponent<ItemClick>().AvailableStockAmountUpdate(availableStockAmount[i]);
+            prefabInfo.SetInfo();
+            buyShop.items.Add(obj.GetComponent<Item>());          
         }
     }
 }

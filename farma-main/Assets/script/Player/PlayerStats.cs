@@ -31,7 +31,7 @@ public class PlayerStats : MonoBehaviour
         playerMove = GetComponent<PlayerMove>();
         playerCollider = GetComponent<BoxCollider>();
 
-        HpUIUpdate(GameManager.Instance.AllStats["Player"].hp);
+        HpUIUpdate(_prefabInfo._hp);
 
         hpRegenCoroutine = StartCoroutine(HpRegen());
     }

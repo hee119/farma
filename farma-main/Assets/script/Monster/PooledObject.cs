@@ -11,7 +11,8 @@ public class PooledObject : MonoBehaviour
 
     public void DestroyObj()
     {
-        _ManagedPool.Release(this);
+        if(_ManagedPool != null)
+            _ManagedPool.Release(this);
     }
 
     public void EnableObj()

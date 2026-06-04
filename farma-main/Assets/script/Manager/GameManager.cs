@@ -2,16 +2,22 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Networking;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private static GameManager instance;
+
     public string AllStatURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQYqgdLNMuU0B_hdaW78pTPvsVKgEDhTkWPcxQcEC5AzcPseX7Sl3EMRWh1LfDWGR4kmbf_A05Y69iA/pub?gid=1300363986&single=true&output=csv";
     public string csvText;
+
     public Dictionary<Type, int> itemMaxAmout = new();
     public string currentLanguage = "ko";
+
+    private Coroutine autoSaveCoroutine;
+
+    public bool isDataReady = false;
     public enum Type
     {
         NONE = 1000,
@@ -24,6 +30,7 @@ public class GameManager : MonoBehaviour
         PANTS = 7,
         BOOTS = 8
     }
+
     public struct Stat
     {
         public string id { get; }
@@ -51,7 +58,9 @@ public class GameManager : MonoBehaviour
             cropId = _cropId;
         }
     }
+
     public Dictionary<string, Stat> AllStats = new Dictionary<string, Stat>();
+
     public static GameManager Instance
     {
         get
@@ -68,19 +77,20 @@ public class GameManager : MonoBehaviour
             return instance;
         }
     }
+
     protected void Awake()
     {
         if(instance == null)
         {
-            instance = this as GameManager;
-
+            instance = this;
             DontDestroyOnLoad(gameObject);
         }   
         else if(instance != this)
         {
             Destroy(gameObject);
+            return;
         }
-        
+
         itemMaxAmout[Type.NONE] = 1000;
         itemMaxAmout[Type.TOOL] = 1;
         itemMaxAmout[Type.WEAPON] = 1;
@@ -88,8 +98,47 @@ public class GameManager : MonoBehaviour
         itemMaxAmout[Type.SEED] = 64;
 
         LoadLocalCSV();
+
+        // 🔥 자동 세이브 시작
+        autoSaveCoroutine = StartCoroutine(AutoSaveRoutine());
+
+        // 🔥 씬 로딩 감지 등록
     }
     
+
+    // ================= 씬 로딩 완료 =================
+    public void OnSceneLoaded()
+    {
+            StartCoroutine(LoadAfterSceneReady());
+    }
+
+    private IEnumerator LoadAfterSceneReady()
+    {
+        SceneManager.LoadScene(1);
+        DataManager.Instance.loadedFromSave = true;
+        yield return null;
+        DataManager.Instance.Load();
+
+    }
+
+    // ================= 자동 세이브 =================
+    // GameManager AutoSaveRoutine 수정
+    public IEnumerator AutoSaveRoutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+
+            if (SceneManager.GetActiveScene().name == "GameScene" &&
+                !DataManager.Instance.isLoading)
+            {
+                Debug.Log("자동 세이브 실행");
+                DataManager.Instance.Save();
+            }
+        }
+    }
+
+    // ================= CSV =================
     void LoadLocalCSV()
     {
         TextAsset csv = Resources.Load<TextAsset>("data");
@@ -103,7 +152,7 @@ public class GameManager : MonoBehaviour
         csvText = csv.text;
         SetInfo(csvText);
     }
-    
+
     void SetInfo(string csvText)
     {
         string[] lines = csvText.Split('\n');
@@ -120,21 +169,16 @@ public class GameManager : MonoBehaviour
             string tileId = line[7].Trim().Replace("\"", "");
             string cropId = line[9].Trim().Replace("\"", "");
 
-            // 변환 실패하면 그냥 0으로 넘어감
             int.TryParse(line[2].Trim().Replace("\"", ""), out int attack);
             float.TryParse(line[3].Trim().Replace("\"", ""), out float speed);
             float.TryParse(line[4].Trim().Replace("\"", ""), out float hp);
             int.TryParse(line[6].Trim().Replace("\"", ""), out int price);
             float.TryParse(line[8].Trim().Replace("\"", ""), out float durability);
-            // 타일 전용
 
             Stat stat = new Stat(idString, name, attack, speed, hp, type, price, tileId, durability, cropId);
             AllStats.Add(idString, stat);
         }
-        
-        foreach (Stat stat in AllStats.Values)
-        {
-            Debug.Log($"{stat.id}, {stat.name}, {stat.hp}, {stat.speed}, {stat.attack}, {stat.speed}, {stat.type}, {stat.price}, {stat.durability}, {stat.cropId}");
-        }
+
+        isDataReady = true;
     }
 }

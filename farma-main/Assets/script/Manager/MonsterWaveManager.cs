@@ -91,7 +91,7 @@ public class MonsterWaveManager : MonoBehaviour
 
                 ObjectPooling.Instance.a(
                     monsterList[monsterIndex]._id,
-                    MonsterSpawnPointList[spawnIndex].transform
+                    new Vector3(MonsterSpawnPointList[spawnIndex].transform.position.x, MonsterSpawnPointList[spawnIndex].transform.position.y, MonsterSpawnPointList[spawnIndex].transform.position.z)
                 );
 
                 monsterCount++;
@@ -112,8 +112,14 @@ public class MonsterWaveManager : MonoBehaviour
             // 🌞 낮
             isNight = false;
 
-            if (ObjectPooling.Instance != null && ObjectPooling.Instance.prefabIsLoaded)
+            if (DataManager.Instance.loadedFromSave)
+            {
+                DataManager.Instance.loadedFromSave = false;
+            }
+            else if (ObjectPooling.Instance != null && ObjectPooling.Instance.prefabIsLoaded)
+            {
                 ShopManager.Instance.BuyUiUpdate();
+            }
 
             reroll.rerollCost = reroll.defaltRerollCost;
             reroll.canReroll = true;

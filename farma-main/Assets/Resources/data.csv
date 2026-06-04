@@ -3,6 +3,7 @@ Player,Farmer,20,5,300,,,,,
 Eye1,EYE1,5,10,30,Melee,20,,,
 Eye2,EYE2,30,2,15,Ranged,10,,,
 Eye3,EYE3,5,1,100,Tank,30,,,
+Bullet1,monster2Bullet,30,5,,,,,,
 DefaltHoe,Hoe,1,0,0,TOOL,100,,20,
 DefaltCarrot,Carrot,1,,,CROP,10,,,
 DefaltCarrotSeed,CarrotSeed,,,,SEED,5,DefaltCarrotTile,,DefaltCarrot

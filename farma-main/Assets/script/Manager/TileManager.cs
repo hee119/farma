@@ -8,8 +8,6 @@ using UnityEngine.Networking;
 
 public class TileManager : MonoBehaviour
 {
-    public string AllTileURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSL_ni1aOFRJwT-lRGCWimgHqyonVPM_3YwIo2_td1NXhho97Tyw72TRupnTOB44bYBVLn1uRVKhVAQ/pub?gid=0&single=true&output=csv";
-    public string csvText;
     public static TileManager Instance;
     public Tilemap tilemap;
     private Vector3 worldPos;
@@ -22,6 +20,8 @@ public class TileManager : MonoBehaviour
     public Dictionary<string, FarmTileState>  farmTiles = new Dictionary<string, FarmTileState>();// 농사 관련 타일
     private Vector3Int lastCellPos = new Vector3Int(-9999, -9999, -9999);
     private CropState targetObj;
+    public HomeStats homeStats;
+    public PlayerStats playerStats;
     public struct TileInfo
     {
         public string id { get; }
@@ -45,7 +45,6 @@ public class TileManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(this);
         }
         else
         {
@@ -56,7 +55,7 @@ public class TileManager : MonoBehaviour
         
         outLintGameObject.SetActive(false);
 
-        StartCoroutine(LoadCSV());
+        LoadCsv();
     }
 
     private void Start()
@@ -74,6 +73,11 @@ public class TileManager : MonoBehaviour
 
     public void TileHover()
     {
+        if (homeStats.homeDead || playerStats.playerDead)
+        {
+            outLintGameObject.SetActive(false);
+            return;
+        }
         ruleTile = tilemap.GetTile<CustomRuleTile>(cellPos);
         
         Vector3 center = new Vector3(cellPos.x + 0.5f, 0.5f, cellPos.y - 0.5f);
@@ -200,21 +204,17 @@ public class TileManager : MonoBehaviour
         lastCellPos = new Vector3Int(-9999, -9999, -9999);
     }
 
-    IEnumerator LoadCSV()
+    void LoadCsv()
     {
-        UnityWebRequest www = UnityWebRequest.Get(AllTileURL);
-        yield return www.SendWebRequest();
-
-        if (www.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogError(www.error);
+            TextAsset csv = Resources.Load<TextAsset>("tileData"); // Resources 폴더에 CSV 넣기
+            if (csv == null)
+            {
+                Debug.LogError("타일 CSV 파일 없음");
+                return;
+            }
+            SetTileInfo(csv.text);
         }
-        else
-        {
-            csvText = www.downloadHandler.text;
-        }
-        
-        SetTileInfo(csvText);
     }
 
     public void SetTileInfo(string csvText)

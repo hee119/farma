@@ -22,7 +22,6 @@ public class ObjectPooling : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -146,13 +145,13 @@ public class ObjectPooling : MonoBehaviour
         return obj;
     }
 
-    public GameObject a(string id, Transform targetPos)
+    public GameObject a(string id, Vector3 targetPos)
     {
         if (!_pools.ContainsKey(id)) return null;
 
         PooledObject obj = _pools[id].Get();
 
-        obj.transform.position = targetPos.position;
+        obj.transform.position = targetPos;
 
         return obj.gameObject;
     }

@@ -137,11 +137,12 @@ MonoBehaviour:
   - eye: {fileID: 2476700222374283581}
     eyeFollowRange: 0.035
     defaultEyePos: {x: 0, y: 0}
-  monsterAttackDistance: 0
-  pushForce: 1
+  monsterAttackDistanceHome: 0.8
+  monsterAttackDistancePlayer: 0.3
   currentMonsterType: 0
-  bullet: {fileID: 0}
-  pushDamping: 5
+  bullet: 
+  knockbackDamping: 8
+  collisionCheckRadius: 0.5
 --- !u!54 &8297823301328178972
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -168,7 +169,7 @@ Rigidbody:
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 4
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!1 &2476700222374283581
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,7 +180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5443577159983823430}
   - component: {fileID: 3047642982584621744}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameObject (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -270,7 +271,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8245453534546848586}
   - component: {fileID: 7962581803896630925}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameObject (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361,7 +362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8916562192126321929}
   - component: {fileID: 3273160295733979208}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameObject (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

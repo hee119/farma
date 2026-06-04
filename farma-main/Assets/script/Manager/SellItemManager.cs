@@ -18,7 +18,6 @@ public class SellItemManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(this);
         }
         else
         {
@@ -44,24 +43,43 @@ public class SellItemManager : MonoBehaviour
         itemList.Clear();
         sellUpDownsItemList.Clear();
         newMonoBehaviourScript1List.Clear();
+
         for (int i = 0; i < hatbar.slotManages.Count; i++)
         {
-            if (hatbar.slotManages[i].itemManager.type != GameManager.Type.NONE)
-            {
-                itemList.Add(ObjectPooling.Instance.SetItemDetailPos("ItemDetail", itemDetailMom));
-            }
-        }
+            var slot = hatbar.slotManages[i];
 
-        for (int i = 0; i < itemList.Count; i++)
-        {
-            NewMonoBehaviourScript1 a = itemList[i].gameObject.GetComponent<NewMonoBehaviourScript1>();
-            a.itemManager = hatbar.slotManages[i].itemManager;
-            newMonoBehaviourScript1List.Add(a);
+            if (slot == null)
+                continue;
+
+            if (slot.itemManager == null)
+                continue;
+
+            if (slot.itemManager.type == GameManager.Type.NONE)
+                continue;
+
+            var itemObj = ObjectPooling.Instance.SetItemDetailPos(
+                "ItemDetail",
+                itemDetailMom
+            );
+
+            itemList.Add(itemObj);
+
+            var a = itemObj.GetComponent<NewMonoBehaviourScript1>();
+            if (a == null) continue;
+
+            a.itemManager = slot.itemManager;
             a.Set();
-            SellUpDown b = itemList[i].gameObject.GetComponentInChildren<SellUpDown>();
-            b.itemManager = a.itemManager;
-            sellUpDownsItemList.Add(b);
-            Debug.Log(sellUpDownsItemList[i].itemManager.id);
+
+            var b = itemObj.GetComponentInChildren<SellUpDown>();
+            if (b != null)
+            {
+                b.itemManager = a.itemManager;
+                sellUpDownsItemList.Add(b);
+            }
+
+            newMonoBehaviourScript1List.Add(a);
+
+            Debug.Log(a.itemManager?.id);
         }
     }
 

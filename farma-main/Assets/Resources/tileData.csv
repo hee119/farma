@@ -1,0 +1,7 @@
+ID,NAME,isStep1Time,isStep2Time,isStep3Time, canHarvestTime,,,,,,,,,,,,,,
+FarmLand,FarmLand,10,0,0,0,,,,,,,,,,,,,,
+DefaltCarrotTile,DefaltCarrotTile,10,10,10,10,,,,,,,,,,,,,,
+DefaltPotatoTile,DefaltPotatoTile,5,5,5,5,,,,,,,,,,,,,,
+DefaltWatermelonTile,DefaltWatermelonTile,15,15,15,15,,,,,,,,,,,5,5,5,5
+DefaltCabbageTile,CabbageTile,20,20,20,20,,,,,,,,,,,,,,
+DefaltWheatTile,WheatTile,25,25,25,25,,,,,,,,,,,,,,
