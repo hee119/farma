@@ -12,8 +12,11 @@ public class Reroll : MonoBehaviour
 
     private void Awake()
     {
-        rerollCost = defaltRerollCost;
-        text.text = defaltRerollCost.ToString();
+        if (!DataManager.Instance.loadedFromSave)
+        {
+            rerollCost = defaltRerollCost;
+            text.text = defaltRerollCost.ToString();
+        }
     }
     
     public void ItemReroll()

@@ -57,6 +57,9 @@ public class SellItemManager : MonoBehaviour
             if (slot.itemManager.type == GameManager.Type.NONE)
                 continue;
 
+            if (string.IsNullOrEmpty(slot.itemManager.id))
+                continue;
+            
             var itemObj = ObjectPooling.Instance.SetItemDetailPos(
                 "ItemDetail",
                 itemDetailMom

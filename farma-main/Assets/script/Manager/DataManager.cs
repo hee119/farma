@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using System.Linq;
+using System.Runtime.Serialization;
 using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine.UI;
 
 public class DataManager : MonoBehaviour
@@ -114,16 +116,65 @@ public class DataManager : MonoBehaviour
             for (int i = 0; i < hatbar.SlotList.Count; i++)
             {
                 hatbar.slotManages[i].SetItemManager();
-                InventoryData inventoryData = new InventoryData
+                if (hatbar.slotManages[i].itemManager.itemPrefab != null)
                 {
-                    currentSlot = PlayerHatbar.Instance.hatValue,
-                    id = hatbar.slotManages[i].itemManager.id,
-                    amount = hatbar.slotManages[i].itemManager.amount,
-                };
-                data.inventoryData.Add(inventoryData);
-                Debug.Log(inventoryData.id);
+                    InventoryData inventoryData = new InventoryData
+                    {
+                        currentSlot = PlayerHatbar.Instance.hatValue,
+                        id = hatbar.slotManages[i].itemManager.id,
+                        amount = hatbar.slotManages[i].itemManager.amount,
+                        durability = hatbar.slotManages[i].itemManager.itemPrefab._durability
+                    };
+                    data.inventoryData.Add(inventoryData);
+                }
+                else
+                {
+                    InventoryData inventoryData = new InventoryData
+                    {
+                        currentSlot = PlayerHatbar.Instance.hatValue,
+                        id = hatbar.slotManages[i].itemManager.id,
+                        amount = hatbar.slotManages[i].itemManager.amount,
+                        durability = 0
+                    };
+                    data.inventoryData.Add(inventoryData);
+                }
             }
-            
+
+        //Item
+        
+        GameObject[] items = GameObject.FindGameObjectsWithTag("Item")
+            .Concat(GameObject.FindGameObjectsWithTag("ItemUi"))
+            .Where(obj => obj.transform.parent == null)
+            .ToArray();
+
+        if (items.Length > 0)
+        {
+            data.itemData = new List<ItemData>();
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                ItemData itemData = new ItemData
+                {
+                    id = items[i].GetComponent<PrefabInfo>()._id,
+                    spawnVec = items[i].transform.position,
+                };
+                data.itemData.Add(itemData);
+            }
+        }
+        
+        //Reroll
+        
+        Reroll reroll = FindObjectsByType<Reroll>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+        ).FirstOrDefault();
+        
+        data.rerollData = new RerollData();
+        
+        data.rerollData.rerollCost = reroll.rerollCost;
+        
+        Debug.Log(data.rerollData.rerollCost);
+        
         data.isFirstLoad = isFirstLoad;
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -206,6 +257,8 @@ public class DataManager : MonoBehaviour
         
         //Inventory
         Hatbar hatbar = FindAnyObjectByType<Hatbar>();
+        Debug.Log(hatbar);
+        Debug.Log(data.inventoryData.Count);
         if (data.inventoryData.Count >= 1)
         {
             for (int i = 0; i < hatbar.SlotList.Count; i++)
@@ -222,9 +275,32 @@ public class DataManager : MonoBehaviour
                 hatbar.slotManages[i].itemManager.image.sprite = item.GetComponent<Image>().sprite;
                 hatbar.slotManages[i].itemManager.image.enabled = true;
                 hatbar.slotManages[i].itemManager.SetType(data.inventoryData[i].id, GameManager.Instance.AllStats[data.inventoryData[i].id].type,GameManager.Instance.AllStats[data.inventoryData[i].id].tileId, GameManager.Instance.AllStats[data.inventoryData[i].id].cropId);
+                if (hatbar.slotManages[i].itemManager.itemPrefab != null)
+                {
+                    hatbar.slotManages[i].itemManager.itemPrefab._durability = data.inventoryData[i].durability;
+                    hatbar.slotManages[i].itemManager.UpdateDurabilityBar();
+                }
+
             }
         }
+        
+        //ItemData
+        for (int i = 0; i < data.itemData.Count; i++)
+        {
+            ObjectPooling.Instance.a(data.itemData[i].id, data.itemData[i].spawnVec);
+        }
+        
+        //Reroll
+        
+        Reroll reroll = FindObjectsByType<Reroll>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+        ).FirstOrDefault();
 
+        Debug.Log(data.rerollData.rerollCost);
+        reroll.rerollCost = data.rerollData.rerollCost;
+        reroll.text.text = reroll.rerollCost.ToString();
+        Debug.Log("로딩완료");
         PlayerHatbar.Instance.CurrentItemFind(data.inventoryData[0].currentSlot);
         
         isFirstLoad = data.isFirstLoad;
@@ -245,6 +321,8 @@ public class SaveData
     public List<TileData> tiles = new List<TileData>();
     public List<ShopData> shopData;
     public List<InventoryData> inventoryData = new List<InventoryData>();
+    public List<ItemData> itemData = new List<ItemData>();
+    public RerollData rerollData;
 }
 
 [System.Serializable]
@@ -295,4 +373,18 @@ public class InventoryData
     public int currentSlot;
     public string id;
     public int amount;
+    public float durability;
+}
+
+[System.Serializable]
+public class ItemData
+{
+    public string id;
+    public Vector3 spawnVec;
+}
+
+[System.Serializable]
+public class RerollData
+{
+    public int rerollCost;
 }

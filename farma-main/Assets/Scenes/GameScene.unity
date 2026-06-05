@@ -2233,6 +2233,8 @@ MonoBehaviour:
   sellUI: {fileID: 119568380}
   maxItemCount: 3
   buyShop: {fileID: 325243795}
+  rand: 0
+  _items: []
 --- !u!1 &319334160
 GameObject:
   m_ObjectHideFlags: 0
@@ -1254980,8 +1254982,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18c5db41b53944050a5049691f299673, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileManager
-  AllTileURL: https://docs.google.com/spreadsheets/d/e/2PACX-1vSL_ni1aOFRJwT-lRGCWimgHqyonVPM_3YwIo2_td1NXhho97Tyw72TRupnTOB44bYBVLn1uRVKhVAQ/pub?gid=0&single=true&output=csv
-  csvText: 
   tilemap: {fileID: 1503105229}
   outLintGameObject: {fileID: 1616652903}
   farmTileList:
