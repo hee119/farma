@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameScene.unity
     guid: c6cbb6b2195e048c993b7ccc5961d90a
+  - enabled: 1
+    path: Assets/Scenes/LodingScene.unity
+    guid: 664f25a39742a412dbd212e36b092dc7
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 685182087a6ec514babe022503fa7bbe, type: 3}

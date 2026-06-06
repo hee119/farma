@@ -8,13 +8,15 @@ public class ScenLoader : MonoBehaviour
     
     public void LoadNextScene()
     {
-        Time.timeScale = 1;
+        DataManager.Instance.isChangingScene = true;
         DataManager.Instance.loadedFromSave = false;
         DataManager.Instance.isFirstLoad = true;
-        StartCoroutine(GameManager.Instance.AutoSaveRoutine());
-        SceneManager.LoadScene(nextSceneIndex);
-    }
 
+        Time.timeScale = 1;
+        
+        DataManager.Instance.isChangingScene = false;
+        LodingSceneController.LoadScene("GameScene");    
+    }
     
         public void QuitGame()
         {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -14,6 +15,9 @@ public class DataManager : MonoBehaviour
     public bool isLoading = true;
     public bool loadedFromSave = false;
     public bool isFirstLoad = true;
+    public int currentSlot;
+    public bool isChangingScene = false;
+
     void Awake()
     {
         if (Instance == null)
@@ -25,13 +29,16 @@ public class DataManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        
-        path = Application.persistentDataPath + "/save.json";
     }
 
+    private string GetSavePath()
+    {
+        return Application.persistentDataPath + $"/save{currentSlot}.json";
+    }
+    
     public void Save()
     {
-        
+        path = GetSavePath();
         SaveData data = new SaveData();
         
         //===========Gold===========
@@ -175,6 +182,11 @@ public class DataManager : MonoBehaviour
         
         Debug.Log(data.rerollData.rerollCost);
         
+        //LastPlayTime
+        data.lastPlayTime = new LastPlayTime();
+        data.lastPlayTime.lastSavedTime = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+        data.lastPlayTime.totalPlayTime = GameManager.Instance.totalPlayTime;
+
         data.isFirstLoad = isFirstLoad;
         string json = JsonUtility.ToJson(data);
         File.WriteAllText(path, json);
@@ -183,6 +195,7 @@ public class DataManager : MonoBehaviour
 
     public void Load()
     {
+        path = GetSavePath();
         isLoading = true;
         if (!File.Exists(path))
         {
@@ -300,6 +313,10 @@ public class DataManager : MonoBehaviour
         Debug.Log(data.rerollData.rerollCost);
         reroll.rerollCost = data.rerollData.rerollCost;
         reroll.text.text = reroll.rerollCost.ToString();
+        
+        //LastPlayTime
+        GameManager.Instance.totalPlayTime = data.lastPlayTime.totalPlayTime;
+        
         Debug.Log("로딩완료");
         PlayerHatbar.Instance.CurrentItemFind(data.inventoryData[0].currentSlot);
         
@@ -323,6 +340,7 @@ public class SaveData
     public List<InventoryData> inventoryData = new List<InventoryData>();
     public List<ItemData> itemData = new List<ItemData>();
     public RerollData rerollData;
+    public LastPlayTime lastPlayTime;
 }
 
 [System.Serializable]
@@ -387,4 +405,11 @@ public class ItemData
 public class RerollData
 {
     public int rerollCost;
+}
+
+[System.Serializable]
+public class LastPlayTime
+{
+    public string lastSavedTime;
+    public float totalPlayTime;
 }

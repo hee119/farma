@@ -323,6 +323,7 @@ MonoBehaviour:
   csvText: 
   currentLanguage: ko
   isDataReady: 0
+  totalPlayTime: 0
 --- !u!4 &85865627
 Transform:
   m_ObjectHideFlags: 0
@@ -1254197,6 +1254198,7 @@ GameObject:
   - component: {fileID: 1982615698}
   - component: {fileID: 1982615697}
   - component: {fileID: 1982615700}
+  - component: {fileID: 1982615701}
   m_Layer: 5
   m_Name: Buy Button
   m_TagString: Untagged
@@ -1254331,6 +1254333,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Open
   target: {fileID: 967308127}
+--- !u!114 &1982615701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982615695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8eccc96b3bc42a5b7eb4167130985d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  buttonClickSound: ButtonClick
 --- !u!1 &1982872598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1254344,6 +1254359,7 @@ GameObject:
   - component: {fileID: 1982872601}
   - component: {fileID: 1982872600}
   - component: {fileID: 1982872603}
+  - component: {fileID: 1982872604}
   m_Layer: 5
   m_Name: Sell Button
   m_TagString: Untagged
@@ -1254478,6 +1254494,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Open
   target: {fileID: 119568380}
+--- !u!114 &1982872604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982872598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca8eccc96b3bc42a5b7eb4167130985d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
+  buttonClickSound: ButtonClick
 --- !u!1 &1989910921
 GameObject:
   m_ObjectHideFlags: 0

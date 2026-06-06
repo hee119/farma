@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     private Coroutine autoSaveCoroutine;
 
     public bool isDataReady = false;
+    
+    public float totalPlayTime = 0;
     public enum Type
     {
         NONE = 1000,
@@ -97,27 +99,32 @@ public class GameManager : MonoBehaviour
         itemMaxAmout[Type.CROP] = 64;
         itemMaxAmout[Type.SEED] = 64;
 
+        StartCoroutine(AutoSaveRoutine());
         LoadLocalCSV();
 
-        // 🔥 자동 세이브 시작
-        autoSaveCoroutine = StartCoroutine(AutoSaveRoutine());
+    }
 
-        // 🔥 씬 로딩 감지 등록
+    public void Update()
+    {   
+        if (!DataManager.Instance.isLoading && SceneManager.GetActiveScene().name == "GameScene")
+            totalPlayTime += Time.deltaTime;
     }
     
 
     // ================= 씬 로딩 완료 =================
     public void OnSceneLoaded()
     {
+        LodingSceneController.LoadScene("GameScene");
             StartCoroutine(LoadAfterSceneReady());
     }
 
     private IEnumerator LoadAfterSceneReady()
     {
-        SceneManager.LoadScene(1);
         DataManager.Instance.loadedFromSave = true;
         DataManager.Instance.isFirstLoad = false;
         yield return null;
+        yield return new WaitUntil(() =>
+            SceneManager.GetActiveScene().name == "GameScene");
         DataManager.Instance.Load();
 
     }
@@ -126,12 +133,25 @@ public class GameManager : MonoBehaviour
     // GameManager AutoSaveRoutine 수정
     public IEnumerator AutoSaveRoutine()
     {
-        yield return new WaitUntil(() =>
-            DataManager.Instance != null &&
-            ObjectPooling.Instance != null &&
-        !DataManager.Instance.isLoading
-        );
-        
+        while (true)
+        {
+            bool dataManagerReady = DataManager.Instance != null;
+            bool poolingReady = ObjectPooling.Instance != null;
+            bool notLoading = DataManager.Instance != null && !DataManager.Instance.isLoading;
+            bool correctScene = SceneManager.GetActiveScene().name == "GameScene";
+
+            Debug.Log($"[AutoSave 대기 조건] " +
+                      $"DataManager: {dataManagerReady} | " +
+                      $"ObjectPooling: {poolingReady} | " +
+                      $"isLoading 아님: {notLoading} | " +
+                      $"GameScene: {correctScene}");
+
+            if (dataManagerReady && poolingReady && notLoading && correctScene)
+                break;
+
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
         if (DataManager.Instance.loadedFromSave == false)
         {
             ObjectPooling.Instance.SpawnAtPlayer("DefaltHoe");
@@ -194,5 +214,12 @@ public class GameManager : MonoBehaviour
         }
 
         isDataReady = true;
+    }
+    
+    // GameManager에 추가
+    void OnDisable()
+    {
+        Debug.Log("GameManager OnDisable 호출됨 ← 여기서 코루틴 끊김");
+        Debug.Log(System.Environment.StackTrace); // 누가 호출했는지 콜스택 출력
     }
 }
