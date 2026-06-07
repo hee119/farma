@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 196947982322648019}
   - component: {fileID: 5139155336180148440}
   - component: {fileID: -6091264282220202127}
+  - component: {fileID: 8742545073081123019}
   m_Layer: 16
   m_Name: bullet1
   m_TagString: Untagged
@@ -154,6 +155,9 @@ MonoBehaviour:
   bulletSpeed: 0
   maxDistance: 15
   pooledObject: {fileID: 0}
+  player: {fileID: 0}
+  playerStats: {fileID: 0}
+  homeStats: {fileID: 0}
 --- !u!114 &-6091264282220202127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,3 +170,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ec03573564a62d4c9d42b5f054d32ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PooledObject
+--- !u!54 &8742545073081123019
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4084910774840012338}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 116
+  m_CollisionDetection: 0

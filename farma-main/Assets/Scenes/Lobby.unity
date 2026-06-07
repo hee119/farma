@@ -17566,6 +17566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 564100864}
   - component: {fileID: 564100863}
+  - component: {fileID: 564100865}
   m_Layer: 0
   m_Name: SFXAudio
   m_TagString: Untagged
@@ -17685,6 +17686,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &564100865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 564100862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8eaa94987bd4da899dcabe8352d3a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::a
 --- !u!1 &569458446
 GameObject:
   m_ObjectHideFlags: 0
@@ -20495,6 +20508,7 @@ MonoBehaviour:
   loadedFromSave: 0
   isFirstLoad: 1
   currentSlot: 0
+  isChangingScene: 0
 --- !u!4 &1092352223
 Transform:
   m_ObjectHideFlags: 0
@@ -22775,6 +22789,16 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 0c008ee3ee72a4362a35be25fa5de043, type: 3}
   - key: NewGame
     clip: {fileID: 8300000, guid: 7bd6b897eb5ca4b7d88a205c4a51640c, type: 3}
+  - key: Eat
+    clip: {fileID: 8300000, guid: 330d6f1bbe591447391b17e93f5e7412, type: 3}
+  - key: Plowing
+    clip: {fileID: 8300000, guid: 73e04c48352af422ab571d9e010f5305, type: 3}
+  - key: Hit
+    clip: {fileID: 8300000, guid: 73c034d9d32b046d69f6d0d4458ed2c5, type: 3}
+  - key: Punch
+    clip: {fileID: 8300000, guid: f10a6bfe3257d4f1db12a228c003f71d, type: 3}
+  - key: Bullet
+    clip: {fileID: 8300000, guid: e663610619c35441683145364fc5573b, type: 3}
 --- !u!4 &1746096774
 Transform:
   m_ObjectHideFlags: 0

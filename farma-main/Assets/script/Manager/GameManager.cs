@@ -213,13 +213,12 @@ public class GameManager : MonoBehaviour
             AllStats.Add(idString, stat);
         }
 
+        Debug.Log("AllStats Count : " + AllStats.Count);
+
+        foreach (var stat in AllStats)
+        {
+            Debug.Log(stat.Key);
+        }
         isDataReady = true;
-    }
-    
-    // GameManager에 추가
-    void OnDisable()
-    {
-        Debug.Log("GameManager OnDisable 호출됨 ← 여기서 코루틴 끊김");
-        Debug.Log(System.Environment.StackTrace); // 누가 호출했는지 콜스택 출력
     }
 }

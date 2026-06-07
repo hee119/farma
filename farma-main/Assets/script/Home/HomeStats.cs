@@ -63,4 +63,14 @@ public class HomeStats : MonoBehaviour
         
         hpSlider.value = hp / maxHp;
     }
+    
+    private void OnCollisionEnter(Collision col)
+    {
+        Debug.Log("HOME COLLISION");
+    }
+    
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("HOME TRIGGER " + other.name);
+    }
 }

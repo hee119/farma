@@ -195,6 +195,7 @@ public class TileManager : MonoBehaviour
                 {
                     ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState.Id, cellPos);
                     lastCellPos = cellPos;
+                    SFXManager.Instance.Play("Plowing");
                     EquipmentManager.Instance.DurabilityControl();
                 }
                 Debug.Log(hit.collider.gameObject.name);

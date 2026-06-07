@@ -41,6 +41,7 @@ public class Weapon : MonoBehaviour
             if (monsterScript != null)
             {
                 hitTargets.Add(other);
+                SFXManager.Instance.Play("Punch");
                 monsterScript.TakeDamage(weaponInfo._attack + (playerInfo._attack / 10));
                 EquipmentManager.Instance.DurabilityControl();
             }

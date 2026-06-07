@@ -89,11 +89,11 @@ public class MonsterWaveManager : MonoBehaviour
                     spawnIndex = Random.Range(0, MonsterSpawnPointList.Count);
                 }
 
-                ObjectPooling.Instance.a(
+                GameObject monster = ObjectPooling.Instance.a(
                     monsterList[monsterIndex]._id,
                     new Vector3(MonsterSpawnPointList[spawnIndex].transform.position.x, MonsterSpawnPointList[spawnIndex].transform.position.y, MonsterSpawnPointList[spawnIndex].transform.position.z)
                 );
-
+                monster.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
                 monsterCount++;
             }
 

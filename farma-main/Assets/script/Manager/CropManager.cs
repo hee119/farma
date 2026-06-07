@@ -33,7 +33,9 @@ public class CropManager : MonoBehaviour
         playerInfo._hp += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].hp;
         playerInfo._speed += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].speed;
         playerMove.SetSpeed();
+        SFXManager.Instance.Play("Eat");
         PlayerHatbar.Instance.curentItmeManager.amount -= 1;
         PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
+        
     }
 }
