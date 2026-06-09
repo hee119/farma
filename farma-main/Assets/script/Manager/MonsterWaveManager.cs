@@ -111,7 +111,6 @@ public class MonsterWaveManager : MonoBehaviour
         {
             // 🌞 낮
             isNight = false;
-            
             if(DataManager.Instance.isFirstLoad || !DataManager.Instance.loadedFromSave)
             {
                 ShopManager.Instance.BuyUiUpdate();

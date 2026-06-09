@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     public Dictionary<Type, int> itemMaxAmout = new();
     public string currentLanguage = "ko";
 
-    private Coroutine autoSaveCoroutine;
+    public Coroutine autoSaveCoroutine;
 
     public bool isDataReady = false;
     
@@ -67,46 +67,51 @@ public class GameManager : MonoBehaviour
     {
         get
         {
-            if(instance == null)
+            if (instance == null)
             {
                 instance = FindFirstObjectByType<GameManager>();
-                if(instance == null)
+
+                if (instance == null)
                 {
-                    GameObject obj = new GameObject(typeof(GameManager).Name);
-                    instance = obj.AddComponent<GameManager>();
+                    Debug.LogError("GameManager가 씬에 없습니다. 시작 씬에 GameManager를 배치하세요.");
                 }
             }
+
             return instance;
         }
     }
 
     protected void Awake()
     {
-        if(instance == null)
+        Debug.Log($"GameManager Awake BEFORE, instance={instance}, this={this}");
+
+        if (instance != null && instance != this)
         {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }   
-        else if(instance != this)
-        {
+            Debug.Log("중복 GameManager 감지 → Destroy");
             Destroy(gameObject);
             return;
         }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        Debug.Log("GameManager DontDestroyOnLoad 적용됨");
 
         itemMaxAmout[Type.NONE] = 1000;
         itemMaxAmout[Type.TOOL] = 1;
         itemMaxAmout[Type.WEAPON] = 1;
         itemMaxAmout[Type.CROP] = 64;
         itemMaxAmout[Type.SEED] = 64;
+        itemMaxAmout[Type.HELMET] = 1;
+        itemMaxAmout[Type.ARMOR] = 1;
+        itemMaxAmout[Type.PANTS] = 1;
 
-        StartCoroutine(AutoSaveRoutine());
         LoadLocalCSV();
-
     }
 
     public void Update()
     {   
-        if (!DataManager.Instance.isLoading && SceneManager.GetActiveScene().name == "GameScene")
+        if (DataManager.Instance != null && !DataManager.Instance.isLoading && SceneManager.GetActiveScene().name == "GameScene") 
             totalPlayTime += Time.deltaTime;
     }
     
@@ -114,51 +119,75 @@ public class GameManager : MonoBehaviour
     // ================= 씬 로딩 완료 =================
     public void OnSceneLoaded()
     {
-        LodingSceneController.LoadScene("GameScene");
-            StartCoroutine(LoadAfterSceneReady());
-    }
-
-    private IEnumerator LoadAfterSceneReady()
-    {
         DataManager.Instance.loadedFromSave = true;
         DataManager.Instance.isFirstLoad = false;
-        yield return null;
-        yield return new WaitUntil(() =>
-            SceneManager.GetActiveScene().name == "GameScene");
-        DataManager.Instance.Load();
+        DataManager.Instance.isChangingScene = true;
+        Time.timeScale = 1;
+        DataManager.Instance.isChangingScene = false;
 
+        // 씬 로드 완료 이벤트 등록
+        SceneManager.sceneLoaded += OnGameSceneLoaded;
+    
+        LodingSceneController.LoadScene("GameScene");
+        // StartCoroutine 여기서 하면 안 됨
+    }
+
+    private void OnGameSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "GameScene") return;
+
+        SceneManager.sceneLoaded -= OnGameSceneLoaded;
+
+        if (autoSaveCoroutine != null)
+        {
+            StopCoroutine(autoSaveCoroutine);
+            autoSaveCoroutine = null;
+        }
+
+        StartCoroutine(LoadAfterFrame());
+    }
+
+    private IEnumerator LoadAfterFrame()
+    {
+        yield return null;
+
+        DataManager.Instance.Load();
+        autoSaveCoroutine = StartCoroutine(AutoSaveRoutine());
     }
 
     // ================= 자동 세이브 =================
     // GameManager AutoSaveRoutine 수정
     public IEnumerator AutoSaveRoutine()
     {
-        while (true)
+        Debug.Log("AutoSave 준비");
+
+        yield return new WaitUntil(() =>
+            DataManager.Instance != null &&
+            ObjectPooling.Instance != null &&
+            SceneManager.GetActiveScene().name == "GameScene"
+        );
+
+        // =======================
+        // 🔥 핵심 분기
+        // =======================
+
+        if (DataManager.Instance.loadedFromSave)
         {
-            bool dataManagerReady = DataManager.Instance != null;
-            bool poolingReady = ObjectPooling.Instance != null;
-            bool notLoading = DataManager.Instance != null && !DataManager.Instance.isLoading;
-            bool correctScene = SceneManager.GetActiveScene().name == "GameScene";
-
-            Debug.Log($"[AutoSave 대기 조건] " +
-                      $"DataManager: {dataManagerReady} | " +
-                      $"ObjectPooling: {poolingReady} | " +
-                      $"isLoading 아님: {notLoading} | " +
-                      $"GameScene: {correctScene}");
-
-            if (dataManagerReady && poolingReady && notLoading && correctScene)
-                break;
-
-            yield return new WaitForSecondsRealtime(1f);
+            // 👉 CONTINUE: 로딩 끝난 뒤 시작
+            yield return new WaitUntil(() => !DataManager.Instance.isLoading);
+            Debug.Log("컨티뉴 → 로딩 후 AutoSave 시작");
+        }
+        else
+        {
+            // 👉 NEW GAME: 로딩 전에 초기 아이템 세팅
+            ObjectPooling.Instance.SpawnAtPlayer("DefaltHoe", false);
+            ObjectPooling.Instance.SpawnAtPlayer("DefaltStick", false);
+            Debug.Log("새게임 → 초기 세팅 완료 후 AutoSave 시작");
         }
 
-        if (DataManager.Instance.loadedFromSave == false)
-        {
-            ObjectPooling.Instance.SpawnAtPlayer("DefaltHoe");
-            ObjectPooling.Instance.SpawnAtPlayer("DefaltStick");
-            Debug.Log("bbb");
-        }
-
+        // =======================
+        // 🔥 실제 AutoSave 루프
+        // =======================
         while (true)
         {
             yield return new WaitForSecondsRealtime(1f);

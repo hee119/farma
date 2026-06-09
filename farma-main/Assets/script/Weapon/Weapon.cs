@@ -10,12 +10,14 @@ public class Weapon : MonoBehaviour
     public float attackTime;
     public bool isAttack = false;
     private PrefabInfo playerInfo;
+    private PlayerStats playerStats;
     private HashSet<Collider> hitTargets = new HashSet<Collider>();
     public void Awake()
     {
         weaponInfo = GetComponent<PrefabInfo>();
         myCollider = GetComponent<BoxCollider>();
         playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefabInfo>();
+        playerStats = playerInfo.GetComponent<PlayerStats>();
     }
 
     public void Start()
@@ -34,7 +36,7 @@ public class Weapon : MonoBehaviour
     }
     public void OnTriggerEnter(Collider other)
     {
-        if (hitTargets.Contains(other)) return;
+        if (hitTargets.Contains(other) || playerStats.playerDead) return;
         
         MonsterLogic monsterScript = other.GetComponent<MonsterLogic>();
         
@@ -55,11 +57,12 @@ public class Weapon : MonoBehaviour
 
     public IEnumerator AttackTimeCount()
     {
-        if (isAttack)
+        if (isAttack ||  playerStats.playerDead)
             yield break;
         Debug.Log("isAttack");
         hitTargets.Clear();
         isAttack = true;
+        PlayerAttack.Instance.animator.SetBool("2_Attack", true);
         myCollider.enabled = true;
         float t = 0;
         while (t < attackTime)

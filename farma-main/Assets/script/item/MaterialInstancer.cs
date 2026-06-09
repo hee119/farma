@@ -1,9 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MaterialInstancer : MonoBehaviour
 {
-    private Image _image;
+    private Image _image ;
     private Color _color;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()

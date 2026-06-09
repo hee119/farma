@@ -26,7 +26,9 @@ public class PlayerMove : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (CanMove(moveDirection))
+        bool isMoving = moveDirection != Vector2.zero && CanMove(moveDirection);
+
+        if (isMoving)
         {
             playerRb.linearVelocity =
                 new Vector3(moveDirection.x * _speed, 0f, moveDirection.y * _speed);
@@ -34,6 +36,11 @@ public class PlayerMove : MonoBehaviour
         else
         {
             playerRb.linearVelocity = Vector3.zero;
+        }
+
+        if (PlayerAttack.Instance != null && PlayerAttack.Instance.animator != null)
+        {
+            PlayerAttack.Instance.animator.SetBool("1_Move", isMoving);
         }
     }
 
@@ -51,7 +58,7 @@ public class PlayerMove : MonoBehaviour
 
     public void SetSpeed()
     {
-        _speed = playerInfo._speed;
+        _speed = Mathf.Min(playerInfo._speed, 10);
     }
 
     bool CanMove(Vector3 dir)

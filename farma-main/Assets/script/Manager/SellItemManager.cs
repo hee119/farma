@@ -96,7 +96,7 @@ public class SellItemManager : MonoBehaviour
 
     public void SellButtonClicked()
     {
-        for (int i = 0; i < sellUpDownsItemList.Count; i++)
+        for (int i = sellUpDownsItemList.Count - 1; i >= 0; i--)
         {
             sellUpDownsItemList[i].Sell();
             sellUpDownsItemList[i].itemManager.amount = sellUpDownsItemList[i].availableStockAmount;

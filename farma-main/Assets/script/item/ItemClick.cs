@@ -9,13 +9,15 @@ public class ItemClick : MonoBehaviour, IPointerClickHandler
     MaterialInstancer materialInstancer = null;
     public AvailableStock availableStock;
     public int availableStockAmount { get; set; }
-    Image image = null;
+    public Image image = null;
+    Sprite defaultSprite = null;
     public PrefabInfo prefabInfo {get; private set;}
     void Start()
     {
         materialInstancer = GetComponent<MaterialInstancer>();
         availableStock = GetComponent<AvailableStock>();
         image = GetComponent<Image>();
+        defaultSprite = image.sprite;
         prefabInfo = GetComponent<PrefabInfo>();
         availableStockAmount = availableStock.randomAmount;
         materialInstancer.ItemUnClicked();

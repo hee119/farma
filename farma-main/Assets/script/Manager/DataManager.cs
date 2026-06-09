@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using NUnit.Framework;
 using Unity.VisualScripting;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class DataManager : MonoBehaviour
@@ -38,6 +39,7 @@ public class DataManager : MonoBehaviour
     
     public void Save()
     {
+        
         path = GetSavePath();
         SaveData data = new SaveData();
         
@@ -144,6 +146,7 @@ public class DataManager : MonoBehaviour
                         durability = 0
                     };
                     data.inventoryData.Add(inventoryData);
+                    Debug.Log(inventoryData.currentSlot);
                 }
             }
 
@@ -195,8 +198,10 @@ public class DataManager : MonoBehaviour
 
     public void Load()
     {
-        path = GetSavePath();
         isLoading = true;
+        Debug.Log("isLoading");
+        path = GetSavePath();
+        
         if (!File.Exists(path))
         {
             Debug.Log("세이브 파일 없음");
@@ -296,6 +301,9 @@ public class DataManager : MonoBehaviour
 
             }
         }
+
+        PlayerHatbar.Instance.CurrentItemFind(data.inventoryData[0].currentSlot);
+
         
         //ItemData
         for (int i = 0; i < data.itemData.Count; i++)
@@ -318,7 +326,6 @@ public class DataManager : MonoBehaviour
         GameManager.Instance.totalPlayTime = data.lastPlayTime.totalPlayTime;
         
         Debug.Log("로딩완료");
-        PlayerHatbar.Instance.CurrentItemFind(data.inventoryData[0].currentSlot);
         
         isFirstLoad = data.isFirstLoad;
         isLoading = false;

@@ -18,9 +18,13 @@ public class LocalizationManager : MonoBehaviour
     void Awake()
     {
         if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); }
-        else { Destroy(gameObject); }
+        else { Destroy(gameObject); return; }
 
         LoadCSV();
+    
+        // 저장된 언어 설정 불러오기
+        string savedLanguage = PlayerPrefs.GetString("Language", "ko");
+        SetLanguage(savedLanguage);
     }
 
     public void LoadCSV()
@@ -86,7 +90,9 @@ public class LocalizationManager : MonoBehaviour
     {
         currentLanguage = langCode.ToLower();
         GameManager.Instance.currentLanguage = currentLanguage;
+        PlayerPrefs.SetString("Language", currentLanguage);
+        PlayerPrefs.Save();
         OnLanguageChanged?.Invoke();
-        Debug.Log($"[Localization] ��� ����: {currentLanguage}");
+        Debug.Log($"[Localization] 언어 설정: {currentLanguage}");
     }
 }

@@ -44,6 +44,7 @@ public class Item : MonoBehaviour
         item.transform.SetParent(target.transform);
         item.transform.localPosition = new Vector3(-0.385f, 0.305f, -0.175f);
         item.transform.localRotation = Quaternion.identity;
+        
         item.SetActive(false);
     }
 
@@ -52,14 +53,14 @@ public class Item : MonoBehaviour
         isPicked = false;
     }
     
-    public void PickUp()
+    public void PickUp(bool canSfx)
     {
         if (isPicked)
             return;
 
         isPicked = true;
         _prefabInfo.SetInfo();
-        hatbar.CheckEmpty(gameObject);
+        hatbar.CheckEmpty(gameObject, canSfx);
         gameObject.SetActive(false);
     }
 }

@@ -20,7 +20,7 @@ public class SellUpDown : MonoBehaviour
     
     public IEnumerator AmountSetting()
     {
-        availableStockAmount = a.재고;
+        availableStockAmount = a.stock;
         yield return purchaseQuantityTextlocalizedText.text != null && availableStockLocalizedText.text != null;
         priceText.text = $"{priceLocalizedText.text} : " + GameManager.Instance.AllStats[itemManager.id].price;
         AvailableStockTextUpdate();

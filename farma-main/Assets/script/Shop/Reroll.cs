@@ -39,11 +39,16 @@ public class Reroll : MonoBehaviour
 
             if (maxRerollCost < rerollCost)
             {
-                text.GetComponent<LocalizedText>().UpdateText();
+                text.GetComponent<LocalizedText>().ForceUpdateText();
             }
         }
         else
         {
+            if (maxRerollCost < rerollCost)
+            {
+                text.GetComponent<LocalizedText>().ForceUpdateText();
+            }
+            
             SFXManager.Instance.Play("RerollFailed");
         }
     }

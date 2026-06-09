@@ -4,6 +4,7 @@ public class CropManager : MonoBehaviour
 {
     public static CropManager Instance;
     PrefabInfo playerInfo;
+    PlayerStats playerStats;
     PlayerMove playerMove;
     private void Awake()
     {
@@ -17,6 +18,7 @@ public class CropManager : MonoBehaviour
             Destroy(gameObject);
         }
         playerInfo = GameObject.FindGameObjectWithTag("Player").GetComponent<PrefabInfo>();
+        playerStats = playerInfo.GetComponent<PlayerStats>();
         playerMove = playerInfo.GetComponent<PlayerMove>();
     }
 
@@ -30,8 +32,9 @@ public class CropManager : MonoBehaviour
             return;
 
         playerInfo._attack += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].attack;
-        playerInfo._hp += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].hp;
         playerInfo._speed += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].speed;
+        playerStats.maxHp += GameManager.Instance.AllStats[PlayerHatbar.Instance.curentItmeManager.id].hp;
+        playerStats.HpUIUpdate(playerInfo._hp);
         playerMove.SetSpeed();
         SFXManager.Instance.Play("Eat");
         PlayerHatbar.Instance.curentItmeManager.amount -= 1;

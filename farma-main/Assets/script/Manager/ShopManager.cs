@@ -42,8 +42,14 @@ public class ShopManager : MonoBehaviour
         Shuffle();
         foreach (Item item in buyShop.items)
         {
-            PooledObject pooledObject = item.GetComponent<PooledObject>();
+            // 이미지 초기화
+            ItemClick itemClick = item.GetComponent<ItemClick>();
+            if (itemClick != null)
+            {
+                itemClick.image.sprite = ItemClickManager.Instance.defaultSprite;
+            }
 
+            PooledObject pooledObject = item.GetComponent<PooledObject>();
             if (pooledObject != null)
             {
                 pooledObject.DestroyObj();

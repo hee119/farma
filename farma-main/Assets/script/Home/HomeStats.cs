@@ -52,6 +52,12 @@ public class HomeStats : MonoBehaviour
         homeDead = true;
         dieUI.SetActive(true);
         gameObject.SetActive(false);
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player != null)
+        {
+            player.GetComponent<PlayerStats>().dieUI.SetActive(false);
+        }
         Time.timeScale = 0;
     }
     

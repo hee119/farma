@@ -11,7 +11,7 @@ public class PlayerHatbar : MonoBehaviour
 
     Hatbar hatbar = null;
     [SerializeField]
-    List<SlotManage> slotManages = new List<SlotManage>();
+    public List<SlotManage> slotManages = new List<SlotManage>();
 
     [SerializeField]
     public GameObject curentItme;

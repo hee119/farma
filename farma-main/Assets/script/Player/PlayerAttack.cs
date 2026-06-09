@@ -8,6 +8,7 @@ public class PlayerAttack : MonoBehaviour
     public Action playerClickLeft;
     public Action playerClickRight;
     public bool isHoldingRight;
+    public Animator animator;
     private void Awake()
     {
         if (Instance == null)

@@ -156,7 +156,7 @@ public class ObjectPooling : MonoBehaviour
         return obj.gameObject;
     }
 
-    public GameObject SpawnAtPlayer(string id)
+    public GameObject SpawnAtPlayer(string id, bool canSfx = true)
     {
         if (!_pools.ContainsKey(id)) return null;
 
@@ -166,7 +166,7 @@ public class ObjectPooling : MonoBehaviour
 
         Item item = obj.GetComponent<Item>();
         if (item != null)
-            item.PickUp();
+            item.PickUp(canSfx);
 
         return obj.gameObject;
     }

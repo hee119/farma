@@ -6,6 +6,7 @@ public class Close : MonoBehaviour
 
     public void CloseTarget()
     {
+        Time.timeScale = 1;
         target.SetActive(false);
     }
 }

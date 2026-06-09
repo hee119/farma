@@ -47,6 +47,10 @@ public class GearSlot : MonoBehaviour
    {
       if (lastGear == null) return;
 
+      Debug.Log("UnGear id: " + lastGear.id);
+      Debug.Log("AllStats has key: " + GameManager.Instance.AllStats.ContainsKey(lastGear.id));
+    
+      playerInfo._hp -= GameManager.Instance.AllStats[lastGear.id].hp;
       playerInfo._hp -= GameManager.Instance.AllStats[lastGear.id].hp;
       playerInfo._attack -= GameManager.Instance.AllStats[lastGear.id].attack;
       playerInfo._speed -= GameManager.Instance.AllStats[lastGear.id].speed;

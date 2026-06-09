@@ -25,11 +25,14 @@ public class PlayerStats : MonoBehaviour
 
     private Coroutine hpRegenCoroutine;
 
+    public float maxHp;
+
     public void Awake()
     {
         _prefabInfo = GetComponent<PrefabInfo>();
         playerMove = GetComponent<PlayerMove>();
         playerCollider = GetComponent<BoxCollider>();
+        maxHp = GameManager.Instance.AllStats["Player"].hp;
 
         HpUIUpdate(_prefabInfo._hp);
 
@@ -38,6 +41,8 @@ public class PlayerStats : MonoBehaviour
 
     public void Hit(int damage)
     {
+        if (playerDead) return; // ← 추가
+
         _prefabInfo._hp -= damage;
         HpUIUpdate(_prefabInfo._hp);
 
@@ -62,7 +67,8 @@ public class PlayerStats : MonoBehaviour
         }
 
         dieUI.SetActive(true);
-        playerSprite.SetActive(false);
+        PlayerAttack.Instance.animator.SetBool("isDeath", true);
+        PlayerAttack.Instance.animator.SetTrigger("4_Death");
 
         playerMove.playerRb.linearVelocity = Vector3.zero;
         playerMove.enabled = false;
@@ -75,6 +81,7 @@ public class PlayerStats : MonoBehaviour
 
         foreach (GearSlot gearSlot in gearSlots)
         {
+            if (gearSlot == null) continue;
             gearSlot.DestroyGear();
             gearSlot.UnGear();
         }
@@ -94,7 +101,7 @@ public class PlayerStats : MonoBehaviour
         // ======================
 
         dieUI.SetActive(false);
-        playerSprite.SetActive(true);
+        PlayerAttack.Instance.animator.SetBool("isDeath", false);
         playerMove.enabled = true;
 
         _prefabInfo._hp = GameManager.Instance.AllStats["Player"].hp;
@@ -126,7 +133,7 @@ public class PlayerStats : MonoBehaviour
 
             _prefabInfo._hp = Mathf.Min(
                 _prefabInfo._hp + 1,
-                GameManager.Instance.AllStats["Player"].hp
+                maxHp
             );
 
             HpUIUpdate(_prefabInfo._hp);
@@ -135,7 +142,6 @@ public class PlayerStats : MonoBehaviour
 
     public void HpUIUpdate(float hp)
     {
-        float maxHp = GameManager.Instance.AllStats["Player"].hp;
 
         hpText.text = $"{Mathf.Max(0, hp)} / {maxHp}";
         hpSlider.value = hp / maxHp;

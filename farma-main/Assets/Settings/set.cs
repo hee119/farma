@@ -25,6 +25,10 @@ public class set : MonoBehaviour
 
     private bool bgmMuted = false;
     private int bgmBeforeMute = 100;
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
 
     private void OnEnable()
     {
@@ -52,7 +56,7 @@ public class set : MonoBehaviour
         bgmSlider = root.Q<Slider>("BGMSlider");
         sfxSlider = root.Q<Slider>("SFXSlider");
 
-        // ÀúÀåµÈ °ª ºÒ·¯¿À±â
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
         masterValue.value = PlayerPrefs.GetInt("MasterVolume", 100);
         bgmValue.value = PlayerPrefs.GetInt("BGMVolume", 100);
         sfxValue.value = PlayerPrefs.GetInt("SFXVolume", 100);
@@ -189,6 +193,7 @@ public class set : MonoBehaviour
 
     public void Close()
     {
+        SFXManager.Instance.Play("ButtonClick");
         gameObject.SetActive(false);
     }
 }

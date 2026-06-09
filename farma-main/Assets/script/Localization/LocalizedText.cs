@@ -11,24 +11,45 @@ public class LocalizedText : MonoBehaviour
     void Awake()
     {
         textComponent = GetComponent<TextMeshProUGUI>();
-    }
-
-    void Start()
-    {
-        if (LocalizationManager.Instance != null && isTextInit)
+        if (LocalizationManager.Instance != null )
         {
             LocalizationManager.Instance.OnLanguageChanged += UpdateText;
             UpdateText();
         }
+        
+    }
+
+    void Start()
+    {
+        
     }
 
     public void UpdateText()
     {
-        if (textComponent != null && LocalizationManager.Instance != null)
-        {
-            text = LocalizationManager.Instance.GetTranslation(key);
+        if (LocalizationManager.Instance == null)
+            return;
+
+        text = LocalizationManager.Instance.GetTranslation(key);
+
+        if (textComponent == null)
+            textComponent = GetComponent<TextMeshProUGUI>();
+
+        if (textComponent != null && isTextInit)
             textComponent.text = text;
-        }
+    }
+
+    public void ForceUpdateText()
+    {
+        if (LocalizationManager.Instance == null)
+            return;
+
+        text = LocalizationManager.Instance.GetTranslation(key);
+
+        if (textComponent == null)
+            textComponent = GetComponent<TextMeshProUGUI>();
+
+        if (textComponent != null)
+            textComponent.text = text;
     }
 
     private void OnDestroy()

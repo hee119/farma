@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 8.05, y: -0.20999908, z: -17.800001}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1225615516652138075}
@@ -195,6 +195,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::item
   hatbar: {fileID: 0}
   item: {fileID: 2918566989336897834}
+  _prefabInfo: {fileID: 0}
+  target: {fileID: 0}
 --- !u!114 &8270167489741677603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,6 +351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8c091182e43e42808be5691c041ee59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemClick
+  availableStock: {fileID: 0}
 --- !u!114 &-7263573262411692875
 MonoBehaviour:
   m_ObjectHideFlags: 0

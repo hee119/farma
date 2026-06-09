@@ -156,7 +156,7 @@ MonoBehaviour:
   - eye: {fileID: 6886032265079927562}
     eyeFollowRange: 0.029
     defaultEyePos: {x: 0.172, y: -0.267}
-  monsterAttackDistanceHome: 0.8
+  monsterAttackDistanceHome: 0.5
   monsterAttackDistancePlayer: 0.3
   currentMonsterType: 2
   bullet: 

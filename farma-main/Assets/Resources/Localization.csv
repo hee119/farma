@@ -1,20 +1,24 @@
 key,ko,en,jp
 item_hoe_name,괭이,hoe,くわ
-item_hoe_desc,농경지를 짓습니다.,build farmland.,のうこうちを つくります
-shop_title,상점,shop,a
-buy_Button,구매하기,Buy,a
-sell_Button,판매하기,Sell,a
-Purchase_Quantity,구매수량,Quantity,a
-Available_Stock,재고,Stock,a
-add,추가하기,add,
+item_hoe_desc,농경지를 짓습니다.,build farmland.,のうこうちをつくります
+shop_title,상점,shop,ショップ
+buy_Button,구매하기,Buy,購入する
+sell_Button,판매하기,Sell,売る
+Purchase_Quantity,구매수량,Quantity,購入数量
+Available_Stock,재고,Stock,在庫
+add,추가하기,add,追加する
 prompt_interact_npc,대화하기,interact,はなす
 npc_shop_hello,어이 물건좀 둘러보고 가라고,"Hey, take a look around the stuff",おい、ものみてってよ。
-game_title,농사하는 할배,Farming grandpa,
-new_game,새 게임,New game,
-continue,이어하기,Continue,
-quit,나가기,Quit,
-buy,구매하기,buy,
-per_piece,개당,Each,
-sell,판매하기,Sell,
-reroll,재입고,reroll,
-Out_of_Rerolls,재입고 횟수 소진,Out of Rerolls,
+game_title,농사하는 할배,Farming grandpa,農家のじいちゃん
+new_game,새 게임,New game,新規ゲーム
+continue,이어하기,Continue,続ける
+quit,나가기,Quit,終了
+buy,구매하기,buy,購入
+per_piece,개당,Each,1個あたり
+sell,판매하기,Sell,売る
+reroll,재입고,reroll,再入荷
+Out_of_Rerolls,재입고 횟수 소진,Out of Rerolls,再入荷回数切れ
+Select_Continue,불러올 데이터를 선택하세요,Select a save file to load,セーブデータを選択してください
+Select_New,덮어쓸 칸을 선택하세요,Select a slot to overwrite,上書きするスロットを選択してください
+Total_Play_Time,총 플레이 시간,Total Play Time,総プレイ時間
+Last_Play_Time,마지막 플레이 시간,Last Play Time,最終プレイ時間

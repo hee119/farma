@@ -159,6 +159,7 @@ public class TileManager : MonoBehaviour
                     lastCellPos = cellPos;
                     PlayerHatbar.Instance.curentItmeManager.amount -= 1;
                     PlayerHatbar.Instance.curentItmeManager.UpdateAmount();
+                    SFXManager.Instance.Play("Plant");
                 }
                 Debug.Log(hit.collider.gameObject.name);
                 yield return null;
@@ -183,6 +184,7 @@ public class TileManager : MonoBehaviour
                         crop.GetSeedUi();
                     }
                     cropState.Init("FarmLand");
+                    SFXManager.Instance.Play("Harvest");
                     // 설치하자마자 수확하는것 방지
                     lastCellPos = cellPos;
                 }

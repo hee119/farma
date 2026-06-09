@@ -9,7 +9,36 @@ public class GetPlayTime : MonoBehaviour
 
     public int slotIndex;
 
+    private string lastSavedTextLocalizationKey;
+    private string playTimeTextLocalizationKey;
+
+    private SaveData saveData;
+
     private void Start()
+    {
+        lastSavedTextLocalizationKey =
+            lastSavedText.GetComponent<LocalizedText>().key;
+
+        playTimeTextLocalizationKey =
+            playTimeText.GetComponent<LocalizedText>().key;
+
+        LoadSaveData();
+
+        if (LocalizationManager.Instance != null)
+        {
+            LocalizationManager.Instance.OnLanguageChanged += RefreshUI;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (LocalizationManager.Instance != null)
+        {
+            LocalizationManager.Instance.OnLanguageChanged -= RefreshUI;
+        }
+    }
+
+    private void LoadSaveData()
     {
         string path = Path.Combine(
             Application.persistentDataPath,
@@ -18,29 +47,45 @@ public class GetPlayTime : MonoBehaviour
 
         if (!File.Exists(path))
         {
-            lastSavedText.text = "Empty";
-            playTimeText.text = "00:00:00";
+            lastSavedText.text = "";
+            playTimeText.text = "";
             return;
         }
 
         string json = File.ReadAllText(path);
-        SaveData data = JsonUtility.FromJson<SaveData>(json);
+        saveData = JsonUtility.FromJson<SaveData>(json);
 
-        if (data == null)
+        if (saveData == null)
         {
-            lastSavedText.text = "Corrupted Save";
-            playTimeText.text = "00:00:00";
+            lastSavedText.text = "";
+            playTimeText.text = "";
             return;
         }
 
-        lastSavedText.text = data.lastPlayTime.lastSavedTime;
+        RefreshUI();
+    }
 
-        float time = data.lastPlayTime.totalPlayTime;
+    private void RefreshUI()
+    {
+        if (saveData == null || LocalizationManager.Instance == null)
+            return;
+
+        string lastSavedLabel =
+            LocalizationManager.Instance.GetTranslation(lastSavedTextLocalizationKey);
+
+        string playTimeLabel =
+            LocalizationManager.Instance.GetTranslation(playTimeTextLocalizationKey);
+
+        lastSavedText.text =
+            $"{lastSavedLabel} : {saveData.lastPlayTime.lastSavedTime}";
+
+        float time = saveData.lastPlayTime.totalPlayTime;
 
         int hour = (int)(time / 3600);
         int minute = (int)((time % 3600) / 60);
         int second = (int)(time % 60);
 
-        playTimeText.text = $"{hour:D2}:{minute:D2}:{second:D2}";
+        playTimeText.text =
+            $"{playTimeLabel} : {hour:D2}:{minute:D2}:{second:D2}";
     }
 }

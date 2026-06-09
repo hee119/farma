@@ -18,6 +18,8 @@ TagManager:
   - Home
   - Building
   - Unit
+  - Set
+  - Window
   layers:
   - Default
   - TransparentFX

@@ -103,7 +103,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 25ea0e437fa0d9445a7081f50c5ff74e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7425597ad68604e0cb50901ee4142aa4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -195,6 +195,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::item
   hatbar: {fileID: 0}
   item: {fileID: 5309624949267390252}
+  _prefabInfo: {fileID: 0}
+  target: {fileID: 0}
 --- !u!114 &8270167489741677603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,7 +279,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 25ea0e437fa0d9445a7081f50c5ff74e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7425597ad68604e0cb50901ee4142aa4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -315,7 +317,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 25ea0e437fa0d9445a7081f50c5ff74e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7425597ad68604e0cb50901ee4142aa4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

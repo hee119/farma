@@ -132,7 +132,7 @@ MonoBehaviour:
   target: {fileID: 0}
   homeStats: {fileID: 0}
   playerStats: {fileID: 0}
-  attackTime: 0.6
+  attackTime: 5
   canAttack: 0
   eyeDataList:
   - eye: {fileID: 2476700222374283581}

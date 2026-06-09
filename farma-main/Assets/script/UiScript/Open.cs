@@ -8,4 +8,20 @@ public class Open : MonoBehaviour
     {
         target.SetActive(true);
     }
+
+    public void Setting()
+    {
+        if (target == null)
+        {
+            target = null;
+            foreach (var obj in Resources.FindObjectsOfTypeAll<GameObject>())
+            {
+                if (obj.CompareTag("Set"))
+                {
+                    target = obj;
+                    break;
+                }
+            }
+        }
+    }
 }
