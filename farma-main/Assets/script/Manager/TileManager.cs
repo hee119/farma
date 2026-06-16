@@ -60,7 +60,8 @@ public class TileManager : MonoBehaviour
 
     private void Start()
     {
-        PlayerAttack.Instance.playerClickRight += TileClick;
+        PlayerAttack.Instance.playerClickRight += TileClickRight;
+        PlayerAttack.Instance.playerClickLeft += TileClickLeft;
     }
     private void Update()
     {
@@ -119,12 +120,16 @@ public class TileManager : MonoBehaviour
         }
     }
 
-    public void TileClick()
+    public void TileClickLeft()
     {
-        StartCoroutine(TileClickCoroutine());
+        StartCoroutine(TileClickCoroutineLeft());
     }
 
-    public IEnumerator TileClickCoroutine()
+    public void TileClickRight()
+    {
+        StartCoroutine(TileClickCoroutineRight());
+    }
+    public IEnumerator TileClickCoroutineRight()
     {
         while (PlayerAttack.Instance.isHoldingRight)
         {
@@ -135,7 +140,6 @@ public class TileManager : MonoBehaviour
 
             int GrassLayer = 1 << LayerMask.NameToLayer("Grass");
             int FarmTileLayer = 1 << LayerMask.NameToLayer("FarmTile");
-            int CropTileLayer = 1 << LayerMask.NameToLayer("CropTile");
 
             // 건물이 맞는지 확인
             if (!outLintGameObject.activeSelf)
@@ -166,6 +170,30 @@ public class TileManager : MonoBehaviour
                 continue;
             }
 
+            // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, GrassLayer))
+            {
+                if (ruleTile.isGrass && PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.TOOL && lastCellPos != cellPos)
+                {
+                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState.Id, cellPos);
+                    lastCellPos = cellPos;
+                    SFXManager.Instance.Play("Plowing");
+                    EquipmentManager.Instance.DurabilityControl();
+                }
+                Debug.Log(hit.collider.gameObject.name);
+            }
+            yield return null;
+        }
+        lastCellPos = new Vector3Int(-9999, -9999, -9999);
+    }
+
+    public IEnumerator TileClickCoroutineLeft()
+    {
+        while (PlayerAttack.Instance.isHoldingLeft)
+        {
+            Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+            int CropTileLayer = 1 << LayerMask.NameToLayer("CropTile");
             // 작물(CropTile)이 있는지 확인
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, CropTileLayer))
             {
@@ -183,28 +211,15 @@ public class TileManager : MonoBehaviour
                     {
                         crop.GetSeedUi();
                     }
+
                     cropState.Init("FarmLand");
                     SFXManager.Instance.Play("Harvest");
                     // 설치하자마자 수확하는것 방지
                     lastCellPos = cellPos;
                 }
             }
-
-            // 위에 아무것도 없을 때만 바닥(Grass) 확인해서 설치
-            if (Physics.Raycast(ray, out hit, Mathf.Infinity, GrassLayer))
-            {
-                if (ruleTile.isGrass && PlayerHatbar.Instance.curentItmeManager.type == GameManager.Type.TOOL && lastCellPos != cellPos)
-                {
-                    ObjectPooling.Instance.SetTilePos(farmTiles["FarmLand"].farmTileCropState.Id, cellPos);
-                    lastCellPos = cellPos;
-                    SFXManager.Instance.Play("Plowing");
-                    EquipmentManager.Instance.DurabilityControl();
-                }
-                Debug.Log(hit.collider.gameObject.name);
-            }
             yield return null;
         }
-        lastCellPos = new Vector3Int(-9999, -9999, -9999);
     }
 
     void LoadCsv()

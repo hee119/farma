@@ -28,6 +28,7 @@ public class Weapon : MonoBehaviour
     public void OnEnable()
     {
         PlayerAttack.Instance.playerClickLeft += StartAttack;
+        isAttack = false;
     }
     
     public void OnDisable()
@@ -44,7 +45,7 @@ public class Weapon : MonoBehaviour
             {
                 hitTargets.Add(other);
                 SFXManager.Instance.Play("Punch");
-                monsterScript.TakeDamage(weaponInfo._attack + (playerInfo._attack / 10));
+                monsterScript.TakeDamage(weaponInfo._attack / 2 + playerInfo._attack);
                 EquipmentManager.Instance.DurabilityControl();
             }
         Debug.Log("Attack");
@@ -63,6 +64,7 @@ public class Weapon : MonoBehaviour
         hitTargets.Clear();
         isAttack = true;
         PlayerAttack.Instance.animator.SetBool("2_Attack", true);
+        yield return new WaitForSeconds(0.2f);
         myCollider.enabled = true;
         float t = 0;
         while (t < attackTime)

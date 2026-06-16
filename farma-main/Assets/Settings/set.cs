@@ -181,8 +181,10 @@ public class set : MonoBehaviour
         }
         else
         {
-            bgmValue.value = bgmBeforeMute;
-            bgmSlider.value = bgmBeforeMute;
+            // ★ 이 부분을 기존 bgmBeforeMute 대신 무조건 100이 되도록 수정합니다.
+            // 단, 백업된 값이 0이었다면 대피용으로 100을 넣어줍니다.
+            bgmValue.value = 100;
+            bgmSlider.value = 100;
 
             bgmOffButton.text = "OFF";
             bgmOffButton.style.backgroundColor = new Color(0.7f, 0.2f, 0.2f);

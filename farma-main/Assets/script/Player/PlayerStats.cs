@@ -17,39 +17,94 @@ public class PlayerStats : MonoBehaviour
     public PlayerMove playerMove;
     public bool playerDead;
     public BoxCollider playerCollider;
-
-    public List<GearSlot> gearSlots = new List<GearSlot>();
-
+    
     public TextMeshProUGUI hpText;
     public Slider hpSlider;
 
     private Coroutine hpRegenCoroutine;
 
     public float maxHp;
-
+    
+    public Hatbar hatbar;
+    private Renderer[] renderers;
+    private Material[][] originalMaterials;
+    public Material hitMaterial;
+    private Coroutine hitCoroutine;    
     public void Awake()
     {
         _prefabInfo = GetComponent<PrefabInfo>();
         playerMove = GetComponent<PlayerMove>();
         playerCollider = GetComponent<BoxCollider>();
+        hatbar = FindAnyObjectByType<Hatbar>();
         maxHp = GameManager.Instance.AllStats["Player"].hp;
+        renderers = GetComponentsInChildren<Renderer>(true);
 
+        originalMaterials = new Material[renderers.Length][];
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            originalMaterials[i] = renderers[i].materials;
+        }
+        
         HpUIUpdate(_prefabInfo._hp);
 
         hpRegenCoroutine = StartCoroutine(HpRegen());
     }
 
+    public void Start()
+    {
+      
+    }
+
     public void Hit(int damage)
     {
-        if (playerDead) return; // ← 추가
-
+        if (playerDead) return;
+        StartCoroutine(HitRoutine());
         _prefabInfo._hp -= damage;
         HpUIUpdate(_prefabInfo._hp);
 
-        if (_prefabInfo._hp <= 0)
+        int count = hatbar.slotManages.Count;
+        // 마지막 3개 슬롯 (방어구 슬롯)
+        List<ItemManager> armorSlots = new List<ItemManager>
         {
-            StartCoroutine(Die());
+            hatbar.slotManages[count - 3].itemManager,
+            hatbar.slotManages[count - 2].itemManager,
+            hatbar.slotManages[count - 1].itemManager,
+        };
+
+        int equippedCount = 0; 
+        for (int i = 0; i < armorSlots.Count; i++)
+        {
+            if (armorSlots[i] == null) continue;
+            if (armorSlots[i].id != null && armorSlots[i].type != GameManager.Type.NONE)
+                equippedCount++;
         }
+
+        if (equippedCount > 0)
+        {
+            float durabilityLoss = 1f / equippedCount;
+
+            for (int i = 0; i < armorSlots.Count; i++)
+            {
+                if (armorSlots[i] == null) continue;
+                if (armorSlots[i].id != null && armorSlots[i].type != GameManager.Type.NONE)
+                {
+                    armorSlots[i].itemObject.GetComponent<PrefabInfo>()._durability -= durabilityLoss;
+                    armorSlots[i].UpdateDurabilityBar(); 
+                    if (armorSlots[i].itemObject.GetComponent<PrefabInfo>()._durability <= 0)
+                    {
+                        armorSlots[i].amount = 0;
+                        armorSlots[i].UpdateAmount();
+                        GearSlot gearSlot = armorSlots[i].GetComponentInParent<GearSlot>();
+                        gearSlot.UnGear();
+                        gearSlot.DestroyGear();
+                    }
+                }
+            }
+        }
+
+        if (_prefabInfo._hp <= 0)
+            StartCoroutine(Die());
     }
 
     public IEnumerator Die()
@@ -74,16 +129,9 @@ public class PlayerStats : MonoBehaviour
         playerMove.enabled = false;
         playerCollider.enabled = false;
 
-        if (PlayerHatbar.Instance.curentItmeManager.item != null)
+        if (PlayerHatbar.Instance.curentItmeManager.itemObject != null)
         {
-            PlayerHatbar.Instance.curentItmeManager.item.SetActive(false);
-        }
-
-        foreach (GearSlot gearSlot in gearSlots)
-        {
-            if (gearSlot == null) continue;
-            gearSlot.DestroyGear();
-            gearSlot.UnGear();
+            PlayerHatbar.Instance.curentItmeManager.itemObject.SetActive(false);
         }
 
         float t = 0;
@@ -109,9 +157,9 @@ public class PlayerStats : MonoBehaviour
 
         playerCollider.enabled = true;
 
-        if (PlayerHatbar.Instance.curentItmeManager.item != null)
+        if (PlayerHatbar.Instance.curentItmeManager.itemObject != null)
         {
-            PlayerHatbar.Instance.curentItmeManager.item.SetActive(true);
+            PlayerHatbar.Instance.curentItmeManager.itemObject.SetActive(true);
         }
 
         HpUIUpdate(_prefabInfo._hp);
@@ -145,5 +193,39 @@ public class PlayerStats : MonoBehaviour
 
         hpText.text = $"{Mathf.Max(0, hp)} / {maxHp}";
         hpSlider.value = hp / maxHp;
+    }
+    
+    IEnumerator HitRoutine()
+    {
+        // 이미 실행 중이면 중복 방지
+        if (hitCoroutine != null)
+            StopCoroutine(hitCoroutine);
+
+        // hit 머티리얼 적용
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] == null) continue;
+
+            Material[] mats = renderers[i].materials;
+
+            for (int j = 0; j < mats.Length; j++)
+            {
+                mats[j] = hitMaterial;
+            }
+
+            renderers[i].materials = mats;
+        }
+
+        yield return new WaitForSeconds(0.1f);
+
+        // 원래 복구
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] == null) continue;
+
+            renderers[i].materials = originalMaterials[i];
+        }
+
+        hitCoroutine = null;
     }
 }

@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
     public float totalPlayTime = 0;
     public enum Type
     {
-        NONE = 1000,
+        NONE = 0,
         TOOL = 1,
         WEAPON = 2,
         CROP = 3,
@@ -109,6 +109,10 @@ public class GameManager : MonoBehaviour
         LoadLocalCSV();
     }
 
+    public void Start()
+    {
+    }
+
     public void Update()
     {   
         if (DataManager.Instance != null && !DataManager.Instance.isLoading && SceneManager.GetActiveScene().name == "GameScene") 
@@ -150,7 +154,15 @@ public class GameManager : MonoBehaviour
     private IEnumerator LoadAfterFrame()
     {
         yield return null;
-
+        
+        Hatbar hatbar = FindAnyObjectByType<Hatbar>();
+        foreach (SlotManage slotManage in hatbar.slotManages)
+        {
+            if (slotManage.itemManagerObject == null || slotManage.itemManager == null)
+            {
+                slotManage.SetItemManager();
+            }
+        }
         DataManager.Instance.Load();
         autoSaveCoroutine = StartCoroutine(AutoSaveRoutine());
     }

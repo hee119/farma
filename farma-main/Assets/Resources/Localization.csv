@@ -7,6 +7,12 @@ sell_Button,판매하기,Sell,売る
 Purchase_Quantity,구매수량,Quantity,購入数量
 Available_Stock,재고,Stock,在庫
 add,추가하기,add,追加する
+Setting,설정,Setting,設定
+Master,전체 음향,Master,全体音量
+Bgm,배경음악,Bgm,背景音楽
+Sfx,효과음,Sfx,効果音
+Close,닫기,Close,閉じる
+NoneData,데이터가 없습니다,No data available,データがありません
 prompt_interact_npc,대화하기,interact,はなす
 npc_shop_hello,어이 물건좀 둘러보고 가라고,"Hey, take a look around the stuff",おい、ものみてってよ。
 game_title,농사하는 할배,Farming grandpa,農家のじいちゃん

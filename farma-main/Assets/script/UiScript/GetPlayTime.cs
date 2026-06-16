@@ -6,6 +6,7 @@ public class GetPlayTime : MonoBehaviour
 {
     public TextMeshProUGUI lastSavedText;
     public TextMeshProUGUI playTimeText;
+    public GameObject textObject;
 
     public int slotIndex;
 
@@ -59,7 +60,12 @@ public class GetPlayTime : MonoBehaviour
         {
             lastSavedText.text = "";
             playTimeText.text = "";
+            textObject.SetActive(true);
             return;
+        }
+        else
+        {
+            textObject.SetActive(false);
         }
 
         RefreshUI();

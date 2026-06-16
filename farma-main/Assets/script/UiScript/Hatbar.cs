@@ -57,14 +57,15 @@ public class Hatbar : MonoBehaviour
                     Debug.Log(itemManager);
                     drag.SetMyAmount(itemManager, drag);   
                     Item item = targetItem.GetComponent<Item>();
-                    itemManager.item = item.item;
+                    itemManager.item = item;
+                    itemManager.itemObject = item.item;
 
                     itemManager.amount = 1;
                     itemManager.SetType(targetItemInfo._id, targetItemInfo._type, targetItemInfo._tileId, targetItemInfo._cropId);
                     if(canSFX) SFXManager.Instance.Play("GetItem");
                     item.ItemInit();
 
-                    ResetItemScale(itemManager.item);
+                    ResetItemScale(itemManager.itemObject);
 
                     PlayerHatbar.Instance.CurrentItemFind(PlayerHatbar.Instance.hatValue);
                     targetItem.transform.localPosition = Vector3.zero;

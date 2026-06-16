@@ -20,6 +20,7 @@ public class PlayerHatbar : MonoBehaviour
     public ItemManager curentItmeManager { get; private set; }
     public ItemManager lastItemManager;
     public int hatValue = 0;
+    private bool ignoreScroll;
 
     private void Awake()
     {
@@ -58,10 +59,41 @@ public class PlayerHatbar : MonoBehaviour
 
     public void OnHatbar(InputAction.CallbackContext context)
     {
-        if (!context.performed) return;
+        if (!context.performed)
+            return;
 
-        int slotIndex  = (int)context.ReadValue<float>() - 1;
+        ignoreScroll = true; // 남아있는 스크롤 무시
+
+        int slotIndex = (int)context.ReadValue<float>() - 1;
         CurrentItemFind(slotIndex);
+
+        Invoke(nameof(EnableScroll), 0.2f);
+    }
+
+    private void EnableScroll()
+    {
+        ignoreScroll = false;
+    }
+    
+    public void OnMouseScroll(InputAction.CallbackContext context)
+    {
+        if (!context.performed || ignoreScroll)
+            return;
+        Debug.Log($"{context.phase} / {context.ReadValue<Vector2>()}");
+        float scroll = context.ReadValue<Vector2>().y;
+
+        if (Mathf.Approximately(scroll, 0))
+            return;
+        if (scroll < 0)
+        {
+            hatValue = (hatValue + 1) % 10;
+        }
+        else if (scroll > 0)
+        {
+            hatValue = (hatValue - 1 + 10) % 10;
+        }
+        
+        CurrentItemFind(hatValue);
     }
 
     public void CurrentItemFind(int context)
@@ -82,8 +114,8 @@ public class PlayerHatbar : MonoBehaviour
         slotManages[hatValue].slotOutLine.GetComponent<Image>().color = new Color(0, 0, 0, 1);
         slotManages[hatValue].isSelected = true;
 
-        if (lastItemManager != null && lastItemManager.item != null)
-            lastItemManager.item.SetActive(false);
+        if (lastItemManager != null && lastItemManager.itemObject != null)
+            lastItemManager.itemObject.SetActive(false);
 
         curentItme = null;
         curentItmeManager = null;
@@ -95,15 +127,15 @@ public class PlayerHatbar : MonoBehaviour
             {
                 curentItme = slotManages[hatValue].transform.GetChild(i).gameObject;
                 curentItmeManager = curentItme.GetComponent<ItemManager>();
-                if (curentItmeManager != null && curentItmeManager.item != null)
-                    curentItmePrefabInfo = curentItmeManager.item.GetComponent<PrefabInfo>();
+                if (curentItmeManager != null && curentItmeManager.itemObject != null)
+                    curentItmePrefabInfo = curentItmeManager.itemObject.GetComponent<PrefabInfo>();
                 lastItemManager = curentItmeManager;
             }
         }
 
-        if (curentItmeManager != null && curentItmeManager.item != null)
+        if (curentItmeManager != null && curentItmeManager.itemObject != null)
         {
-            curentItmeManager.item.SetActive(true);
+            curentItmeManager.itemObject.SetActive(true);
         }
     }
 }

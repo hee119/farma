@@ -1,38 +1,86 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ui="UnityEngine.UIElements"
+         xmlns:uie="UnityEditor.UIElements"
+         noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd"
+         editor-extension-mode="False">
+
     <ui:VisualElement style="width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); align-items: center; justify-content: center; position: absolute; top: 0; left: 0;">
-        <ui:VisualElement name="SoundSettingsPanel" style="width: 60%; background-color: rgba(25, 25, 25, 0.98); padding: 40px; border-radius: 16px;">
-            <ui:Label text="Sound Settings" name="TitleLabel" style="font-size: 32px; color: white; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 30px;"/>
-            
+
+        <ui:VisualElement name="SoundSettingsPanel"
+                          style="width: 60%; background-color: rgba(25, 25, 25, 0.98); padding: 40px; border-radius: 16px;">
+
+            <ui:Label
+                name="TitleLabel"
+                text="Settings"
+                view-data-key="Setting"
+                style="font-size: 32px; color: white; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 30px;" />
+
             <!-- Master -->
             <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 20px;">
-                <ui:Label text="Master" style="width: 120px; color: white; font-size: 22px; -unity-font-style: bold;"/>
-                <ui:Button name="MasterMinusButton" text="-" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;"/>
-                <ui:Slider name="MasterSlider" low-value="0" high-value="100" value="100" style="flex-grow: 1; margin-left: 8px; margin-right: 8px;"/>
-                <ui:Button name="MasterPlusButton" text="+" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;"/>
-                <ui:IntegerField name="MasterValue" value="100" style="width: 60px; margin-left: 10px;"/>
+
+                <ui:Label
+                    name="MasterLabel"
+                    text="Master"
+                    view-data-key="Master"
+                    style="width: 120px; color: white; font-size: 22px; -unity-font-style: bold;" />
+
+                <ui:Button name="MasterMinusButton" text="-" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;" />
+                <ui:Slider name="MasterSlider" low-value="0" high-value="100" value="100" style="flex-grow: 1; margin-left: 8px; margin-right: 8px;" />
+                <ui:Button name="MasterPlusButton" text="+" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;" />
+                <ui:IntegerField name="MasterValue" value="100" style="width: 60px; margin-left: 10px;" />
+
             </ui:VisualElement>
 
             <!-- BGM -->
             <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 20px;">
-                <ui:Label text="BGM" style="width: 120px; color: white; font-size: 22px; -unity-font-style: bold;"/>
-                <ui:Button name="BGMMinusButton" text="-" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;"/>
-                <ui:Slider name="BGMSlider" low-value="0" high-value="100" value="100" style="flex-grow: 1; margin-left: 8px; margin-right: 8px;"/>
-                <ui:Button name="BGMPlusButton" text="+" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;"/>
-                <ui:IntegerField name="BGMValue" value="100" style="width: 60px; margin-left: 10px;"/>
-                <ui:Button name="BGMOffButton" text="OFF" style="width: 80px; height: 36px; background-color: rgb(180, 40, 40); color: white; border-radius: 4px; -unity-font-style: bold; margin-left: 10px;"/>
+
+                <ui:Label
+                    name="BGMLabel"
+                    text="BGM"
+                    view-data-key="Bgm"
+                    style="width: 120px; color: white; font-size: 22px; -unity-font-style: bold;" />
+
+                <ui:Button name="BGMMinusButton" text="-" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;" />
+                <ui:Slider name="BGMSlider" low-value="0" high-value="100" value="100" style="flex-grow: 1; margin-left: 8px; margin-right: 8px;" />
+                <ui:Button name="BGMPlusButton" text="+" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;" />
+                <ui:IntegerField name="BGMValue" value="100" style="width: 60px; margin-left: 10px;" />
+
+                <ui:Button
+                    name="BGMOffButton"
+                    text="OFF"
+                    view-data-key="Off"
+                    style="width: 80px; height: 36px; background-color: rgb(180, 40, 40); color: white; border-radius: 4px; -unity-font-style: bold; margin-left: 10px;" />
+
             </ui:VisualElement>
 
             <!-- SFX -->
             <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 30px;">
-                <ui:Label text="SFX" style="width: 120px; color: white; font-size: 22px; -unity-font-style: bold;"/>
-                <ui:Button name="SFXMinusButton" text="-" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;"/>
-                <ui:Slider name="SFXSlider" low-value="0" high-value="100" value="100" style="flex-grow: 1; margin-left: 8px; margin-right: 8px;"/>
-                <ui:Button name="SFXPlusButton" text="+" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;"/>
-                <ui:IntegerField name="SFXValue" value="100" style="width: 60px; margin-left: 10px;"/>
+
+                <ui:Label
+                    name="SFXLabel"
+                    text="SFX"
+                    view-data-key="Sfx"
+                    style="width: 120px; color: white; font-size: 22px; -unity-font-style: bold;" />
+
+                <ui:Button name="SFXMinusButton" text="-" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;" />
+                <ui:Slider name="SFXSlider" low-value="0" high-value="100" value="100" style="flex-grow: 1; margin-left: 8px; margin-right: 8px;" />
+                <ui:Button name="SFXPlusButton" text="+" style="width: 40px; height: 40px; font-size: 24px; -unity-font-style: bold;" />
+                <ui:IntegerField name="SFXValue" value="100" style="width: 60px; margin-left: 10px;" />
+
             </ui:VisualElement>
 
             <ui:VisualElement style="align-items: center;">
-                <ui:Button name="CloseButton" text="Close" style="width: 200px; height: 50px; background-color: rgb(70, 70, 70); color: white; border-radius: 6px; -unity-font-style: bold; font-size: 20px; margin-top: 300px;"/>            </ui:VisualElement>
+
+                <ui:Button
+                    name="CloseButton"
+                    text="Close"
+                    view-data-key="Close"
+                    style="width: 200px; height: 50px; background-color: rgb(70, 70, 70); color: white; border-radius: 6px; -unity-font-style: bold; font-size: 20px; margin-top: 300px;" />
+
+            </ui:VisualElement>
+
         </ui:VisualElement>
+
     </ui:VisualElement>
+
 </ui:UXML>

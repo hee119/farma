@@ -27,7 +27,7 @@ public class SlotManage : MonoBehaviour
         if(itemManager.ReturnAmount() < GameManager.Instance.itemMaxAmout[itemManager.type] && itemManager.id == targetItemInfo._id || itemManager.type == GameManager.Type.NONE && string.IsNullOrEmpty(itemManager.id))
             return true;
         
-            return false;
+        return false;
         
     }
 

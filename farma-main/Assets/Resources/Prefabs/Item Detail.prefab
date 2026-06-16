@@ -296,6 +296,7 @@ GameObject:
   - component: {fileID: 8992302947965197315}
   - component: {fileID: 4935952947604450806}
   - component: {fileID: 8246417330712099671}
+  - component: {fileID: 9117764992048897638}
   m_Layer: 5
   m_Name: up
   m_TagString: Untagged
@@ -416,6 +417,35 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &9117764992048897638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3460005255382784105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007fa011056004063a3048e90c222496, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoldButton
+  onHold:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6459010650616963487}
+        m_TargetAssemblyTypeName: SellUpDown, Assembly-CSharp
+        m_MethodName: Up
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  firstDelay: 0.3
+  repeatDelay: 0.05
 --- !u!1 &3464498683883696414
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,6 +519,7 @@ GameObject:
   - component: {fileID: 3615519446568170972}
   - component: {fileID: 3382062850553272543}
   - component: {fileID: 757200878226244150}
+  - component: {fileID: 1586922427115393071}
   m_Layer: 5
   m_Name: down
   m_TagString: Untagged
@@ -609,6 +640,35 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1586922427115393071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946545680154576785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007fa011056004063a3048e90c222496, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoldButton
+  onHold:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6459010650616963487}
+        m_TargetAssemblyTypeName: SellUpDown, Assembly-CSharp
+        m_MethodName: Down
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  firstDelay: 0.3
+  repeatDelay: 0.05
 --- !u!1 &3963840129003012897
 GameObject:
   m_ObjectHideFlags: 0
@@ -710,8 +770,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript1
   itemImage: {fileID: 396466927762573327}
-  "\uC7AC\uACE0": 0
-  "\uD310\uB9E4\uD560\uAC2F\uC218": 0
+  stock: 0
+  sellAmount: 0
   itemManager: {fileID: 0}
   sellUpDown: {fileID: 6459010650616963487}
 --- !u!1 &4621889267189971018
@@ -866,6 +926,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   key: Purchase_Quantity
   text: 
+  isTextInit: 1
 --- !u!1 &6792289416621100461
 GameObject:
   m_ObjectHideFlags: 0
@@ -1018,6 +1079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   key: Available_Stock
   text: 
+  isTextInit: 1
 --- !u!1 &7066160889888609616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1321,6 +1383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   key: per_piece
   text: 
+  isTextInit: 1
 --- !u!1 &8714171583840054573
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,6 +1536,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   key: add
   text: 
+  isTextInit: 1
 --- !u!1 &9047205561589863886
 GameObject:
   m_ObjectHideFlags: 0

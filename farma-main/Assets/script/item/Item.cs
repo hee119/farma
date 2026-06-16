@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 public class Item : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class Item : MonoBehaviour
     public GameObject target;
     private bool isPicked = false;
     private PlayerStats playerStats;
+    public List<Image> gearImage = new List<Image>();
     void Awake()
     {
         hatbar = GameObject.FindGameObjectWithTag("hatbar").GetComponent<Hatbar>();
@@ -20,7 +22,13 @@ public class Item : MonoBehaviour
         playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerStats>();
         target = playerStats.playerSprite;
         _prefabInfo = GetComponent<PrefabInfo>();
-    }
+        gearImage = new List<Image>(GetComponentsInChildren<Image>(true));
+
+        Image myImage = GetComponent<Image>();
+        if (myImage != null)
+        {
+            gearImage.Remove(myImage);
+        }    }
 
     private void OnTriggerEnter(Collider other)
     {

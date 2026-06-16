@@ -16,7 +16,8 @@ public class ItemManager : MonoBehaviour
     public string cropId;
     private DraggableObject draggableObject;
     public Image image;
-    public GameObject item;
+    public GameObject itemObject;
+    public Item item;
     public PrefabInfo itemPrefab;
     public Slider durabilityBar;
 
@@ -24,12 +25,11 @@ public class ItemManager : MonoBehaviour
     {
         
 
-        type = GameManager.Type.NONE;
         myMom = transform.parent;
         draggableObject = GetComponent<DraggableObject>();
         image = GetComponent<Image>();
 
-        if (type != GameManager.Type.TOOL && type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
+        if (type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
             durabilityBar.gameObject.SetActive(true);
         else
             durabilityBar.gameObject.SetActive(false);
@@ -57,14 +57,16 @@ public class ItemManager : MonoBehaviour
 
     public void SetType(string _id, string _type, string _tildId, string _cropId)
     {
-        Debug.Log($"TYPE RAW: [{_type}]");
+        Debug.Log($"TYPE RAW = {_type}");
+        Debug.Log($"PARSED TYPE = {type}");
+        Debug.Log($"durabilityBar active before = {durabilityBar.gameObject.activeSelf}");
         id = _id;
         type = (GameManager.Type)Enum.Parse(typeof(GameManager.Type), _type);
         tileId = _tildId;
         cropId = _cropId;
         if (type != GameManager.Type.SEED && type != GameManager.Type.CROP && type != GameManager.Type.NONE)
         {
-            itemPrefab = item.GetComponent<PrefabInfo>();
+            itemPrefab = itemObject.GetComponent<PrefabInfo>();
             UpdateDurabilityBar();
             durabilityBar.gameObject.SetActive(true);
         }
@@ -80,8 +82,8 @@ public class ItemManager : MonoBehaviour
             id = null;
             image.enabled = false;
             draggableObject.myAmount.text = "";
-            item.SetActive(false);
-            item = null;
+            itemObject.SetActive(false);
+            itemObject = null;
             itemPrefab = null;
             durabilityBar.gameObject.SetActive(false);
             return;
@@ -98,5 +100,10 @@ public class ItemManager : MonoBehaviour
             return;
         
         durabilityBar.value = itemPrefab._durability / GameManager.Instance.AllStats[id].durability;
+    }
+
+    public void SetImage()
+    {
+        image = GetComponent<Image>();
     }
 }
