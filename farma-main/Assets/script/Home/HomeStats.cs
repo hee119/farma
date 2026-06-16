@@ -7,16 +7,18 @@ using UnityEngine.UI;
 
 public class HomeStats : MonoBehaviour
 {
-    private PrefabInfo _prefabInfo;
+    public PrefabInfo _prefabInfo;
     public GameObject dieUI;
     public TextMeshProUGUI hpText;
     public Slider hpSlider;
     public bool homeDead = false;
+    public float maxHp;
+
     public void Awake()
     {
-        _prefabInfo = GetComponent<PrefabInfo>();
-        HpUIUpdate(_prefabInfo._hp);
-        StartCoroutine(HpRegen());
+        _prefabInfo ??= GetComponent<PrefabInfo>();
+        maxHp = GameManager.Instance.AllStats["Home"].hp;
+        HpUIUpdate(maxHp);
     }
 
     public void Hit(int damage)
@@ -63,8 +65,6 @@ public class HomeStats : MonoBehaviour
     
     public void HpUIUpdate(float hp)
     {
-        float maxHp = GameManager.Instance.AllStats["Home"].hp;
-        
         hpText.text = $"{Mathf.Max(0, hp)} / {maxHp}";
         
         hpSlider.value = hp / maxHp;

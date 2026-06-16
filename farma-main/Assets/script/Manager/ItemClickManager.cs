@@ -103,65 +103,82 @@ public class ItemClickManager : MonoBehaviour
         selectedItemPriceText.text = $"{perPiecelocalizedText.text} : " + price;
     }
     public void BuyButtonClicked()
+{
+    bool purchaseFail = false;
+
+    if (_lastSelectedItemClick == null)
     {
-        bool purchaseFail = false;
-        
-        if(_lastSelectedItemClick == null) purchaseFail = true;
-        
-        _selectedObjectAmount = buyUpDown.purchaseQuantity;
-    
-        if (_selectedObjectAmount <= 0)
-            purchaseFail = true;
-        
-        selectedItemPrice = _lastSelectedItemClick.prefabInfo._price * _selectedObjectAmount;
-    
-        if (selectedItemPrice > Gold.Instance.goldAmount)
-            purchaseFail = true;
-
-        // ✅ 재고 부족 체크
-        if (_selectedObjectAmount > availableStockAmount)
-            purchaseFail = true;
-
-        if (purchaseFail)
-        {
-            SFXManager.Instance.Play("PurchaseFail");
-            return;
-        }
-        
-        Gold.Instance.goldAmount -= selectedItemPrice;
-        Gold.Instance.UpdateGold();
-        
-        // 구매 성공 효과음
-        SFXManager.Instance.Play("PurchaseSucsses");
-    
-        for (int i = 0; i < _selectedObjectAmount; i++)
-        {
-            ObjectPooling.Instance.SpawnAtPlayer(_lastSelectedItemClick.prefabInfo._id);
-        }
-
-        // ✅ 재고 차감
-        availableStockAmount -= _selectedObjectAmount;
-
-        _selectedObjectAmount = 0;
-        buyUpDown.purchaseQuantity = 0;
-        buyUpDown.PurchaseQuantityTextUpdate();
-    
-        if (_lastSelectedItemClick != null)
-        {
-            _lastSelectedItemClick.AvailableStockAmountUpdate(availableStockAmount); // ✅ 차감된 값 전달
-            AvailableStockTextUpdate(availableStockAmount);
-        }
-
-        if (availableStockAmount <= 0)
-        {
-            if(GameManager.Instance.currentLanguage == "ko")
-                _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutKo;
-            else
-                _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutEn;
-        
-            ResetShopUi();
-        }
+        Debug.LogWarning("[Buy Fail] _lastSelectedItemClick is NULL");
+        purchaseFail = true;
     }
+
+    _selectedObjectAmount = buyUpDown.purchaseQuantity;
+
+    selectedItemPrice = _lastSelectedItemClick.prefabInfo._price * _selectedObjectAmount;
+    
+    if (_selectedObjectAmount <= 0)
+    {
+        Debug.LogWarning($"[Buy Fail] Invalid purchase amount: {_selectedObjectAmount}");
+        purchaseFail = true;
+    }
+
+    if (selectedItemPrice > Gold.Instance.goldAmount)
+    {
+        Debug.LogWarning($"[Buy Fail] Not enough gold. Need: {selectedItemPrice}, Have: {Gold.Instance.goldAmount}");
+        purchaseFail = true;
+    }
+
+    // ✅ 재고 부족 체크
+    if (_selectedObjectAmount > availableStockAmount)
+    {
+        Debug.LogWarning($"[Buy Fail] Not enough stock. Try: {_selectedObjectAmount}, Stock: {availableStockAmount}");
+        purchaseFail = true;
+    }
+
+    if (purchaseFail)
+    {
+        Debug.LogError("[Buy Result] PURCHASE FAILED");
+        SFXManager.Instance.Play("PurchaseFail");
+        return;
+    }
+
+    Gold.Instance.goldAmount -= selectedItemPrice;
+    Gold.Instance.UpdateGold();
+
+    Debug.Log($"[Buy Success] Bought {_selectedObjectAmount}, Cost: {selectedItemPrice}");
+
+    SFXManager.Instance.Play("PurchaseSucsses");
+
+    for (int i = 0; i < _selectedObjectAmount; i++)
+    {
+        ObjectPooling.Instance.SpawnAtPlayer(_lastSelectedItemClick.prefabInfo._id);
+    }
+
+    // 재고 차감
+    availableStockAmount -= _selectedObjectAmount;
+
+    _selectedObjectAmount = 0;
+    buyUpDown.purchaseQuantity = 0;
+    buyUpDown.PurchaseQuantityTextUpdate();
+
+    if (_lastSelectedItemClick != null)
+    {
+        _lastSelectedItemClick.AvailableStockAmountUpdate(availableStockAmount);
+        AvailableStockTextUpdate(availableStockAmount);
+    }
+
+    if (availableStockAmount <= 0)
+    {
+        Debug.Log("[Buy Info] Item SOLD OUT");
+
+        if (GameManager.Instance.currentLanguage == "ko")
+            _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutKo;
+        else
+            _lastSelectedItemClick.gameObject.GetComponent<Image>().sprite = soldOutEn;
+
+        ResetShopUi();
+    }
+}
 
     public void ResetShopUi()
     {

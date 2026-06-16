@@ -71,12 +71,25 @@ public class DataManager : MonoBehaviour
             }); 
         }
         //===========Home===========
-        GameObject home = GameObject.FindGameObjectWithTag("Home");
-        PrefabInfo homeInfo = home.GetComponent<PrefabInfo>();
-        data.home = new HomeData
+        GameObject[] homes = GameObject.FindGameObjectsWithTag("Home");
+
+        PrefabInfo homeInfo = null;
+
+        foreach (GameObject home in homes)
         {
-            hp = homeInfo._hp,
-        };
+            homeInfo = home.GetComponent<PrefabInfo>();
+
+            if (homeInfo != null)
+                break;
+        }
+
+        if (homeInfo != null)
+        {
+            data.home = new HomeData
+            {
+                hp = homeInfo._hp,
+            };
+        }
         
         //===========Tiles===========
         GameObject[] tiles = GameObject.FindGameObjectsWithTag("farmland")
@@ -125,8 +138,18 @@ public class DataManager : MonoBehaviour
             for (int i = 0; i < hatbar.SlotList.Count; i++)
             {
                 hatbar.slotManages[i].SetItemManager();
+                Debug.Log($"slot : {hatbar.SlotList[i].name}, itemManager : {hatbar.slotManages[i].itemManager}");
+                if (hatbar.slotManages[i].itemManager == null)
+                {
+                    continue;
+                }
                 if (hatbar.slotManages[i].itemManager.itemPrefab != null)
                 {
+                    if (PlayerHatbar.Instance == null || hatbar.slotManages[i].itemManager.id ==null|| hatbar.slotManages[i].itemManager == null|| hatbar.slotManages[i].itemManager.itemPrefab == null)
+                    {
+                        
+                    }
+                    Debug.Log($"{PlayerHatbar.Instance.hatValue} {hatbar.slotManages[i].itemManager.id} {hatbar.slotManages[i].itemManager} {hatbar.slotManages[i].itemManager.itemPrefab}");
                     InventoryData inventoryData = new InventoryData
                     {
                         currentSlot = PlayerHatbar.Instance.hatValue,
@@ -185,6 +208,27 @@ public class DataManager : MonoBehaviour
         
         Debug.Log(data.rerollData.rerollCost);
         
+        //Gear
+        GearSlot[] gearSlots = FindObjectsByType<GearSlot>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+        );
+
+        data.gearData = new List<GearData>();
+
+        foreach (var slot in gearSlots)
+        {
+            string gearId = slot.GetLastGearId();
+            if (!string.IsNullOrEmpty(gearId))
+            {
+                data.gearData.Add(new GearData
+                {
+                    id = gearId,
+                    type = slot.GetGearType().ToString()
+                });
+            }
+        }
+        
         //LastPlayTime
         data.lastPlayTime = new LastPlayTime();
         data.lastPlayTime.lastSavedTime = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
@@ -226,6 +270,14 @@ public class DataManager : MonoBehaviour
 
         player.transform.position = data.player.spawnVec;
 
+        Rigidbody playerRb = player.GetComponent<Rigidbody>();
+        if (playerRb != null)
+        {
+            playerRb.position = data.player.spawnVec;  // ← 추가
+            playerRb.linearVelocity = Vector3.zero;    // ← 추가
+            playerRb.angularVelocity = Vector3.zero;   // ← 추가
+        }
+
         // ================= MONSTERS =================
         for (int i = 0; i < data.monsters.Count; i++)
         {
@@ -235,8 +287,17 @@ public class DataManager : MonoBehaviour
         }
 
         // ================= Home =================
-        GameObject home = GameObject.FindGameObjectWithTag("Home");
-        PrefabInfo homeInfo = home.GetComponent<PrefabInfo>();
+        GameObject[] homes = GameObject.FindGameObjectsWithTag("Home");
+
+        PrefabInfo homeInfo = null;
+
+        foreach (GameObject home in homes)
+        {
+            homeInfo = home.GetComponent<PrefabInfo>();
+
+            if (homeInfo != null)
+                break;
+        }        
         
         homeInfo._hp = data.home.hp;
         
@@ -285,15 +346,23 @@ public class DataManager : MonoBehaviour
                     continue;
 
                 Item item = ObjectPooling.Instance.a(data.inventoryData[i].id, new Vector3(10000, 10000, 10000)).gameObject.GetComponent<Item>();
-                hatbar.slotManages[i].itemManager.item = item.item;
+                hatbar.slotManages[i].itemManager.itemObject = item.item;
                 item.ItemInit();
                 item.GetComponent<PooledObject>().DestroyObj();
                 hatbar.slotManages[i].itemManager.id = data.inventoryData[i].id;
                 hatbar.slotManages[i].itemManager.amount = data.inventoryData[i].amount;
+                hatbar.slotManages[i].itemManager.SetImage();
                 hatbar.slotManages[i].itemManager.image.sprite = item.GetComponent<Image>().sprite;
                 hatbar.slotManages[i].itemManager.image.enabled = true;
-                hatbar.slotManages[i].itemManager.SetType(data.inventoryData[i].id, GameManager.Instance.AllStats[data.inventoryData[i].id].type,GameManager.Instance.AllStats[data.inventoryData[i].id].tileId, GameManager.Instance.AllStats[data.inventoryData[i].id].cropId);
-                if (hatbar.slotManages[i].itemManager.itemPrefab != null)
+                Debug.Log(GameManager.Instance.AllStats[data.inventoryData[i].id].type);
+                hatbar.slotManages[i].itemManager.SetType(
+                    data.inventoryData[i].id,
+                    GameManager.Instance.AllStats[data.inventoryData[i].id].type,
+                    GameManager.Instance.AllStats[data.inventoryData[i].id].tileId,
+                    GameManager.Instance.AllStats[data.inventoryData[i].id].cropId
+                );
+
+                Debug.Log($"[즉시확인] slot {i} type: {hatbar.slotManages[i].itemManager.type}, instanceID: {hatbar.slotManages[i].itemManager.GetInstanceID()}");                if (hatbar.slotManages[i].itemManager.itemPrefab != null)
                 {
                     hatbar.slotManages[i].itemManager.itemPrefab._durability = data.inventoryData[i].durability;
                     hatbar.slotManages[i].itemManager.UpdateDurabilityBar();
@@ -322,6 +391,49 @@ public class DataManager : MonoBehaviour
         reroll.rerollCost = data.rerollData.rerollCost;
         reroll.text.text = reroll.rerollCost.ToString();
         
+        //Gear
+        GearSlot[] gearSlotsLoad = FindObjectsByType<GearSlot>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+        );
+
+        if (data.gearData != null)
+        {
+            foreach (var gd in data.gearData)
+            {
+                if (string.IsNullOrEmpty(gd.id))
+                    continue;
+
+                GearSlot targetSlot = gearSlotsLoad.FirstOrDefault(
+                    g => g.GetGearType().ToString() == gd.type
+                );
+
+                if (targetSlot == null)
+                {
+                    Debug.LogWarning($"GearSlot 못찾음: type={gd.type}");
+                    continue;
+                }
+
+                GameObject tempObj = ObjectPooling.Instance.a(gd.id, new Vector3(10000, 10000, 10000));
+                Item tempItem = tempObj.GetComponent<Item>();
+                tempItem.ItemInit();
+                Sprite fallbackSprite = null;
+                Image tempImage = tempObj.GetComponent<Image>();
+                if (tempImage != null)
+                    fallbackSprite = tempImage.sprite;
+                else
+                {
+                    SpriteRenderer tempSr = tempObj.GetComponent<SpriteRenderer>();
+                    if (tempSr != null)
+                        fallbackSprite = tempSr.sprite;
+                }
+
+                targetSlot.LoadGear(gd.id, tempItem, fallbackSprite);
+
+                tempObj.GetComponent<PooledObject>().DestroyObj();
+            }
+        }
+        
         //LastPlayTime
         GameManager.Instance.totalPlayTime = data.lastPlayTime.totalPlayTime;
         
@@ -348,6 +460,7 @@ public class SaveData
     public List<ItemData> itemData = new List<ItemData>();
     public RerollData rerollData;
     public LastPlayTime lastPlayTime;
+    public List<GearData> gearData = new List<GearData>();
 }
 
 [System.Serializable]
@@ -419,4 +532,11 @@ public class LastPlayTime
 {
     public string lastSavedTime;
     public float totalPlayTime;
+}
+
+[System.Serializable]
+public class GearData
+{
+    public string id;
+    public string type; // GearSlot의 GearType (enum.ToString())
 }

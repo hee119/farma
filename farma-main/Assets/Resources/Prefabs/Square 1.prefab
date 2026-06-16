@@ -107,7 +107,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 950520194636526990}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.2
+  m_Radius: 0.05
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -136,7 +136,6 @@ MonoBehaviour:
   homeStats: {fileID: 0}
   playerStats: {fileID: 0}
   attackTime: 0.6
-  canAttack: 0
   eyeDataList:
   - eye: {fileID: 2961798341267485068}
     eyeFollowRange: 0.027
@@ -156,12 +155,14 @@ MonoBehaviour:
   - eye: {fileID: 6886032265079927562}
     eyeFollowRange: 0.029
     defaultEyePos: {x: 0.172, y: -0.267}
-  monsterAttackDistanceHome: 0.5
-  monsterAttackDistancePlayer: 0.3
+  monsterAttackDistanceHome: 0.1
+  monsterAttackDistancePlayer: 0.1
   currentMonsterType: 2
   bullet: 
   knockbackDamping: 8
   collisionCheckRadius: 0.5
+  hitMaterial: {fileID: -876546973899608171, guid: 59ff3b09203804a19b43962792e8fb8e, type: 3}
+  hit: {fileID: -876546973899608171, guid: 59ff3b09203804a19b43962792e8fb8e, type: 3}
 --- !u!54 &8297823301328178972
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -185,7 +186,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 1

@@ -16,19 +16,18 @@ public class Bullet1 : MonoBehaviour
     public PlayerStats playerStats;
     public HomeStats homeStats;
 
-    private Collider homeCollider;
-
     void Awake()
     {
         pooledObject = GetComponent<PooledObject>();
         prefabInfo = GetComponent<PrefabInfo>();
 
         player = GameObject.FindWithTag("Player");
-        playerStats = player.GetComponent<PlayerStats>();
+        if (player != null)
+            playerStats = player.GetComponent<PlayerStats>();
 
         GameObject home = GameObject.FindWithTag("Home");
-        homeStats = home.GetComponent<HomeStats>();
-        homeCollider = home.GetComponent<Collider>();
+        if (home != null)
+            homeStats = home.GetComponent<HomeStats>();
 
         if (prefabInfo != null)
         {
@@ -51,9 +50,6 @@ public class Bullet1 : MonoBehaviour
 
     void Update()
     {
-        if (CheckHomeHit())
-            return;
-
         Shoot();
         CheckDistance();
     }
@@ -67,52 +63,39 @@ public class Bullet1 : MonoBehaviour
     {
         if (Vector3.Distance(startPos, transform.position) >= maxDistance)
         {
-            if (pooledObject != null)
-                pooledObject.DestroyObj();
+            pooledObject?.DestroyObj();
         }
-    }
-
-    private bool CheckHomeHit()
-    {
-        if (homeCollider == null)
-            return false;
-
-        Vector3 closestPoint =
-            homeCollider.ClosestPoint(transform.position);
-
-        float distance =
-            Vector3.Distance(transform.position, closestPoint);
-
-        if (distance <= 0.1f)
-        {
-            homeStats.Hit(prefabInfo._attack);
-            Debug.Log("Hitt");
-
-            SFXManager.Instance.Play("Bullet");
-
-            if (pooledObject != null)
-                pooledObject.DestroyObj();
-
-            return true;
-        }
-
-        return false;
     }
 
     private void OnCollisionEnter(Collision col)
     {
-        Debug.Log($"Hit object: {col.gameObject.name}, Layer: {col.gameObject.layer}, Tag: {col.gameObject.tag}");
+        Debug.Log(
+            $"Hit object: {col.gameObject.name}, " +
+            $"Layer: {col.gameObject.layer}, " +
+            $"Tag: {col.gameObject.tag}"
+        );
 
-        int layer = col.gameObject.layer;
-
-        if (layer == LayerMask.NameToLayer("Player"))
+        if (col.gameObject.CompareTag("Player"))
         {
-            playerStats.Hit(prefabInfo._attack);
+            if (playerStats != null)
+            {
+                playerStats.Hit(prefabInfo._attack);
 
-            SFXManager.Instance.Play("Bullet");
+                SFXManager.Instance.Play("Bullet");
 
-            if (pooledObject != null)
-                pooledObject.DestroyObj();
+                pooledObject?.DestroyObj();
+            }
+        }
+        else if (col.gameObject.CompareTag("Home"))
+        {
+            if (homeStats != null)
+            {
+                homeStats.Hit(prefabInfo._attack);
+
+                SFXManager.Instance.Play("Bullet");
+
+                pooledObject?.DestroyObj();
+            }
         }
     }
 }
